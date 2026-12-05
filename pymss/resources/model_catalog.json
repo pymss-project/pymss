@@ -1,12 +1,14 @@
 {
   "schema_version": 1,
   "source_repository": {
-    "huggingface": "https://huggingface.co/baicai1145/pymss",
-    "modelscope": "https://www.modelscope.cn/models/baicai1145/pymss"
+    "huggingface": "https://huggingface.co/pymss-project/pymss-models",
+    "modelscope": "https://www.modelscope.cn/models/pymss-project/pymss-models",
+    "legacy_huggingface": "https://huggingface.co/baicai1145/pymss",
+    "legacy_modelscope": "https://www.modelscope.cn/models/baicai1145/pymss"
   },
   "generated_from": "benchmark_results/model_catalog/all_models_capability_catalog.json + all_models filesystem",
-  "model_count": 326,
-  "supported_count": 326,
+  "model_count": 347,
+  "supported_count": 347,
   "models": [
     {
       "name": "Apollo_LQ_MP3_restoration.ckpt",
@@ -382,7 +384,7 @@
       "secondary_category": "",
       "secondary_category_cn": "通用源分离",
       "target_stem": "Voices",
-      "publish_date": "",
+      "publish_date": "2026-04-21",
       "author": "MrDense267"
     },
     {
@@ -3111,7 +3113,7 @@
       "secondary_category": "dnr_stems",
       "secondary_category_cn": "DNR 对话/音乐/音效分轨",
       "target_stem": "Speech/Music/Effects",
-      "publish_date": "2023-12-18",
+      "publish_date": "2023-11-20",
       "author": "Karn N. Watcharasupat, ZFTurbo"
     },
     {
@@ -3133,8 +3135,8 @@
       "secondary_category": "drums_percussion",
       "secondary_category_cn": "鼓/打击乐",
       "target_stem": "drums/other",
-      "publish_date": "",
-      "author": "gilliaaan"
+      "publish_date": "2026-06-03",
+      "author": "gilliaan"
     },
     {
       "name": "bs_roformer_4stems_ft.ckpt",
@@ -5168,7 +5170,7 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2024-07-13",
-      "author": ""
+      "author": "ZFTurbo"
     },
     {
       "name": "Lead_VocalDereverb.ckpt",
@@ -5409,8 +5411,8 @@
       "secondary_category": "strings",
       "secondary_category_cn": "弦乐",
       "target_stem": "strings/other",
-      "publish_date": "",
-      "author": "gilliaaan"
+      "publish_date": "2026-06-03",
+      "author": "gilliaan"
     },
     {
       "name": "gilliaan_MonoStereo_Dual_Beta1.ckpt",
@@ -5431,8 +5433,8 @@
       "secondary_category": "mono_stereo_duality",
       "secondary_category_cn": "单声道/立体声分离",
       "target_stem": "center/wide",
-      "publish_date": "",
-      "author": "gilliaaan"
+      "publish_date": "2026-06-03",
+      "author": "gilliaan"
     },
     {
       "name": "gilliaan_MonoStereo_Dual_Beta2.ckpt",
@@ -5453,8 +5455,8 @@
       "secondary_category": "mono_stereo_duality",
       "secondary_category_cn": "单声道/立体声分离",
       "target_stem": "center/wide",
-      "publish_date": "",
-      "author": "gilliaaan"
+      "publish_date": "2026-06-03",
+      "author": "gilliaan"
     },
     {
       "name": "gilliaan_CenterExtractor_Single_StemV1.ckpt",
@@ -5475,8 +5477,8 @@
       "secondary_category": "phantom_center_wide",
       "secondary_category_cn": "中央/宽声像提取",
       "target_stem": "center",
-      "publish_date": "",
-      "author": "gilliaaan"
+      "publish_date": "2026-06-03",
+      "author": "gilliaan"
     },
     {
       "name": "gilliaan_CenterExtractor_Single_StemV2.ckpt",
@@ -5497,8 +5499,8 @@
       "secondary_category": "phantom_center_wide",
       "secondary_category_cn": "中央/宽声像提取",
       "target_stem": "center",
-      "publish_date": "",
-      "author": "gilliaaan"
+      "publish_date": "2026-06-14",
+      "author": "gilliaan"
     },
     {
       "name": "gilliaan_scnet_centerwide_dual.ckpt",
@@ -5519,8 +5521,8 @@
       "secondary_category": "phantom_center_wide",
       "secondary_category_cn": "中央/宽声像提取",
       "target_stem": "center/wide",
-      "publish_date": "",
-      "author": "gilliaaan"
+      "publish_date": "2026-06-03",
+      "author": "gilliaan"
     },
     {
       "name": "model_htdemucs_ep_21_sdr_13.6970.ckpt",
@@ -5563,8 +5565,8 @@
       "secondary_category": "",
       "secondary_category_cn": "相似/差异分离",
       "target_stem": "difference",
-      "publish_date": "",
-      "author": ""
+      "publish_date": "2025-04-21",
+      "author": "wesleyr36"
     },
     {
       "name": "model_scnet_ep_30_sdr_15.1291.ckpt",
@@ -5585,8 +5587,8 @@
       "secondary_category": "",
       "secondary_category_cn": "相似/差异分离",
       "target_stem": "difference",
-      "publish_date": "",
-      "author": ""
+      "publish_date": "2025-04-22",
+      "author": "wesleyr36"
     },
     {
       "name": "aspiration_mel_band_roformer_less_aggr_sdr_18.1201.ckpt",
@@ -7241,6 +7243,489 @@
       "target_stem": "Similarity",
       "publish_date": "2024-10-21",
       "author": "wesleyr36, ZFTurbo"
+    },
+    {
+      "name": "gilliaan_bsroformer_bowedstrings_v2.ckpt",
+      "aliases": [
+        "gilliaan_bsroformer_bowedstrings_v2.ckpt",
+        "gilliaan_bsroformer_bowedstrings_v2"
+      ],
+      "model_type": "bs_roformer",
+      "architecture": "bs_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "single_instrument/strings/gilliaan_bsroformer_bowedstrings_v2.ckpt",
+      "config_relpath": "single_instrument/strings/gilliaan_bsroformer_bowedstrings_v2.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 303413749,
+      "target_stem": "bowed strings / other",
+      "publish_date": "2026-09-09",
+      "author": "gilliaan",
+      "notes": "",
+      "primary_category": "single_instrument",
+      "primary_category_cn": "single_instrument_cn",
+      "secondary_category": "strings",
+      "secondary_category_cn": "strings_cn"
+    },
+    {
+      "name": "gilliaan_melroformer_karaoke_v1.ckpt",
+      "aliases": [
+        "gilliaan_melroformer_karaoke_v1.ckpt",
+        "gilliaan_melroformer_karaoke_v1"
+      ],
+      "model_type": "mel_band_roformer",
+      "architecture": "mel_band_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "karaoke/gilliaan_melroformer_karaoke_v1.ckpt",
+      "config_relpath": "karaoke/gilliaan_melroformer_karaoke_v1.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 869725664,
+      "target_stem": "lead vocal / backing vocal / instrumental",
+      "publish_date": "2026-09-12",
+      "author": "gilliaan",
+      "notes": "",
+      "primary_category": "karaoke",
+      "primary_category_cn": "卡拉OK",
+      "secondary_category": "",
+      "secondary_category_cn": ""
+    },
+    {
+      "name": "gilliaan_bsroformer_cleaninvert_v1.ckpt",
+      "aliases": [
+        "gilliaan_bsroformer_cleaninvert_v1.ckpt",
+        "gilliaan_bsroformer_cleaninvert_v1"
+      ],
+      "model_type": "bs_roformer",
+      "architecture": "bs_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "vocal/vocal_instrumental_dual/gilliaan_bsroformer_cleaninvert_v1.ckpt",
+      "config_relpath": "vocal/vocal_instrumental_dual/gilliaan_bsroformer_cleaninvert_v1.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 204495355,
+      "target_stem": "clean vocal (acapella from phase-inverted instrumental)",
+      "publish_date": "2026-09-05",
+      "author": "gilliaan",
+      "notes": "",
+      "primary_category": "vocal",
+      "primary_category_cn": "人声",
+      "secondary_category": "vocal_instrumental_dual",
+      "secondary_category_cn": "人声/伴奏"
+    },
+    {
+      "name": "gilliaan_bsroformer_deeffect_v1beta.ckpt",
+      "aliases": [
+        "gilliaan_bsroformer_deeffect_v1beta.ckpt",
+        "gilliaan_bsroformer_deeffect_v1beta"
+      ],
+      "model_type": "bs_roformer",
+      "architecture": "bs_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "reverb_echo_control/dereverb_deecho/gilliaan_bsroformer_deeffect_v1beta.ckpt",
+      "config_relpath": "reverb_echo_control/dereverb_deecho/gilliaan_bsroformer_deeffect_v1beta.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 204495355,
+      "target_stem": "dry vocal / effects (reverb, delay)",
+      "publish_date": "2026-09-07",
+      "author": "gilliaan",
+      "notes": "",
+      "primary_category": "reverb_echo_control",
+      "primary_category_cn": "混响/回声控制",
+      "secondary_category": "dereverb_deecho",
+      "secondary_category_cn": "去混响去回声"
+    },
+    {
+      "name": "gilliaan_bsroformer_centerwide_v3beta.ckpt",
+      "aliases": [
+        "gilliaan_bsroformer_centerwide_v3beta.ckpt",
+        "gilliaan_bsroformer_centerwide_v3beta"
+      ],
+      "model_type": "bs_roformer",
+      "architecture": "bs_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "spatial/phantom_center_wide/gilliaan_bsroformer_centerwide_v3beta.ckpt",
+      "config_relpath": "spatial/phantom_center_wide/gilliaan_bsroformer_centerwide_v3beta.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 303490227,
+      "target_stem": "center / wide",
+      "publish_date": "2026-08-26",
+      "author": "gilliaan",
+      "notes": "",
+      "primary_category": "spatial",
+      "primary_category_cn": "空间/立体声",
+      "secondary_category": "phantom_center_wide",
+      "secondary_category_cn": "中置/宽场"
+    },
+    {
+      "name": "gilliaan_melroformer_centerwide_v3.ckpt",
+      "aliases": [
+        "gilliaan_melroformer_centerwide_v3.ckpt",
+        "gilliaan_melroformer_centerwide_v3"
+      ],
+      "model_type": "mel_band_roformer",
+      "architecture": "mel_band_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "spatial/mono_stereo_duality/gilliaan_melroformer_centerwide_v3.ckpt",
+      "config_relpath": "spatial/mono_stereo_duality/gilliaan_melroformer_centerwide_v3.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 869623230,
+      "target_stem": "center / wide",
+      "publish_date": "2026-09-05",
+      "author": "gilliaan",
+      "notes": "",
+      "primary_category": "spatial",
+      "primary_category_cn": "空间/立体声",
+      "secondary_category": "mono_stereo_duality",
+      "secondary_category_cn": "单声道/立体声"
+    },
+    {
+      "name": "gilliaan_bsspatialroformer_centerwide_v4.ckpt",
+      "aliases": [
+        "gilliaan_bsspatialroformer_centerwide_v4.ckpt",
+        "gilliaan_bsspatialroformer_centerwide_v4"
+      ],
+      "model_type": "bs_roformer",
+      "architecture": "bs_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "spatial/mono_stereo_duality/gilliaan_bsspatialroformer_centerwide_v4.ckpt",
+      "config_relpath": "spatial/mono_stereo_duality/gilliaan_bsspatialroformer_centerwide_v4.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 980353445,
+      "target_stem": "center / wide",
+      "publish_date": "2026-11-18",
+      "author": "gilliaan",
+      "notes": "",
+      "primary_category": "spatial",
+      "primary_category_cn": "空间/立体声",
+      "secondary_category": "mono_stereo_duality",
+      "secondary_category_cn": "单声道/立体声"
+    },
+    {
+      "name": "gilliaan_melroformer_stereoizer_alpha1.ckpt",
+      "aliases": [
+        "gilliaan_melroformer_stereoizer_alpha1.ckpt",
+        "gilliaan_melroformer_stereoizer_alpha1"
+      ],
+      "model_type": "mel_band_roformer",
+      "architecture": "mel_band_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "spatial/mono_stereo_duality/gilliaan_melroformer_stereoizer_alpha1.ckpt",
+      "config_relpath": "spatial/mono_stereo_duality/gilliaan_melroformer_stereoizer_alpha1.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 327399498,
+      "target_stem": "left / right (mono-to-stereo upmix)",
+      "publish_date": "2026-10-07",
+      "author": "gilliaan",
+      "notes": "",
+      "primary_category": "spatial",
+      "primary_category_cn": "空间/立体声",
+      "secondary_category": "mono_stereo_duality",
+      "secondary_category_cn": "单声道/立体声"
+    },
+    {
+      "name": "bs_roformer_trombone_viperx_v1.ckpt",
+      "aliases": [
+        "bs_roformer_trombone_viperx_v1.ckpt",
+        "bs_roformer_trombone_viperx_v1"
+      ],
+      "model_type": "bs_roformer",
+      "architecture": "bs_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "single_instrument/wind/bs_roformer_trombone_viperx_v1.ckpt",
+      "config_relpath": "single_instrument/wind/bs_roformer_trombone_viperx_v1.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 319750240,
+      "target_stem": "trombone / other",
+      "publish_date": "2026-11-29",
+      "author": "Jotapemj",
+      "notes": "",
+      "primary_category": "single_instrument",
+      "primary_category_cn": "单乐器",
+      "secondary_category": "wind",
+      "secondary_category_cn": "管乐"
+    },
+    {
+      "name": "becruily_delimit.ckpt",
+      "aliases": [
+        "becruily_delimit.ckpt",
+        "becruily_delimit"
+      ],
+      "model_type": "bs_roformer",
+      "architecture": "bs_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "cleanup/audio_restoration/becruily_delimit.ckpt",
+      "config_relpath": "cleanup/audio_restoration/becruily_delimit.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 102323090,
+      "target_stem": "de-limited / restored audio dynamics",
+      "publish_date": "2026-10-10",
+      "author": "becruily",
+      "notes": "delimit dynamics restoration; config in same repo",
+      "primary_category": "cleanup",
+      "primary_category_cn": "音频清理/修复",
+      "secondary_category": "audio_restoration",
+      "secondary_category_cn": "音频/人声修复"
+    },
+    {
+      "name": "becruily_invert_clean.ckpt",
+      "aliases": [
+        "becruily_invert_clean.ckpt",
+        "becruily_invert_clean"
+      ],
+      "model_type": "mel_band_roformer",
+      "architecture": "mel_band_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "vocal/vocal_instrumental_dual/becruily_invert_clean.ckpt",
+      "config_relpath": "vocal/vocal_instrumental_dual/becruily_invert_clean.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 456627235,
+      "target_stem": "clean acapella (invert cleanup)",
+      "publish_date": "2026-08-26",
+      "author": "becruily",
+      "notes": "",
+      "primary_category": "vocal",
+      "primary_category_cn": "人声",
+      "secondary_category": "vocal_instrumental_dual",
+      "secondary_category_cn": "人声/伴奏"
+    },
+    {
+      "name": "BS_Roformer_FNF2.ckpt",
+      "aliases": [
+        "BS_Roformer_FNF2.ckpt",
+        "BS_Roformer_FNF2"
+      ],
+      "model_type": "bs_roformer",
+      "architecture": "bs_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "experimental_general/BS_Roformer_FNF2.ckpt",
+      "config_relpath": "experimental_general/BS_Roformer_FNF2.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 613634277,
+      "target_stem": "vocals / instrumental (Friday Night Funkin' songs)",
+      "publish_date": "2026-07-25",
+      "author": "MrDense267",
+      "notes": "",
+      "primary_category": "experimental_general",
+      "primary_category_cn": "实验性/通用",
+      "secondary_category": "",
+      "secondary_category_cn": ""
+    },
+    {
+      "name": "BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt",
+      "aliases": [
+        "BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt",
+        "BS-Roformer-HyperACE-Chinese-FolkOpera"
+      ],
+      "model_type": "bs_roformer",
+      "architecture": "bs_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "vocal/vocal_extraction/BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt",
+      "config_relpath": "vocal/vocal_extraction/BS-Roformer-HyperACE-Chinese-FolkOpera.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 288551093,
+      "target_stem": "vocals",
+      "publish_date": "2026-11-04",
+      "author": "pymss-project",
+      "notes": "",
+      "primary_category": "vocal",
+      "primary_category_cn": "人声",
+      "secondary_category": "vocal_extraction",
+      "secondary_category_cn": "人声提取"
+    },
+    {
+      "name": "mel_band_roformer_duality_student.ckpt",
+      "aliases": [
+        "mel_band_roformer_duality_student.ckpt",
+        "mel_band_roformer_duality_student"
+      ],
+      "model_type": "mel_band_roformer",
+      "architecture": "mel_band_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "vocal/vocal_instrumental_dual/mel_band_roformer_duality_student.ckpt",
+      "config_relpath": "vocal/vocal_instrumental_dual/mel_band_roformer_duality_student.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 420749451,
+      "target_stem": "vocals / instrumental",
+      "publish_date": "2026-10-27",
+      "author": "musetric",
+      "notes": "",
+      "primary_category": "vocal",
+      "primary_category_cn": "人声",
+      "secondary_category": "vocal_instrumental_dual",
+      "secondary_category_cn": "人声/伴奏"
+    },
+    {
+      "name": "mel_band_roformer_duality_kara2_student.ckpt",
+      "aliases": [
+        "mel_band_roformer_duality_kara2_student.ckpt",
+        "mel_band_roformer_duality_kara2_student"
+      ],
+      "model_type": "mel_band_roformer",
+      "architecture": "mel_band_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "karaoke/mel_band_roformer_duality_kara2_student.ckpt",
+      "config_relpath": "karaoke/mel_band_roformer_duality_kara2_student.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 464402411,
+      "target_stem": "vocals / instrumental",
+      "publish_date": "2026-10-27",
+      "author": "musetric",
+      "notes": "",
+      "primary_category": "karaoke",
+      "primary_category_cn": "卡拉OK",
+      "secondary_category": "",
+      "secondary_category_cn": ""
+    },
+    {
+      "name": "Xeno_Mel_voc_model.ckpt",
+      "aliases": [
+        "Xeno_Mel_voc_model.ckpt",
+        "Xeno_Mel_voc_model"
+      ],
+      "model_type": "mel_band_roformer",
+      "architecture": "mel_band_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "vocal/vocal_extraction/Xeno_Mel_voc_model.ckpt",
+      "config_relpath": "vocal/vocal_extraction/Xeno_Mel_voc_model.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 2742030157,
+      "target_stem": "vocals",
+      "publish_date": "2026-08-13",
+      "author": "DrYond3r",
+      "notes": "",
+      "primary_category": "vocal",
+      "primary_category_cn": "人声",
+      "secondary_category": "vocal_extraction",
+      "secondary_category_cn": "人声提取"
+    },
+    {
+      "name": "Mel_Band_Xen0_V3.ckpt",
+      "aliases": [
+        "Mel_Band_Xen0_V3.ckpt",
+        "Mel_Band_Xen0_V3"
+      ],
+      "model_type": "mel_band_roformer",
+      "architecture": "mel_band_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "vocal/vocal_extraction/Mel_Band_Xen0_V3.ckpt",
+      "config_relpath": "vocal/vocal_extraction/Mel_Band_Xen0_V3.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 913074539,
+      "target_stem": "vocals",
+      "publish_date": "2026-09-04",
+      "author": "DrYond3r",
+      "notes": "",
+      "primary_category": "vocal",
+      "primary_category_cn": "人声",
+      "secondary_category": "vocal_extraction",
+      "secondary_category_cn": "人声提取"
+    },
+    {
+      "name": "mini_bs_roformer_v25_46m.ckpt",
+      "aliases": [
+        "mini_bs_roformer_v25_46m.ckpt",
+        "mini_bs_roformer_v25_46m"
+      ],
+      "model_type": "bs_roformer",
+      "architecture": "bs_roformer",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "music_stems/four_stem/mini_bs_roformer_v25_46m.ckpt",
+      "config_relpath": "",
+      "auxiliary_relpaths": [],
+      "size_bytes": 92510877,
+      "target_stem": "bass/drums/other/vocals",
+      "publish_date": "2026-10-10",
+      "author": "HiDolen",
+      "notes": "transformers-style repo; yaml must be derived from MSST config",
+      "primary_category": "music_stems",
+      "primary_category_cn": "乐器分轨",
+      "secondary_category": "four_stem",
+      "secondary_category_cn": "四轨"
+    },
+    {
+      "name": "gilliaan_mdx23c_centerwide_v3beta.ckpt",
+      "aliases": [
+        "gilliaan_mdx23c_centerwide_v3beta.ckpt",
+        "gilliaan_mdx23c_centerwide_v3beta"
+      ],
+      "model_type": "mdx23c",
+      "architecture": "mdx23c",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "spatial/phantom_center_wide/gilliaan_mdx23c_centerwide_v3beta.ckpt",
+      "config_relpath": "spatial/phantom_center_wide/gilliaan_mdx23c_centerwide_v3beta.yaml",
+      "auxiliary_relpaths": [],
+      "size_bytes": 448079676,
+      "target_stem": "center / wide",
+      "publish_date": "2026-08-26",
+      "author": "gilliaan",
+      "notes": "mdx23c arch; v2e also exists in same dir",
+      "primary_category": "spatial",
+      "primary_category_cn": "空间/立体声",
+      "secondary_category": "phantom_center_wide",
+      "secondary_category_cn": "中置/宽场"
+    },
+    {
+      "name": "gilliaan_scnet_centerwide_v2.ckpt",
+      "aliases": [
+        "gilliaan_scnet_centerwide_v2.ckpt",
+        "gilliaan_scnet_centerwide_v2"
+      ],
+      "model_type": "scnet",
+      "architecture": "scnet",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "spatial/phantom_center_wide/gilliaan_scnet_centerwide_v2.ckpt",
+      "config_relpath": "",
+      "auxiliary_relpaths": [],
+      "size_bytes": 214023632,
+      "target_stem": "center / wide",
+      "publish_date": "2026-07-04",
+      "author": "gilliaan",
+      "notes": "scnet arch",
+      "primary_category": "spatial",
+      "primary_category_cn": "空间/立体声",
+      "secondary_category": "phantom_center_wide",
+      "secondary_category_cn": "中置/宽场"
+    },
+    {
+      "name": "bandit_v2_checkpoint_multi.ckpt",
+      "aliases": [
+        "bandit_v2_checkpoint_multi.ckpt",
+        "bandit_v2_checkpoint_multi"
+      ],
+      "model_type": "bandit_v2",
+      "architecture": "bandit_v2",
+      "supported": true,
+      "unsupported_reason": "",
+      "relpath": "experimental_general/bandit_v2_checkpoint_multi.ckpt",
+      "config_relpath": "",
+      "auxiliary_relpaths": [],
+      "size_bytes": 446680129,
+      "target_stem": "",
+      "publish_date": "2026-06-24",
+      "author": "jsoncx",
+      "notes": "bandit_v2; stem order unverified, mark experimental",
+      "primary_category": "experimental_general",
+      "primary_category_cn": "实验性/通用",
+      "secondary_category": "",
+      "secondary_category_cn": ""
     }
   ],
   "skipped": [],
