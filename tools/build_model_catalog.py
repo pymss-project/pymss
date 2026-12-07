@@ -36,6 +36,7 @@ import json
 import posixpath
 import sys
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -272,6 +273,10 @@ def merge_into_catalog(catalog: dict, new_entries: list[dict], meta: dict, check
     if check:
         print("\n--check mode: catalog NOT written")
         return
+    if added or updated:
+        # Revision used by pymss.catalog_remote to order downloaded catalogs
+        # against the packaged one.
+        catalog["updated_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"catalog written: {CATALOG_PATH}")
 
