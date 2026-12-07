@@ -39,6 +39,10 @@ CATALOG_URL = f"{MS_BASE_URL}/catalog.json"
 DEFAULT_CACHE_DIR = Path.home() / ".cache" / "pymss"
 CATALOG_FILENAME = "catalog.json"
 META_FILENAME = "catalog.meta.json"
+# Top-level ISO-8601 timestamp of the catalog content; orders downloaded
+# catalogs against the packaged one.
+REVISION_KEY = "updated_at"
+NEWER_VERSION_REASON = "This model requires a newer version of pymss."
 
 DEFAULT_TTL_SECONDS = 86400.0
 CONNECT_TIMEOUT_SECONDS = 3.0
@@ -142,13 +146,28 @@ def _is_valid_catalog(data) -> bool:
     if not isinstance(data, dict) or not isinstance(data.get("models"), list):
         return False
     # ModelEntry needs a name and relpath for every item; reject payloads that
-    # would raise later while building registry entries.
+    # would raise later while building registry entries. Relative paths decide
+    # where downloads are written, so any unsafe path rejects the whole catalog.
     return all(
         isinstance(item, dict)
         and isinstance(item.get("name"), str)
-        and isinstance(item.get("relpath"), str)
+        and _is_safe_relpath(item.get("relpath"))
+        and _is_safe_relpath(item.get("config_relpath", ""), allow_empty=True)
+        and isinstance(item.get("auxiliary_relpaths", []), list)
+        and all(_is_safe_relpath(path) for path in item.get("auxiliary_relpaths", []))
         for item in data["models"]
     )
+
+
+def _is_safe_relpath(value, allow_empty: bool = False) -> bool:
+    """Accept only plain forward-slash paths that stay inside the model root."""
+    if not isinstance(value, str):
+        return False
+    if not value:
+        return allow_empty
+    if "\\" in value or ":" in value or value.startswith("/"):
+        return False
+    return all(part not in ("", ".", "..") for part in value.split("/"))
 
 
 def _proxy_for(url: str) -> str | None:
@@ -403,12 +422,42 @@ def _state(source: str, meta: dict | None, data: dict) -> dict:
     }
 
 
-def resolve_catalog(builtin_loader):
+def _is_older_than(data: dict, builtin: dict) -> bool:
+    """Whether ``data`` predates the packaged catalog by ``updated_at``.
+
+    A packaged catalog without a revision accepts any downloaded catalog; a
+    downloaded catalog without one never replaces a revisioned package.
+    """
+    builtin_revision = _parse_iso(builtin.get(REVISION_KEY))
+    if builtin_revision is None:
+        return False
+    revision = _parse_iso(data.get(REVISION_KEY))
+    return revision is None or revision < builtin_revision
+
+
+def _mark_unknown_model_types(data: dict, supported_model_types: frozenset) -> dict:
+    """Flag entries whose ``model_type`` this installation cannot run."""
+    models = [
+        {**item, "supported": False, "unsupported_reason": NEWER_VERSION_REASON}
+        if item.get("supported", True) and item.get("model_type") not in supported_model_types
+        else item
+        for item in data["models"]
+    ]
+    return {**data, "models": models}
+
+
+def resolve_catalog(builtin_loader, supported_model_types=None):
     """Resolve the catalog used by this process.
+
+    Downloaded catalogs (remote or cached) are used only when they are not
+    older than the packaged catalog. Their entries with a ``model_type``
+    outside ``supported_model_types`` are reported as unsupported.
 
     Args:
         builtin_loader: Zero-argument callable returning the packaged catalog
             dictionary.
+        supported_model_types: Model types this installation can run. Defaults
+            to the model types present in the packaged catalog.
 
     Returns:
         tuple[dict, dict]: The resolved catalog data and a ``catalog_state``
@@ -418,6 +467,17 @@ def resolve_catalog(builtin_loader):
     cache_dir = _cache_dir()
     ttl = _ttl_seconds()
     url = _catalog_url()
+    builtin = builtin_loader()
+    if supported_model_types is None:
+        supported_model_types = {item.get("model_type") for item in builtin["models"]}
+    supported_model_types = frozenset(supported_model_types)
+
+    def adopt(data: dict, source: str, meta: dict | None):
+        # A downloaded catalog older than the package is still cached, so its
+        # conditional headers and TTL keep avoiding redundant downloads.
+        if _is_older_than(data, builtin):
+            return builtin, _state("builtin", None, builtin)
+        return _mark_unknown_model_types(data, supported_model_types), _state(source, meta, data)
 
     cached = _load_cache(cache_dir)
     if cached is not None and cached.meta.get("url") and cached.meta.get("url") != url:
@@ -425,7 +485,7 @@ def resolve_catalog(builtin_loader):
         cached = None
 
     if cached is not None and _is_fresh(cached, cache_dir, ttl):
-        return cached.data, _state("cache", cached.meta, cached.data)
+        return adopt(cached.data, "cache", cached.meta)
 
     if not _offline():
         deadline = time.monotonic() + STARTUP_DEADLINE_SECONDS
@@ -437,16 +497,15 @@ def resolve_catalog(builtin_loader):
         if result is not None:
             if result.unchanged and cached is not None:
                 refreshed = _refresh_meta(cache_dir, cached.meta)
-                return cached.data, _state("cache", refreshed, cached.data)
+                return adopt(cached.data, "cache", refreshed)
             if result.status == 200 and result.data is not None:
                 raw = result.raw
                 if raw is None:
                     raw = json.dumps(result.data, ensure_ascii=False).encode("utf-8")
                 meta = _build_meta(url, raw, result.data, result.headers)
                 _write_cache(cache_dir, raw, meta)
-                return result.data, _state("remote", meta, result.data)
+                return adopt(result.data, "remote", meta)
 
     if cached is not None:
-        return cached.data, _state("cache", cached.meta, cached.data)
-    data = builtin_loader()
-    return data, _state("builtin", None, data)
+        return adopt(cached.data, "cache", cached.meta)
+    return builtin, _state("builtin", None, builtin)

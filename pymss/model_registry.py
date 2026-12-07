@@ -6,6 +6,7 @@ from importlib import resources
 from pathlib import Path
 
 from . import catalog_remote
+from .user_models import KNOWN_MODEL_TYPES
 
 
 def _default_model_dir():
@@ -121,7 +122,7 @@ def load_model_catalog():
 
     Returns:
         Any: Computed result."""
-    data, state = catalog_remote.resolve_catalog(_load_builtin_catalog)
+    data, state = catalog_remote.resolve_catalog(_load_builtin_catalog, KNOWN_MODEL_TYPES)
     models = [ModelEntry.from_dict(item) for item in data["models"]]
     return {**data, "models": models, "catalog_state": state}
 

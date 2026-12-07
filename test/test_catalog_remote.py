@@ -341,3 +341,114 @@ def test_expired_deadline_makes_no_request(monkeypatch):
 
     assert catalog_remote._http_get("https://example.invalid/catalog.json", {}, time.monotonic() - 1) is None
     assert calls == []
+
+
+def _remote_returns(monkeypatch, data):
+    raw = json.dumps(data).encode("utf-8")
+    calls = []
+
+    def fake_http(url, headers, deadline):
+        calls.append(dict(headers))
+        return _catalog_response(200, data, raw, {"ETag": '"etag-r"'})
+
+    monkeypatch.setattr(catalog_remote, "http_request_json", fake_http)
+    return calls
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ("relpath", "../outside.ckpt"),
+        ("relpath", "/abs/model.ckpt"),
+        ("relpath", "C:/model.ckpt"),
+        ("relpath", r"dir\model.ckpt"),
+        ("relpath", "dir//model.ckpt"),
+        ("config_relpath", "../outside.yaml"),
+        ("auxiliary_relpaths", ["ok.bin", "../outside.bin"]),
+    ],
+)
+def test_catalog_with_unsafe_paths_is_rejected(field, value):
+    item = _model("bad_model")
+    item[field] = value
+    assert not catalog_remote._is_valid_catalog({"schema_version": 1, "models": [item]})
+
+
+def test_unsafe_remote_catalog_falls_back_to_builtin(cache_dir, monkeypatch):
+    item = _model("bad_model")
+    item["relpath"] = "../../escape.ckpt"
+    raw = json.dumps({"schema_version": 1, "models": [item]}).encode("utf-8")
+    monkeypatch.setattr(catalog_remote, "_http_get", lambda *args: catalog_remote.HttpResponse(200, {}, raw))
+
+    data, state = catalog_remote.resolve_catalog(_builtin_loader)
+
+    assert state["source"] == "builtin"
+    assert [entry["name"] for entry in data["models"]] == ["builtin_model"]
+    assert not (cache_dir / catalog_remote.CATALOG_FILENAME).exists()
+
+
+def test_remote_older_than_builtin_is_cached_but_not_used(cache_dir, monkeypatch):
+    builtin = {**BUILTIN_CATALOG, "updated_at": "2026-12-01T00:00:00+00:00"}
+    remote = {**REMOTE_CATALOG, "updated_at": "2026-11-01T00:00:00+00:00"}
+    calls = _remote_returns(monkeypatch, remote)
+
+    data, state = catalog_remote.resolve_catalog(lambda: copy.deepcopy(builtin))
+    assert state["source"] == "builtin"
+    assert [entry["name"] for entry in data["models"]] == ["builtin_model"]
+    assert (cache_dir / catalog_remote.CATALOG_FILENAME).exists()
+
+    data, state = catalog_remote.resolve_catalog(lambda: copy.deepcopy(builtin))
+    assert state["source"] == "builtin"
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("remote_revision, expected", [
+    (None, "builtin_model"),
+    ("2026-12-01T00:00:00Z", "remote_model"),
+    ("2026-12-02T00:00:00+00:00", "remote_model"),
+])
+def test_remote_revision_is_compared_with_builtin(cache_dir, monkeypatch, remote_revision, expected):
+    builtin = {**BUILTIN_CATALOG, "updated_at": "2026-12-01T00:00:00+00:00"}
+    remote = dict(REMOTE_CATALOG)
+    if remote_revision is not None:
+        remote["updated_at"] = remote_revision
+    _remote_returns(monkeypatch, remote)
+
+    data, _ = catalog_remote.resolve_catalog(lambda: copy.deepcopy(builtin))
+
+    assert [entry["name"] for entry in data["models"]] == [expected]
+
+
+def test_builtin_without_revision_accepts_remote(cache_dir, monkeypatch):
+    _remote_returns(monkeypatch, REMOTE_CATALOG)
+
+    data, state = catalog_remote.resolve_catalog(_builtin_loader)
+
+    assert state["source"] == "remote"
+    assert [entry["name"] for entry in data["models"]] == ["remote_model"]
+
+
+def test_unknown_model_types_are_marked_unsupported(cache_dir, monkeypatch):
+    future = {**_model("future_model"), "model_type": "future_arch"}
+    _remote_returns(monkeypatch, {"schema_version": 1, "models": [_model("remote_model"), future]})
+
+    data, _ = catalog_remote.resolve_catalog(_builtin_loader)
+    by_name = {entry["name"]: entry for entry in data["models"]}
+    assert by_name["remote_model"]["supported"] is True
+    assert by_name["future_model"]["supported"] is False
+    assert by_name["future_model"]["unsupported_reason"] == catalog_remote.NEWER_VERSION_REASON
+
+    data, _ = catalog_remote.resolve_catalog(_builtin_loader, supported_model_types={"future_arch"})
+    by_name = {entry["name"]: entry for entry in data["models"]}
+    assert by_name["remote_model"]["supported"] is False
+    assert by_name["future_model"]["supported"] is True
+
+
+def test_registry_marks_model_types_outside_known_set(cache_dir, monkeypatch):
+    remote = {"schema_version": 1, "models": [{**_model("remote_model"), "model_type": "bs_roformer"},
+                                              {**_model("future_model"), "model_type": "future_arch"}]}
+    _remote_returns(monkeypatch, remote)
+
+    catalog = model_registry.load_model_catalog()
+    support = {entry.name: entry.supported for entry in catalog["models"]}
+
+    assert support == {"remote_model": True, "future_model": False}
