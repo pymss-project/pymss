@@ -74,7 +74,10 @@ def _write_cache(
 
 
 @pytest.fixture(autouse=True)
-def clear_registry_caches():
+def clear_registry_caches(monkeypatch):
+    # Registry-level tests must not depend on the revision or content of the
+    # packaged catalog.
+    monkeypatch.setattr(model_registry, "_load_builtin_catalog", _builtin_loader)
     model_registry.load_model_catalog.cache_clear()
     model_registry._model_index.cache_clear()
     yield
