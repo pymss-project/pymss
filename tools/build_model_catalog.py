@@ -5,8 +5,13 @@ Automates what used to be manual research per model:
 - architecture detected from yaml model-section signature fields
 - target_stem from training.target_instrument / training.instruments / model.sources
 - size_bytes and sha256 computed from the checkpoint file
-- category fields derived from the repo directory layout (directory-is-catalog)
+- category fields taken from the catalog entries stored in the same directory
 - author / publish_date cannot be derived; passed via CLI or left as TBD markers
+
+Rescanning a model already in the catalog refreshes only file-derived fields
+(relpath, config_relpath, size_bytes, sha256). Curated fields (author,
+publish_date, target_stem, categories) are filled only when missing, unless the
+meta json sets them explicitly.
 
 Usage:
     python tools/build_model_catalog.py scan <dir> [--author NAME] [--date YYYY-MM-DD] [--check]
@@ -18,14 +23,19 @@ relative to <dir> becomes the relpath and drives category mapping.
 
 With --check the merged catalog is NOT written; a diff report prints to stdout.
 Meta json may supply per-file overrides:
-    {"<relpath or filename>": {"author": "...", "publish_date": "...", "target_stem": "..."}}
+    {"<relpath or filename>": {"author": "...", "publish_date": "...", "target_stem": "...",
+                               "primary_category": "...", "primary_category_cn": "...",
+                               "secondary_category": "...", "secondary_category_cn": "..."}}
+A model in a directory without catalog entries needs the four category fields.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import posixpath
 import sys
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import yaml
@@ -104,47 +114,32 @@ def detect_target_stem(cfg: dict) -> str:
 
 
 # --- category mapping from repo directory layout ---
+# The catalog is the source of truth: each model directory maps to the
+# category labels most commonly used by the entries already stored in it.
 
-CATEGORY_MAP = {
-    "vocal/vocal_extraction": ("vocal", "人声", "vocal_extraction", "人声提取"),
-    "vocal/vocal_instrumental_dual": ("vocal", "人声", "vocal_instrumental_dual", "人声/伴奏双输出"),
-    "vocal/duet_vocal": ("vocal", "人声", "duet_vocal", "双人声分离"),
-    "vocal/speech_vocal": ("vocal", "人声", "speech_vocal", "语音/歌声分离"),
-    "vocal/vocal_gender_chorus": ("vocal", "人声", "vocal_gender_chorus", "性别/合唱人声"),
-    "vocal/aspiration_breath": ("vocal", "人声", "aspiration_breath", "气声/呼吸声"),
-    "karaoke": ("karaoke", "卡拉OK", "", ""),
-    "instrumental": ("instrumental", "伴奏", "", ""),
-    "music_stems/four_stem": ("music_stems", "乐器分轨", "four_stem", "四轨分轨"),
-    "music_stems/six_stem": ("music_stems", "乐器分轨", "six_stem", "六轨分轨"),
-    "music_stems/mega_53_stems": ("music_stems", "乐器分轨", "mega_53_stems", "53 乐器分轨"),
-    "music_stems/drum_stems": ("music_stems", "乐器分轨", "drum_stems", "鼓组分轨"),
-    "single_instrument/guitar": ("single_instrument", "单乐器", "guitar", "吉他"),
-    "single_instrument/strings": ("single_instrument", "单乐器", "strings", "弦乐"),
-    "single_instrument/wind": ("single_instrument", "单乐器", "wind", "管乐"),
-    "single_instrument/drums_percussion": ("single_instrument", "单乐器", "drums_percussion", "鼓/打击乐"),
-    "cleanup/audio_restoration": ("cleanup", "音频清理/修复", "audio_restoration", "音频/人声修复"),
-    "cleanup/crowd_removal": ("cleanup", "音频清理/修复", "crowd_removal", "现场观众声消除"),
-    "cleanup/noise_bleed_control": ("cleanup", "音频清理/修复", "noise_bleed_control", "噪声/串音抑制"),
-    "reverb_echo_control/dereverb": ("reverb_echo_control", "混响/回声控制", "dereverb", "去混响"),
-    "reverb_echo_control/dereverb_deecho": ("reverb_echo_control", "混响/回声控制", "dereverb_deecho", "去混响去回声"),
-    "spatial/mono_stereo_duality": ("spatial", "空间/立体声", "mono_stereo_duality", "单声道/立体声分离"),
-    "spatial/phantom_center_wide": ("spatial", "空间/立体声", "phantom_center_wide", "中央/宽声像提取"),
-    "experimental_general": ("experimental_general", "实验性/通用", "", ""),
-    "legacy_models": ("legacy_models", " legacy", "", ""),
-    "legacy_vr": ("legacy_vr", "legacy VR", "", ""),
-    "special": ("special", "特殊用途", "", ""),
-}
+CategoryLabels = tuple[str, str, str, str]
 
 
-def categories_for(relpath: str) -> tuple[str, str, str, str]:
-    best = ("experimental_general", "实验性/通用", "", "")
-    best_len = -1
-    for prefix, cats in CATEGORY_MAP.items():
-        if relpath.startswith(prefix + "/") or relpath.startswith(prefix) and "/" not in relpath[len(prefix):]:
-            if len(prefix) > best_len:
-                best = cats
-                best_len = len(prefix)
-    return best
+def category_index(catalog: dict) -> dict[str, CategoryLabels]:
+    counts: dict[str, Counter] = defaultdict(Counter)
+    for item in catalog["models"]:
+        labels = (
+            item.get("primary_category", ""),
+            item.get("primary_category_cn", ""),
+            item.get("secondary_category", ""),
+            item.get("secondary_category_cn", ""),
+        )
+        counts[posixpath.dirname(item["relpath"])][labels] += 1
+    return {directory: counter.most_common(1)[0][0] for directory, counter in counts.items()}
+
+
+def categories_for(relpath: str, index: dict[str, CategoryLabels]) -> CategoryLabels | None:
+    directory = posixpath.dirname(relpath)
+    while directory:
+        if directory in index:
+            return index[directory]
+        directory = posixpath.dirname(directory)
+    return index.get("")
 
 
 def sha256_file(path: Path) -> str:
@@ -158,7 +153,22 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def build_entry(model_path: Path, relpath: str, config_path: Path | None, meta: dict, default_author: str, default_date: str, compute_hash: bool) -> dict:
+CATEGORY_FIELDS = ("primary_category", "primary_category_cn", "secondary_category", "secondary_category_cn")
+# Fields measured from the files themselves; always refreshed on rescans.
+FILE_FIELDS = ("relpath", "config_relpath", "size_bytes", "sha256")
+# Curated fields: rescans only fill them when the catalog has no value yet,
+# unless the meta json sets them explicitly.
+CURATED_FIELDS = ("author", "publish_date", "target_stem", *CATEGORY_FIELDS)
+PLACEHOLDER = "TBD"
+
+
+def file_meta_for(meta: dict, relpath: str, name: str) -> dict:
+    return meta.get(relpath) or meta.get(name) or {}
+
+
+def build_entry(model_path: Path, relpath: str, config_path: Path | None, file_meta: dict,
+                categories: CategoryLabels | None, default_author: str, default_date: str,
+                compute_hash: bool) -> dict:
     name = model_path.name
     cfg = {}
     if config_path and config_path.is_file():
@@ -171,9 +181,6 @@ def build_entry(model_path: Path, relpath: str, config_path: Path | None, meta: 
     arch = detect_architecture(model_cfg)
     stem = detect_target_stem(cfg)
 
-    file_meta = meta.get(relpath) or meta.get(name) or {}
-    primary, primary_cn, secondary, secondary_cn = categories_for(relpath)
-
     entry = {
         "name": name,
         "aliases": [name, name.rsplit(".", 1)[0]],
@@ -185,14 +192,12 @@ def build_entry(model_path: Path, relpath: str, config_path: Path | None, meta: 
         "config_relpath": relpath.rsplit(".", 1)[0] + ".yaml" if config_path else "",
         "auxiliary_relpaths": [],
         "size_bytes": model_path.stat().st_size,
-        "primary_category": primary,
-        "primary_category_cn": primary_cn,
-        "secondary_category": secondary,
-        "secondary_category_cn": secondary_cn,
-        "target_stem": file_meta.get("target_stem") or stem,
-        "publish_date": file_meta.get("publish_date") or default_date or "TBD",
-        "author": file_meta.get("author") or default_author or "TBD",
+        **dict(zip(CATEGORY_FIELDS, categories or ("", "", "", ""))),
+        "target_stem": stem,
+        "publish_date": default_date or PLACEHOLDER,
+        "author": default_author or PLACEHOLDER,
     }
+    entry.update({key: file_meta[key] for key in CURATED_FIELDS if file_meta.get(key)})
     if compute_hash:
         entry["sha256"] = sha256_file(model_path)
     notes = []
@@ -205,8 +210,10 @@ def build_entry(model_path: Path, relpath: str, config_path: Path | None, meta: 
     return entry
 
 
-def scan(root: Path, meta: dict, author: str, date: str, compute_hash: bool) -> list[dict]:
-    entries = []
+def scan(root: Path, catalog: dict, meta: dict, author: str, date: str, compute_hash: bool) -> tuple[list[dict], list[str]]:
+    index = category_index(catalog)
+    known = {item["name"] for item in catalog["models"]}
+    out, uncategorized = [], []
     for path in sorted(root.rglob("*")):
         if not path.is_file() or path.suffix.lower() not in MODEL_SUFFIXES:
             continue
@@ -215,18 +222,21 @@ def scan(root: Path, meta: dict, author: str, date: str, compute_hash: bool) -> 
         relpath = path.relative_to(root).as_posix()
         stem_yaml = path.with_suffix(".yaml")
         config = stem_yaml if stem_yaml.is_file() else None
-        entries.append((path, relpath, config))
-
-    out = []
-    for path, relpath, config in entries:
-        entry = build_entry(path, relpath, config, meta, author, date, compute_hash)
+        file_meta = file_meta_for(meta, relpath, path.name)
+        categories = categories_for(relpath, index)
+        if path.name not in known and categories is None and not all(file_meta.get(key) for key in CATEGORY_FIELDS):
+            uncategorized.append(relpath)
+        entry = build_entry(path, relpath, config, file_meta, categories, author, date, compute_hash)
         out.append(entry)
         print(f"  {relpath}: arch={entry['architecture']} stem={entry['target_stem']!r} cfg={'yes' if config else 'NO'}")
-    return out
+    return out, uncategorized
 
 
-def merge_into_catalog(new_entries: list[dict], check: bool) -> None:
-    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+def _is_missing(value) -> bool:
+    return value in (None, "", PLACEHOLDER)
+
+
+def merge_into_catalog(catalog: dict, new_entries: list[dict], meta: dict, check: bool) -> None:
     by_name = {m["name"]: m for m in catalog["models"]}
     added, updated, unchanged = [], [], []
     for entry in new_entries:
@@ -234,15 +244,24 @@ def merge_into_catalog(new_entries: list[dict], check: bool) -> None:
         if existing is None:
             catalog["models"].append(entry)
             added.append(entry["name"])
-        elif json.dumps({k: existing.get(k) for k in entry}, sort_keys=True) != json.dumps(entry, sort_keys=True):
-            diff_keys = [k for k in entry if existing.get(k) != entry[k]]
-            existing.update(entry)
+            continue
+        explicit = file_meta_for(meta, entry["relpath"], entry["name"])
+        # An empty value means the scan found nothing (e.g. no sibling yaml);
+        # keep the catalog value instead of clearing it.
+        changes = {key: entry[key] for key in FILE_FIELDS if entry.get(key)}
+        for key in CURATED_FIELDS:
+            if explicit.get(key) or (_is_missing(existing.get(key)) and not _is_missing(entry.get(key))):
+                changes[key] = entry[key]
+        diff_keys = [key for key, value in changes.items() if existing.get(key) != value]
+        if diff_keys:
+            existing.update({key: changes[key] for key in diff_keys})
             updated.append((entry["name"], diff_keys))
         else:
             unchanged.append(entry["name"])
 
     catalog["model_count"] = len(catalog["models"])
     catalog["supported_count"] = sum(1 for m in catalog["models"] if m.get("supported"))
+    catalog["unsupported_count"] = catalog["model_count"] - catalog["supported_count"]
 
     print(f"\nmerge result: +{len(added)} added, ~{len(updated)} updated, ={len(unchanged)} unchanged")
     for name in added:
@@ -273,12 +292,19 @@ def main() -> int:
         meta = {}
         if args.meta:
             meta = json.loads(args.meta.read_text(encoding="utf-8"))
+        catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
         print(f"scanning {args.directory} ...")
-        entries = scan(args.directory, meta, args.author, args.date, not args.no_hash)
+        entries, uncategorized = scan(args.directory, catalog, meta, args.author, args.date, not args.no_hash)
         if not entries:
             print("no model files found")
             return 1
-        merge_into_catalog(entries, args.check)
+        if uncategorized:
+            print("\nno catalog category matches these directories; set "
+                  f"{', '.join(CATEGORY_FIELDS)} for them in --meta:", file=sys.stderr)
+            for relpath in uncategorized:
+                print(f"  {relpath}", file=sys.stderr)
+            return 1
+        merge_into_catalog(catalog, entries, meta, args.check)
     return 0
 
 
