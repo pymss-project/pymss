@@ -21,8 +21,11 @@ from .model_registry import (
 )
 
 
-HF_REPO = "baicai1145/pymss"
-MS_REPO = "baicai1145/pymss"
+HF_REPO = "pymss-project/pymss-models"
+MS_REPO = "pymss-project/pymss-models"
+# Legacy personal mirrors (kept online for reference; supersets live in the org repo above).
+LEGACY_HF_REPO = "baicai1145/pymss"
+LEGACY_MS_REPO = "baicai1145/pymss"
 HF_BASE_URL = f"https://huggingface.co/{HF_REPO}/resolve/main"
 MS_BASE_URL = f"https://www.modelscope.cn/models/{MS_REPO}/resolve/master"
 MS_FILES_API = f"https://www.modelscope.cn/api/v1/models/{MS_REPO}/repo/files?Revision=master&Recursive=true"
@@ -652,7 +655,7 @@ def _cached_model_is_usable(entry, files):
     return all(_already_valid(dest, *_catalog_size_and_hash(entry, relpath)) for relpath, dest in files)
 
 
-def download_model(model_name, model_dir=None, source="modelscope", endpoint=None, verify=True, force=False, timeout=30, progress_callback=None, proxy=None):
+def download_model(model_name, model_dir=None, source="modelscope", endpoint=None, verify=True, force=False, timeout=30, progress_callback=None, proxy=None, verify_remote=False):
     """Download all files required by one catalog model.
 
     The downloader resolves the model from the pymss catalog, downloads the
@@ -673,11 +676,10 @@ def download_model(model_name, model_dir=None, source="modelscope", endpoint=Non
             the final URL is ``endpoint/relative/catalog/path`` and ``source``
             is ignored for URL construction. Defaults to None.
         verify (bool, optional): Validate using available size/hash metadata.
-            A usable local cache is reused without network access. ModelScope
-            index metadata is optional and is fetched only for that source.
-            Offline checks use the catalog's primary size/hash and require
-            non-empty config/auxiliary files; they cannot verify unknown hashes.
-            Custom endpoints skip catalog and source-index checks. Defaults to True.
+            A usable local cache is reused without network access. Checks use
+            the catalog's primary size/hash and require non-empty
+            config/auxiliary files; they cannot verify unknown hashes. Custom
+            endpoints skip catalog checks. Defaults to True.
         force (bool, optional): Whether to redownload files even when existing
             local files appear valid. Defaults to False.
         timeout (int, optional): Network timeout in seconds. Defaults to 30.
@@ -690,6 +692,11 @@ def download_model(model_name, model_dir=None, source="modelscope", endpoint=Non
             standard ``HTTPS_PROXY``/``HTTP_PROXY`` environment variables; an
             empty string forces a direct connection. SOCKS proxies require the
             ``pymss[proxy]`` extra (PySocks). Defaults to None.
+        verify_remote (bool, optional): Fetch the ModelScope file index for
+            authoritative size/sha256 cross-checks before downloading. Only
+            meaningful for ``source="modelscope"`` without a custom endpoint;
+            when False, catalog metadata plus HTTP Content-Length drive
+            validation. Defaults to False.
 
     Returns:
         dict: Download result with ``entry`` (``ModelEntry``), ``downloaded``
@@ -718,7 +725,7 @@ def download_model(model_name, model_dir=None, source="modelscope", endpoint=Non
     if use_catalog and not force and _cached_model_is_usable(entry, files):
         return {"entry": entry, "downloaded": [], "skipped": [str(dest) for _, dest in files]}
     index = None
-    if use_catalog and source == "modelscope":
+    if use_catalog and verify_remote and source == "modelscope":
         try:
             index = fetch_modelscope_file_index(timeout=timeout, proxy=proxy)
         except (urllib.error.URLError, OSError, json.JSONDecodeError) as error:

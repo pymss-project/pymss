@@ -43,7 +43,7 @@ def test_missing_metadata_cannot_certify_empty_or_truncated_weights(model, exist
     result = download.download_model("fixture")
     assert result["downloaded"] == [str(model.files[0][1])]
     assert model.transfer.call_args.args[2] == len(model.payloads["weights.ckpt"])
-    model.fetch.assert_called_once()
+    model.fetch.assert_not_called()
 
 
 @pytest.mark.parametrize("empty", [False, True])
@@ -69,7 +69,7 @@ def test_available_index_keeps_published_hash_validation(model):
     model.fetch.return_value = {"weights.ckpt": {
         "Size": 6, "Sha256": hashlib.sha256(model.payloads["weights.ckpt"]).hexdigest(),
     }}
-    result = download.download_model("fixture")
+    result = download.download_model("fixture", verify_remote=True)
     assert str(model.files[0][1]) in result["downloaded"]
     assert model.transfer.call_args_list[0].args[3] == model.fetch.return_value["weights.ckpt"]["Sha256"]
 
@@ -79,7 +79,7 @@ def test_force_still_downloads_every_file(model):
         dest.write_bytes(model.payloads[dest.name])
     result = download.download_model("fixture", force=True)
     assert len(result["downloaded"]) == 2
-    model.fetch.assert_called_once()
+    model.fetch.assert_not_called()
 
 
 @pytest.mark.parametrize("options", [{"verify": False}, {"endpoint": "https://custom.invalid"}])
@@ -108,7 +108,7 @@ def test_file_download_failure_is_not_hidden_by_optional_metadata(model):
 def test_invalid_proxy_is_not_treated_as_a_metadata_outage(model):
     model.fetch.side_effect = download.ProxyError("invalid proxy")
     with pytest.raises(download.ProxyError, match="invalid proxy"):
-        download.download_model("fixture")
+        download.download_model("fixture", verify_remote=True)
     model.transfer.assert_not_called()
 
 
@@ -129,6 +129,29 @@ def test_catalog_hash_still_rejects_same_size_corruption_during_outage(model):
     model.entry.sha256 = hashlib.sha256(model.payloads["weights.ckpt"]).hexdigest()
     model.files[0][1].write_bytes(b"broken")
     model.files[1][1].write_bytes(model.payloads["config.yaml"])
-    result = download.download_model("fixture")
+    result = download.download_model("fixture", verify_remote=True)
     assert result["downloaded"] == [str(model.files[0][1])]
     assert model.transfer.call_args.args[3] == model.entry.sha256
+    model.fetch.assert_called_once()
+
+
+def test_default_download_skips_index_but_verify_remote_overrides_catalog(model):
+    model.files[1][1].write_bytes(model.payloads["config.yaml"])
+    model.fetch.side_effect = None
+    model.fetch.return_value = {"weights.ckpt": {
+        "Size": model.entry.size_bytes + 1, "Sha256": "remote-hash",
+    }}
+
+    result = download.download_model("fixture")
+    assert str(model.files[0][1]) in result["downloaded"]
+    model.fetch.assert_not_called()
+    assert model.transfer.call_args.args[2] == model.entry.size_bytes
+    assert model.transfer.call_args.args[3] == ""
+
+    model.files[0][1].unlink()
+    model.transfer.reset_mock()
+    result = download.download_model("fixture", verify_remote=True)
+    assert str(model.files[0][1]) in result["downloaded"]
+    model.fetch.assert_called_once_with(timeout=30, proxy=None)
+    assert model.transfer.call_args.args[2] == model.entry.size_bytes + 1
+    assert model.transfer.call_args.args[3] == "remote-hash"
