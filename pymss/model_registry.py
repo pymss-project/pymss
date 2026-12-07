@@ -5,6 +5,9 @@ from functools import lru_cache
 from importlib import resources
 from pathlib import Path
 
+from . import catalog_remote
+from .user_models import KNOWN_MODEL_TYPES
+
 
 def _default_model_dir():
     """Implement the default model dir helper.
@@ -100,19 +103,39 @@ class ModelEntry:
         )
 
 
+def _load_builtin_catalog():
+    """Read the catalog packaged with the installed pymss distribution."""
+    with resources.files("pymss.resources").joinpath("model_catalog.json").open(encoding="utf-8") as f:
+        return json.load(f)
+
+
 @lru_cache(maxsize=1)
 def load_model_catalog():
     """Load model catalog.
+
+    Resolves the catalog through the remote-update layer, which prefers a fresh
+    local cache, then a remote download, then a stale cache, and finally the
+    packaged catalog.
 
     Args:
         None: This callable does not accept user-provided arguments.
 
     Returns:
         Any: Computed result."""
-    with resources.files("pymss.resources").joinpath("model_catalog.json").open(encoding="utf-8") as f:
-        data = json.load(f)
+    data, state = catalog_remote.resolve_catalog(_load_builtin_catalog, KNOWN_MODEL_TYPES)
     models = [ModelEntry.from_dict(item) for item in data["models"]]
-    return {**data, "models": models}
+    return {**data, "models": models, "catalog_state": state}
+
+
+def get_catalog_state():
+    """Return the source metadata for the resolved model catalog.
+
+    Returns:
+        dict: Mapping with ``source``, ``fetched_at``, and ``version`` keys."""
+    return load_model_catalog()["catalog_state"]
+
+
+catalog_state = get_catalog_state
 
 
 @lru_cache(maxsize=1)
