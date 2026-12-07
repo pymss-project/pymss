@@ -8,7 +8,7 @@
   },
   "generated_from": "benchmark_results/model_catalog/all_models_capability_catalog.json + all_models filesystem",
   "model_count": 347,
-  "supported_count": 347,
+  "supported_count": 345,
   "models": [
     {
       "name": "Apollo_LQ_MP3_restoration.ckpt",
@@ -33,7 +33,8 @@
       "secondary_category_cn": "音频/人声修复",
       "target_stem": "restored",
       "publish_date": "2024-09-06",
-      "author": "Kai Li, Yi Luo, JusperLee"
+      "author": "Kai Li, Yi Luo, JusperLee",
+      "sha256": "99d9af7f1ff20e63c393035513a655392818d66b4d7fc23d658175c1f15e8d76"
     },
     {
       "name": "apollo_model.ckpt",
@@ -55,7 +56,8 @@
       "secondary_category_cn": "音频/人声修复",
       "target_stem": "restored",
       "publish_date": "2024-09-27",
-      "author": "Lew, deton24"
+      "author": "Lew, deton24",
+      "sha256": "61b93332da9cde13925b2726b0b31167b05bc20030271b19a583ccf76d69354b"
     },
     {
       "name": "apollo_model_v2.ckpt",
@@ -77,7 +79,8 @@
       "secondary_category_cn": "音频/人声修复",
       "target_stem": "restored",
       "publish_date": "2024-11-03",
-      "author": "Lew, deton24"
+      "author": "Lew, deton24",
+      "sha256": "d9255c2f43b467840260dc4c0f99f26bcdb0a7c3523d7b5165d13322ca955b41"
     },
     {
       "name": "model_apollo_vocals_ep_54.ckpt",
@@ -99,7 +102,8 @@
       "secondary_category_cn": "音频/人声修复",
       "target_stem": "restored",
       "publish_date": "2025-05-30",
-      "author": "baicai1145"
+      "author": "baicai1145",
+      "sha256": "59e1311f93e1f0fde6d5d11fa69d97e41cdee39be38f0cf4ccb80cfce34b2a2b"
     },
     {
       "name": "mel_band_roformer_crowd_aufr33_viperx_sdr_8.7144.ckpt",
@@ -121,7 +125,8 @@
       "secondary_category_cn": "人群/观众声移除",
       "target_stem": "crowd",
       "publish_date": "2024-06-08",
-      "author": "aufr33, viperx"
+      "author": "aufr33, viperx",
+      "sha256": "ca8799531fe51c94172cc047226209ed48bf7d8c02e04671795a15d2a1c318af"
     },
     {
       "name": "denoise_mel_band_roformer_aufr33_aggr_sdr_27.9768.ckpt",
@@ -143,7 +148,8 @@
       "secondary_category_cn": "降噪/串音抑制",
       "target_stem": "dry",
       "publish_date": "2024-08-03",
-      "author": "aufr33"
+      "author": "aufr33",
+      "sha256": "a25e3b233722cd81e2de7b8e798a3fef29d4b9799ccacda60b0dc958a1e2a5bb"
     },
     {
       "name": "denoise_mel_band_roformer_aufr33_sdr_27.9959.ckpt",
@@ -165,7 +171,8 @@
       "secondary_category_cn": "降噪/串音抑制",
       "target_stem": "dry",
       "publish_date": "2024-08-03",
-      "author": "aufr33"
+      "author": "aufr33",
+      "sha256": "7c1c39191edc34e942ca7f2346ce6b6c0e1208a5f76349ffce6f696bd12910de"
     },
     {
       "name": "kimmel_unwa_ft2_bleedless.ckpt",
@@ -187,7 +194,8 @@
       "secondary_category_cn": "降噪/串音抑制",
       "target_stem": "vocals",
       "publish_date": "2025-01-29",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "3c450bd66a98b49dd03231fc5ebb84121eef8418236b179423c2b171d62b04d9"
     },
     {
       "name": "mel_band_roformer_bleed_suppressor_v1.ckpt",
@@ -209,7 +217,8 @@
       "secondary_category_cn": "降噪/串音抑制",
       "target_stem": "Instrumental",
       "publish_date": "2025-10-24",
-      "author": "niobures"
+      "author": "niobures",
+      "sha256": "a9a9d10faa7f8997676a78e66d741d7acb9cc449334763f3c8f626d68ec6e575"
     },
     {
       "name": "mel_band_roformer_denoise_debleed_gabox.ckpt",
@@ -231,7 +240,8 @@
       "secondary_category_cn": "降噪/串音抑制",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-12",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "91aa7a546ed2e93482e4629c982d35b0d258bb3de6eeab497fd91658cc86c7fd"
     },
     {
       "name": "mel_band_roformer_instrumental_bleedless_v1_gabox.ckpt",
@@ -253,7 +263,8 @@
       "secondary_category_cn": "降噪/串音抑制",
       "target_stem": "Instrumental",
       "publish_date": "2025-01-22",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "de972fb724601beef237abe94c8b934c73218e9baf3e344ab4c2333276e5cfe7"
     },
     {
       "name": "mel_band_roformer_instrumental_bleedless_v2_gabox.ckpt",
@@ -275,7 +286,8 @@
       "secondary_category_cn": "降噪/串音抑制",
       "target_stem": "Instrumental",
       "publish_date": "2025-01-22",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "6109687febb8f18cd5a45207fee35f18ba8b9467b18a4b2e982a3b7dc04a9d72"
     },
     {
       "name": "mel_band_roformer_instrumental_bleedless_v3_gabox.ckpt",
@@ -297,7 +309,8 @@
       "secondary_category_cn": "降噪/串音抑制",
       "target_stem": "Instrumental",
       "publish_date": "2025-03-04",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "5578545e094e584835b3184310ed1b12072f15d4b6ed8f4359ecc17358a66676"
     },
     {
       "name": "apollo_model_uni.ckpt",
@@ -319,7 +332,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "restored",
       "publish_date": "2024-11-27",
-      "author": "Lew, deton24"
+      "author": "Lew, deton24",
+      "sha256": "11433256eca90143d32f1108d156ac756fd0201fbc69e5f736def4062fb52186"
     },
     {
       "name": "BS-Roformer_LargeV1.ckpt",
@@ -341,7 +355,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2025-01-18",
-      "author": "jarredou"
+      "author": "jarredou",
+      "sha256": "3d1334565bb9e4c08f4b3891d5ac39e269b511baf66024a3fd8a10112d52b945"
     },
     {
       "name": "bs_roformer_anvuew_sdr_12.45.ckpt",
@@ -363,7 +378,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2025-11-09",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "8d0f72ad0ac4154f5f4c3cdf230880bbb9a5bd01dc610241a2abfe787f0d7784"
     },
     {
       "name": "BS_Roformer_FNF_V1.ckpt",
@@ -385,7 +401,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "Voices",
       "publish_date": "2026-04-21",
-      "author": "MrDense267"
+      "author": "MrDense267",
+      "sha256": "10b6f24495595f976390083ba115371d29b0fd600400488342f168935da3e834"
     },
     {
       "name": "bs_roformer_ft1_anvuew_sdr_12.55.ckpt",
@@ -407,7 +424,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2026-04-18",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "60347271e8493fdff28ef558c3b2297afb869a1f4462594ed548038264bec395"
     },
     {
       "name": "bs_roformer_mag_anvuew.ckpt",
@@ -429,7 +447,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2026-03-12",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "16792de7af1a5d5293debec24d4566b13b645e6707776234409cce7697ea933d"
     },
     {
       "name": "bs_roformer_revive.ckpt",
@@ -451,7 +470,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2025-05-11",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "f1d7e4bfdfef07c6b2bc1d65283a7d03c3c38f8c7dbc8d729b785f93c8b8699a"
     },
     {
       "name": "bs_roformer_revive2.ckpt",
@@ -473,7 +493,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2025-05-12",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "58098850c882a7472dad39f99fb8040ce6eaafe671cfe9881d89aea276bbb5f5"
     },
     {
       "name": "bs_roformer_revive3e.ckpt",
@@ -495,7 +516,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2025-05-31",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "1b0751b9a15c591407c3b77f08eb4ad3005e42e96051f3f2b39760f1130c467b"
     },
     {
       "name": "checkpoint-cmn_state_dict.ckpt",
@@ -517,7 +539,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
-      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou"
+      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
+      "sha256": "f4099d1e87130ec930e99fd56089062a6192a4141a5a2305d2e92ededd0688c1"
     },
     {
       "name": "checkpoint-deu_state_dict.ckpt",
@@ -539,7 +562,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
-      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou"
+      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
+      "sha256": "67cb1e2c8d8b34c0072237ce5f326d5f64ca3eb8fb2d5f8d90680b39903d8b8d"
     },
     {
       "name": "checkpoint-eng_state_dict.ckpt",
@@ -561,7 +585,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
-      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou"
+      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
+      "sha256": "4ff55ca2699f043bf2451288fe6d4738dde59767b67e28b4f23a1dd33bf4e99a"
     },
     {
       "name": "checkpoint-fao_state_dict.ckpt",
@@ -583,7 +608,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
-      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou"
+      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
+      "sha256": "bae55e12a54dea95ce7827f86b0fc15f2ebd2df625272ed9b9bba2677c60c4a5"
     },
     {
       "name": "checkpoint-fra_state_dict.ckpt",
@@ -605,7 +631,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
-      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou"
+      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
+      "sha256": "0f27f67f45263d2110179c9e57270dc59319fe4382de051956e7efff937672df"
     },
     {
       "name": "checkpoint-spa_state_dict.ckpt",
@@ -627,7 +654,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
-      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou"
+      "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
+      "sha256": "0ba2813404727c0ae9e7895a6dc757ff0bcb0e21dc7e4b9159ba04c3e91a3d70"
     },
     {
       "name": "Fullness.ckpt",
@@ -649,7 +677,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "Instrumental",
       "publish_date": "2025-08-26",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "c67f47fa84146c8182f0061c194a51782439fe732e6ffecb810f0e4af7026f6d"
     },
     {
       "name": "INSTV8.ckpt",
@@ -671,7 +700,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "Instrumental",
       "publish_date": "2025-03-05",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "5d51dae045064a5817cd7588c46bfe2f93542d4dbe66c1e1a6e75ca081299a53"
     },
     {
       "name": "INSTV9.ckpt",
@@ -693,7 +723,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "Instrumental",
       "publish_date": "2025-03-05",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "3b689ffa942c48353bbad9e8df7b96d61a24b5c50256b0052579b327552565c8"
     },
     {
       "name": "mel_band_roformer_small.ckpt",
@@ -715,7 +746,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-11",
-      "author": "Aname-Tommy"
+      "author": "Aname-Tommy",
+      "sha256": "20cc592a9dff7dc34a3fb0bf399cd68c950b03ff5f334725e74feb3d0186272f"
     },
     {
       "name": "melband_roformer_small_v1.ckpt",
@@ -737,7 +769,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2024-10-09",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "9a1b9f3c32946b66781b82d5de856703d0fdf3359f047830c1373c0310dcb522"
     },
     {
       "name": "MelBandRoformerBigSYHFTV1.ckpt",
@@ -759,7 +792,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2024-11-11",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "e2327e3e81f19e67c307f8c830c54267c09ecb0e9c6ad2b40a80c310899c955f"
     },
     {
       "name": "MelBandRoformerSYHFT.ckpt",
@@ -781,7 +815,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2024-11-02",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "f319dfcde4396ea3106658f457f5eb0bc577e113491f61ae8bab216fe84b0c0c"
     },
     {
       "name": "MelBandRoformerSYHFTB1.ckpt",
@@ -803,7 +838,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2025-01-26",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "739df364e7e07d072e60850c91bc525b2f8a7de468b29dcc8a948ac67cd754f3"
     },
     {
       "name": "MelBandRoformerSYHFTV2.5.ckpt",
@@ -825,7 +861,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2024-11-07",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "916e3a2c1e63b1457bcad823b98ca705e4933deffd2a5ab3a370e10f68bf47e2"
     },
     {
       "name": "MelBandRoformerSYHFTV2.ckpt",
@@ -847,7 +884,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2024-11-05",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "2e99f8efa5315300c197295592bd7e56c21c1d77e1884c904b5128c54a2a4632"
     },
     {
       "name": "MelBandRoformerSYHFTV3Epsilon.ckpt",
@@ -869,7 +907,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2024-11-10",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "4c886092e4aae13aa089263a0d54d483643f58c16ec221aed37268e2c1031397"
     },
     {
       "name": "merge_syhft.ckpt",
@@ -891,7 +930,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2024-12-31",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "e00f50365e5e87990f0f2ce4f9ae68ffc5dd82d2b37718a430bb046706265e00"
     },
     {
       "name": "model2.ckpt",
@@ -913,7 +953,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2025-01-27",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "5942ddaa713ee92f660098a5241572b6f05e46c4014f8836ac2130b35dc03516"
     },
     {
       "name": "model3.ckpt",
@@ -935,7 +976,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "vocals",
       "publish_date": "2025-01-27",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "b889c8efdf19e3332e5f29834545aaa2c0287d3125c08dfa00273170702ad2cb"
     },
     {
       "name": "model_bs_roformer_ep_937_sdr_10.5309.ckpt",
@@ -957,7 +999,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "No Drum-Bass",
       "publish_date": "2024-03-29",
-      "author": "viperx, playdasegunda"
+      "author": "viperx, playdasegunda",
+      "sha256": "a2e825a03bc908cb04dbd88eddeefbf5147dd1cf1f95cebf453d9dbfabec494b"
     },
     {
       "name": "model_jazz_scnet.ckpt",
@@ -979,7 +1022,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "drums/bass/piano/other",
       "publish_date": "2025-06-29",
-      "author": "jorisvaneyghen"
+      "author": "jorisvaneyghen",
+      "sha256": "0db306f83f69afd1ec4d391d6d452e3b1a49862c68d7a8b41097368965b487ff"
     },
     {
       "name": "model_mel_band_roformer_ep_3_sdr_14.8359.ckpt",
@@ -1001,7 +1045,8 @@
       "secondary_category_cn": "通用源分离",
       "target_stem": "dry",
       "publish_date": "2026-04-14",
-      "author": "yuluoye"
+      "author": "yuluoye",
+      "sha256": "49248d3e106e95f351b4a51942b87c00b6c3d3f6c0da11f6cf4d86b2d8ba55f9"
     },
     {
       "name": "bs_roformer_inst_hyperacev2.ckpt",
@@ -1023,7 +1068,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "instrument",
       "publish_date": "2025-12-20",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "4d61178ef966d2b4e9ad456ffbbc6fd5b2828df07a7af32931142c1a5ff1fe6f"
     },
     {
       "name": "essid_mel_inst.ckpt",
@@ -1045,7 +1091,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-05-16",
-      "author": "Essid"
+      "author": "Essid",
+      "sha256": "5ce4ee5c6d57122d69fd74705c9abe009be24e1d74711d0907fdfbe4eff1260c"
     },
     {
       "name": "essid_mel_inst_old.ckpt",
@@ -1067,7 +1114,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-05-11",
-      "author": "Essid"
+      "author": "Essid",
+      "sha256": "a90e6c282f3b5fc146b08748865766fa2d5b9c404551191e5efe13f1bade145d"
     },
     {
       "name": "Inst_ExperimentalV1.ckpt",
@@ -1089,7 +1137,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-03-27",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "fb19b968287d31b6d229816342aa7f08f7e4010b7c61be2427fbdb0c04a8a020"
     },
     {
       "name": "Inst_Fv8.ckpt",
@@ -1111,7 +1160,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-12-08",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "026caebb240226f64b1611e623735bb14c042f772464292aa1a26e896a759cc5"
     },
     {
       "name": "Inst_Fv9.ckpt",
@@ -1133,7 +1183,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-06-09",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "a6c02cd154bb49d6d08044a8dc935a94ec26d09f2a0e6a03cc80a65d05a98ff2"
     },
     {
       "name": "inst_gaboxFlowersV10.ckpt",
@@ -1155,7 +1206,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2026-01-04",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "fe3aa51927beb60ff345b8b672c11760fb8bdaa6039d8c61631416a5b4f7a047"
     },
     {
       "name": "Inst_GaboxFv9.ckpt",
@@ -1177,7 +1229,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-12-23",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "068d29a54e71f69ed871ca410e09b9877e153ad1439e825bd093573ea4de5762"
     },
     {
       "name": "Inst_GaboxV7.ckpt",
@@ -1199,7 +1252,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-27",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "e725a860176acb475d983a1ddd9c1a99a619c69cc9ceda808dd294d10db746a5"
     },
     {
       "name": "last_mel_band_roformer.ckpt",
@@ -1221,7 +1275,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-09-19",
-      "author": "Essid"
+      "author": "Essid",
+      "sha256": "25a20a3660cc609d25e57880ee2a52d6933efd10636bf849386aeef3ea3b7ca3"
     },
     {
       "name": "mel_band_roformer_instrumental_2_gabox.ckpt",
@@ -1243,7 +1298,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-08",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "e03ca459c339f88b7521c367c897d0c3f5362b38a6cdb96cb28e625ca0f9931e"
     },
     {
       "name": "mel_band_roformer_instrumental_3_gabox.ckpt",
@@ -1265,7 +1321,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-08",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "f9ec9f299cf617bf6afe1c382f4b0761cd9bee78323da94889951812328e10fb"
     },
     {
       "name": "mel_band_roformer_instrumental_becruily.ckpt",
@@ -1287,7 +1344,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2024-12-27",
-      "author": "becruily"
+      "author": "becruily",
+      "sha256": "a8da6632a1c25efb1c9be783ce9ea367d226d4b918cd6c3717c8b1d7a396041d"
     },
     {
       "name": "mel_band_roformer_instrumental_fullness_noise_v4_gabox.ckpt",
@@ -1309,7 +1367,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-01-26",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "f50296e913b9af3b5b3b961e92877ef0d4a74f9a433e796e89960c4c2b1abe53"
     },
     {
       "name": "mel_band_roformer_instrumental_fullness_v1_gabox.ckpt",
@@ -1331,7 +1390,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-01-21",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "31140eccf271d2a9e8a538b092b1f70dfd6471aa5ad163b22bccc758b9f38b62"
     },
     {
       "name": "mel_band_roformer_instrumental_fullness_v2_gabox.ckpt",
@@ -1353,7 +1413,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-01-22",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "c446c34551333dd3d45b8d0708658a10f28c5e289f8ec27b5f0e22803681bef3"
     },
     {
       "name": "mel_band_roformer_instrumental_fullness_v3_gabox.ckpt",
@@ -1375,7 +1436,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-01-26",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "fbb229209a8942d34664e19d2f4862e357ea3108a4e8c04b69aa0aba523a4481"
     },
     {
       "name": "mel_band_roformer_instrumental_fullness_v4_gabox.ckpt",
@@ -1397,7 +1459,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-10-05",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "b03d9bf0fc643dabf006dee38fd798140b4884c1b65c573b4488c1a2a876ad84"
     },
     {
       "name": "mel_band_roformer_instrumental_fv7z_gabox.ckpt",
@@ -1419,7 +1482,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-06-20",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "ef229f0dcd370c1767e4292981c59e5248814da45f32bfacebcc0f28adaa30a1"
     },
     {
       "name": "mel_band_roformer_instrumental_fv8_gabox.ckpt",
@@ -1441,7 +1505,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-05-10",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "50bfa127d21f419e0da89730867d28c7ac4484c9473e6f313d036bc8b429df80"
     },
     {
       "name": "mel_band_roformer_instrumental_fv8b_gabox.ckpt",
@@ -1463,7 +1528,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-06-02",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "5a28f79ae38b92caaeb37c5ccdf3912316b135414353ec0d5553d507e3de8ef7"
     },
     {
       "name": "mel_band_roformer_instrumental_fvx_gabox.ckpt",
@@ -1485,7 +1551,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-28",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "545ef13b0cdbac505818a38db98e09c54e7c03ea17b4e0c895a531bfa352fa59"
     },
     {
       "name": "mel_band_roformer_instrumental_gabox.ckpt",
@@ -1507,7 +1574,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-01-21",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "7b3ad6bd8bed3aaaa4d9320ea2ca910d140196a2302186db1754f3a8d8e16fb1"
     },
     {
       "name": "mel_band_roformer_instrumental_instv5_gabox.ckpt",
@@ -1529,7 +1597,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-01-27",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "38e935cf1e97afcc1de84d0bdb87dd8090bad530fa0df28e707d16448e1d38e2"
     },
     {
       "name": "mel_band_roformer_instrumental_instv5n_gabox.ckpt",
@@ -1551,7 +1620,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-12",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "175203923fac3e52ae00e7e37d41e8a7fef5020b6ee4e4144f4786daabc54b34"
     },
     {
       "name": "mel_band_roformer_instrumental_instv6_gabox.ckpt",
@@ -1573,7 +1643,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-06",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "677951b8556a27abe32e39705640638826e78101fa901a51ad73d20522be6d25"
     },
     {
       "name": "mel_band_roformer_instrumental_instv6n_gabox.ckpt",
@@ -1595,7 +1666,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-16",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "802f3e5d183d7c4b50dea147c320e61634f5be6ff55fa899fdebeaf0f3cf7f42"
     },
     {
       "name": "mel_band_roformer_instrumental_instv7_gabox.ckpt",
@@ -1617,7 +1689,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-26",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "1b4f12d81fd7fb02f38609216d59f0e42b3dca655fd90ca275ab5321b3e4d9aa"
     },
     {
       "name": "mel_band_roformer_instrumental_instv7n_gabox.ckpt",
@@ -1639,7 +1712,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-02-28",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "b0ca36af5d1314be46b56c8a53b6be02f98511fa5d7e3e196fd895755e65be3c"
     },
     {
       "name": "mel_band_roformer_instrumental_instv8_gabox.ckpt",
@@ -1661,7 +1735,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-04-10",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "4d7d97418012e1d241853260d82330869c3e945ffdef9d7841fd90f5b24f20ff"
     },
     {
       "name": "mel_band_roformer_instrumental_instv8n_gabox.ckpt",
@@ -1683,7 +1758,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-03-25",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "25920c876e601d4ccbf1684b19ecdac4b9fcfcc7f48d2c095d81040ec3fecbea"
     },
     {
       "name": "model_mel_band_roformer_ep_0_sdr_11.4805.ckpt",
@@ -1706,7 +1782,8 @@
       "target_stem": "Vocals",
       "target_instrument_override": "Vocals",
       "publish_date": "2025-09-18",
-      "author": "Essid"
+      "author": "Essid",
+      "sha256": "12219998d4fcf208636472d48efc4a05fa42d3e3e68c5f7abfcb9fd8dac9b9d1"
     },
     {
       "name": "model_mel_band_roformer_ep_0_sdr_16.8230.ckpt",
@@ -1728,7 +1805,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2024-12-02",
-      "author": "Essid"
+      "author": "Essid",
+      "sha256": "da1da5e35fd83f5abd77a313b91a59bd3d23c7d60d39a0b4a54893c7f6807c03"
     },
     {
       "name": "Neo_InstVFX.ckpt",
@@ -1750,7 +1828,8 @@
       "secondary_category_cn": "伴奏/无人声提取",
       "target_stem": "Instrumental",
       "publish_date": "2025-10-05",
-      "author": "natanworkspace"
+      "author": "natanworkspace",
+      "sha256": "10d95b882c81c2b462d54f35c4c5b81ac6eee04f6e3746af95a79066010b012a"
     },
     {
       "name": "bs_karaoke_gabox_IS.ckpt",
@@ -1772,7 +1851,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "vocals",
       "publish_date": "2025-10-22",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "db8357825398d4231031ad1ab4aa12a94bcaad8d67e8ce5e4b3c5b48fdee1d4f"
     },
     {
       "name": "bs_roformer_karaoke_anvuew.ckpt",
@@ -1794,7 +1874,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "Vocals",
       "publish_date": "2025-10-17",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "206d04757cb5f75ca3b55f8a0a48f5c26aa2351d4ff3c7adbfc9affa30ea3ae4"
     },
     {
       "name": "bs_roformer_karaoke_frazer_becruily.ckpt",
@@ -1816,7 +1897,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "Vocals",
       "publish_date": "2025-09-08",
-      "author": "becruily"
+      "author": "becruily",
+      "sha256": "eb90ee24c1154d83fbcfd27e96182f19e061557cc6e4746953125e08c29389f9"
     },
     {
       "name": "mel_band_karaoke_fusion_aggressive.ckpt",
@@ -1838,7 +1920,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "Vocals",
       "publish_date": "2025-07-20",
-      "author": "Gonzaluigi"
+      "author": "Gonzaluigi",
+      "sha256": "a769b82198727e243ed95cecbfb14bec6e3ddf16ba7b5dc9ab3bc130bb2e88b8"
     },
     {
       "name": "mel_band_karaoke_fusion_standard.ckpt",
@@ -1860,7 +1943,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "Vocals",
       "publish_date": "2025-07-20",
-      "author": "Gonzaluigi"
+      "author": "Gonzaluigi",
+      "sha256": "1b22f8715c73e5de48dd57230b46b6c08ddf90e45e6bd086e793330e12f3f2d0"
     },
     {
       "name": "mel_band_roformer_bve_gonza.ckpt",
@@ -1882,7 +1966,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "Lead",
       "publish_date": "2025-07-27",
-      "author": "Gonzaluigi"
+      "author": "Gonzaluigi",
+      "sha256": "e003bbb97ebef78c59cd6b46c5fc3d0f2303cd49f6fb98eb8b8f0f8075899ae3"
     },
     {
       "name": "mel_band_roformer_karaoke_becruily.ckpt",
@@ -1904,7 +1989,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "Vocals/Instrumental",
       "publish_date": "2025-04-15",
-      "author": "becruily"
+      "author": "becruily",
+      "sha256": "d3aa262ac01df870b9fc033e9c7b6cad33fe04fc9c148b6c40841326a515a0e0"
     },
     {
       "name": "mel_band_roformer_karaoke_gabox.ckpt",
@@ -1926,7 +2012,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "Vocals",
       "publish_date": "2025-02-26",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "303fc631e7aa587e9dc1e6ac4bb3667c6ba53aacb6b6a90abcfcf57935b92bd8"
     },
     {
       "name": "mel_band_roformer_karaoke_gabox_v2.ckpt",
@@ -1948,7 +2035,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "Vocals",
       "publish_date": "2025-07-31",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "ec34be50327aeaf1a996c27977f5c30d1ac80c0076d69683d3e5184c31ea29d3"
     },
     {
       "name": "model_mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt",
@@ -1970,7 +2058,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "karaoke",
       "publish_date": "2024-08-16",
-      "author": "aufr33, viperx"
+      "author": "aufr33, viperx",
+      "sha256": "1de20d459332fe8869aeb01327a31df0032262706e1365114e852dc271779813"
     },
     {
       "name": "small_karaoke_gaboxaufr.ckpt",
@@ -1992,7 +2081,8 @@
       "secondary_category_cn": "卡拉OK/和声",
       "target_stem": "Vocals",
       "publish_date": "2026-02-28",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "6182fc508c0791d5a2ee4121b51f5ae9115a1bdbd209a8688b0620f4fd17fdca"
     },
     {
       "name": "0d19c1c6-0f06f20e.th",
@@ -2014,7 +2104,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2021-11-12",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "0f06f20ed6ddc8058fa72ccc4845f3a88916eff7d007b623924193de217bbcf4"
     },
     {
       "name": "1ef250f1-592467ce.th",
@@ -2036,7 +2127,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2022-08-30",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "592467cef0b0d878bc66fe38c8456353ff435334331baab08e1dc82beeefd596"
     },
     {
       "name": "75fc33f5-1941ce65.th",
@@ -2058,7 +2150,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2022-11-16",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "1941ce654b11df4132b9f4eae408556b4c83fad6fe26b4bc0dbcb36b975befb3"
     },
     {
       "name": "7d865c68-3d5dd56b.th",
@@ -2080,7 +2173,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2021-11-12",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "3d5dd56b5bc986f136dff98655ded22b2b033f465ccec7a28640a6b15fd71ed6"
     },
     {
       "name": "7ecf8ec1-70f50cc9.th",
@@ -2102,7 +2196,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2021-11-12",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "70f50cc947d08f32e6dd8e2b687d398fa5ef9e51d1bd7600e32205d1f44be6b9"
     },
     {
       "name": "902315c2-b39ce9c9.th",
@@ -2124,7 +2219,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2022-08-30",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "b39ce9c97b5603fbaee99ec59fe1d2db570c77a37356c9c85542d881517c3302"
     },
     {
       "name": "9a6b4851-03af0aa6.th",
@@ -2146,7 +2242,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2022-08-30",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "03af0aa64af2c4f0795659c265fdead238fab31c064a8a4b5b051c1b22c8ad48"
     },
     {
       "name": "cfa93e08-61801ae1.th",
@@ -2168,7 +2265,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2021-11-12",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "61801ae1567d606c97a9c3469e943ae306d0a873eeb60d623ae7cfc7042b3f68"
     },
     {
       "name": "demucs-e07c671f.th",
@@ -2190,7 +2288,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2021-04-28",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "e07c671f8da9f16450730df0e4815e97c07555f3dc0a06d236201c268b372e33"
     },
     {
       "name": "demucs.th",
@@ -2212,7 +2311,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2020-01-31",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "f6c4148ba0dc92242d82d7b3f2af55c77bd7cb4ff1a0a3028a523986f36a3cfd"
     },
     {
       "name": "demucs48_hq-28a1282c.th",
@@ -2234,7 +2334,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2021-05-11",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "28a1282c89ced9b343d284f61ed32cc3d03ce3e9d356076539924189d94c4eb5"
     },
     {
       "name": "demucs_extra-3646af93.th",
@@ -2256,7 +2357,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2021-04-28",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "3646af93cb495138aefd44801dc792cbfdd6e31ebced741c5707ce4461fbc4c6"
     },
     {
       "name": "demucs_extra.th",
@@ -2278,7 +2380,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2020-01-31",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "3331bcc5d09ba1d791c3cf851970242b0bb229ce81dbada557b6d39e8c6a6a87"
     },
     {
       "name": "demucs_unittest-09ebc15f.th",
@@ -2300,7 +2403,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2021-04-28",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "09ebc15ff947a7a8ed10ed6d8a1210f8c33189ea3bb3d0202310cb8d12968157"
     },
     {
       "name": "e51eebcc-c1b80bdd.th",
@@ -2322,7 +2426,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2021-11-12",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "c1b80bdd6de58274abf359e66822a76f49ce2b9f086fc5dc917ac14598e6bebf"
     },
     {
       "name": "ebf34a2db.th",
@@ -2344,7 +2449,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "dbdd521017d706829716055df8a86e7ee5d05a590508488c82ffb551c6edb918"
     },
     {
       "name": "fa0cb7f9-100d8bf4.th",
@@ -2366,7 +2472,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2022-08-30",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "100d8bf4dc5e228edfd9bb7a2ec44ad9f44d8f0a845964d38ee8c11ea8ca1399"
     },
     {
       "name": "HTDemucs4_FT_other.th",
@@ -2388,7 +2495,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2022-11-16",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "ef3bcb9c8b40d14ae5d51b6db2587339cc12c6b77c0be151ce6d69002e087bf2"
     },
     {
       "name": "light.th",
@@ -2410,7 +2518,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2020-01-31",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "79d1ee3c1541c729c552327756954340a1a46a11ce0009dea77dc583e4b6269c"
     },
     {
       "name": "tasnet-beb46fac.th",
@@ -2432,7 +2541,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2021-04-28",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "beb46fac044130652e64e0316447478762d76e03596cabf1cf483f4ac7cfbb0a"
     },
     {
       "name": "tasnet.th",
@@ -2454,7 +2564,8 @@
       "secondary_category_cn": "Demucs/HTDemucs 系列",
       "target_stem": "",
       "publish_date": "2020-01-31",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "be56693f6a5c4854b124f95bb9dd043f3167614898493738ab52e25648bec8a2"
     },
     {
       "name": "UVR-BVE-4B_SN-44100-1.pth",
@@ -2476,7 +2587,8 @@
       "secondary_category_cn": "VR 伴唱/和声",
       "target_stem": "Vocals/Instrumental",
       "publish_date": "2023-09-19",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "56165bdfa0dd5df7930ff76652200dc287e1bfef622bba5c812c736dc22067fe"
     },
     {
       "name": "UVR-De-Echo-Aggressive.pth",
@@ -2498,7 +2610,8 @@
       "secondary_category_cn": "VR 去回声",
       "target_stem": "No Echo/Echo",
       "publish_date": "2023-04-26",
-      "author": "FoxJoy, UVR"
+      "author": "FoxJoy, UVR",
+      "sha256": "1bd1d79d9c5d1b17d20f96f8a9f8aff1b55a83014f70712446bf420c0188e0a0"
     },
     {
       "name": "UVR-De-Echo-Normal.pth",
@@ -2520,7 +2633,8 @@
       "secondary_category_cn": "VR 去回声",
       "target_stem": "No Echo/Echo",
       "publish_date": "2023-04-26",
-      "author": "FoxJoy, UVR"
+      "author": "FoxJoy, UVR",
+      "sha256": "b849dd575643b075c257fb7a96c2ef5a79d7a5e7df74a2b319ad47118f1ee769"
     },
     {
       "name": "UVR-DeEcho-DeReverb.pth",
@@ -2542,7 +2656,8 @@
       "secondary_category_cn": "VR 去回声+去混响",
       "target_stem": "No Reverb/Reverb",
       "publish_date": "2023-05-09",
-      "author": "FoxJoy, UVR"
+      "author": "FoxJoy, UVR",
+      "sha256": "e644028ec82865dc0fe082bc6fea85a43f7c71cfe375caee2da2d154aa661ee7"
     },
     {
       "name": "UVR-DeNoise-Lite.pth",
@@ -2564,7 +2679,8 @@
       "secondary_category_cn": "VR 降噪",
       "target_stem": "Noise/No Noise",
       "publish_date": "2023-06-14",
-      "author": "FoxJoy, UVR"
+      "author": "FoxJoy, UVR",
+      "sha256": "0023492fe98c406817b5253965de19ede65d1c147db015a3a428f07602e99571"
     },
     {
       "name": "UVR-DeNoise.pth",
@@ -2586,7 +2702,8 @@
       "secondary_category_cn": "VR 降噪",
       "target_stem": "Noise/No Noise",
       "publish_date": "2023-06-14",
-      "author": "FoxJoy, UVR"
+      "author": "FoxJoy, UVR",
+      "sha256": "5addf43ece5bddd18da9f575a02d7ffdb32342414e6ad7ac8d1dd7a04138a628"
     },
     {
       "name": "UVR-DeReverb-aufr33-jarredou_4band_v4_ms_fullband.pth",
@@ -2608,7 +2725,8 @@
       "secondary_category_cn": "VR 去混响",
       "target_stem": "Dry/Reverb",
       "publish_date": "2024-09-12",
-      "author": "aufr33, jarredou"
+      "author": "aufr33, jarredou",
+      "sha256": "fff726b0adf09f2eadc2151645557db81e1a01fe15d91f9bbbfa9b50a007f1fd"
     },
     {
       "name": "Harmonic_Noise_Separation_yxlllc.pth",
@@ -2630,7 +2748,8 @@
       "secondary_category_cn": "VR 谐波/噪声分离",
       "target_stem": "No Aspiration/Aspiration",
       "publish_date": "2024-06-14",
-      "author": "yxlllc"
+      "author": "yxlllc",
+      "sha256": "d4dd9f8259692f9ceb5b05d86fd53553ef582a1c65184f4cfff2e00cdfe33dd2"
     },
     {
       "name": "7_HP2-UVR.pth",
@@ -2652,7 +2771,8 @@
       "secondary_category_cn": "VR HP2 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "545ee733b704a263bf6f75328c5ed14f0fb439dcda7a6e8f53c8cecb92877afe"
     },
     {
       "name": "8_HP2-UVR.pth",
@@ -2674,7 +2794,8 @@
       "secondary_category_cn": "VR HP2 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "e072299a87cf3fcdd36da6adc6d2837bed0c07a208775a7678c3d5deeea58f79"
     },
     {
       "name": "9_HP2-UVR.pth",
@@ -2696,7 +2817,8 @@
       "secondary_category_cn": "VR HP2 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "a99d032ed8c9d59077a8a41f0ceccb279d59ec10c87102167a283151d25ad9a2"
     },
     {
       "name": "1_HP-UVR.pth",
@@ -2718,7 +2840,8 @@
       "secondary_category_cn": "VR 伴奏/无人声提取",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "d9c654305888fe09668078ade76962b32d3782848f158192da7403a650e935a6"
     },
     {
       "name": "2_HP-UVR.pth",
@@ -2740,7 +2863,8 @@
       "secondary_category_cn": "VR 伴奏/无人声提取",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "26d6400d2d2e90811ba2381828c8c3519196097375af524c3d0edd969acf5356"
     },
     {
       "name": "5_HP-Karaoke-UVR.pth",
@@ -2762,7 +2886,8 @@
       "secondary_category_cn": "VR 和声/伴唱",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "fe00891defbb61f4261500af22f7624f1a3df8dc75fa3998d1aece02e6be4537"
     },
     {
       "name": "6_HP-Karaoke-UVR.pth",
@@ -2784,7 +2909,8 @@
       "secondary_category_cn": "VR 和声/伴唱",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "4ce7eaaa9e56f09366b788aebf6d3a72aec8145692c56f1e090e4e7e2d7ce65f"
     },
     {
       "name": "MGM_HIGHEND_v4.pth",
@@ -2806,7 +2932,8 @@
       "secondary_category_cn": "VR MGM 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "67bf5241072ae938ae0e6bec44d2d8307d9db81a5299382a5cfe12188131f9ce"
     },
     {
       "name": "MGM_LOWEND_A_v4.pth",
@@ -2828,7 +2955,8 @@
       "secondary_category_cn": "VR MGM 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "c5def7a35afecde33a77db214b3e9eeff0e47e8329ff5522d33332bc02b4b0e3"
     },
     {
       "name": "MGM_LOWEND_B_v4.pth",
@@ -2850,7 +2978,8 @@
       "secondary_category_cn": "VR MGM 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "93d6a08abf6357e5f37d4eb6892267520f5bb9e90f45486b08a0857d5fcb2ec8"
     },
     {
       "name": "MGM_MAIN_v4.pth",
@@ -2872,7 +3001,8 @@
       "secondary_category_cn": "VR MGM 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "0e6f0c0592333a3b215f61ac1e01f6c24c059f903f0789cf634e92daffae1dce"
     },
     {
       "name": "10_SP-UVR-2B-32000-1.pth",
@@ -2894,7 +3024,8 @@
       "secondary_category_cn": "VR SP 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "a178d8a8bc2c992bc5e5a045ef5ab8706d55c375d1bfe34700c1946d6c2d28b6"
     },
     {
       "name": "11_SP-UVR-2B-32000-2.pth",
@@ -2916,7 +3047,8 @@
       "secondary_category_cn": "VR SP 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "9e80e69ecd2244496710fa77e7d2c785bad93e2a87a7def65c38272cc9fd1613"
     },
     {
       "name": "12_SP-UVR-3B-44100.pth",
@@ -2938,7 +3070,8 @@
       "secondary_category_cn": "VR SP 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "5b826e6a44dbe007bde36c720bb2afeed008348cef1b61e35898fee5282d3918"
     },
     {
       "name": "13_SP-UVR-4B-44100-1.pth",
@@ -2960,7 +3093,8 @@
       "secondary_category_cn": "VR SP 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "afb84b3d1da4a7e24033e5a0e85dbde2ac5f5e4b1e839788748735ac3bcc5046"
     },
     {
       "name": "14_SP-UVR-4B-44100-2.pth",
@@ -2982,7 +3116,8 @@
       "secondary_category_cn": "VR SP 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "78404d85d6e4e11a3d2362f6577fc398f77406b7881fbac402e0c6191d6efca1"
     },
     {
       "name": "15_SP-UVR-MID-44100-1.pth",
@@ -3004,7 +3139,8 @@
       "secondary_category_cn": "VR SP 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "bd03d4061ce34569e8df9e0a13a235af7ff0d3c0c3def491db4439f9ff344dd0"
     },
     {
       "name": "16_SP-UVR-MID-44100-2.pth",
@@ -3026,7 +3162,8 @@
       "secondary_category_cn": "VR SP 系列",
       "target_stem": "Instrumental/Vocals",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "f0e5025987670f963a339db861b078d8526bf912f0ce2e00f732a7f0a3e846cc"
     },
     {
       "name": "3_HP-Vocal-UVR.pth",
@@ -3048,7 +3185,8 @@
       "secondary_category_cn": "VR 人声提取",
       "target_stem": "Vocals/Instrumental",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "7d3f9be265b2f2c3d684f23a9905674627c2552e0f6b5f36325cef8dc1f0ff6b"
     },
     {
       "name": "4_HP-Vocal-UVR.pth",
@@ -3070,7 +3208,8 @@
       "secondary_category_cn": "VR 人声提取",
       "target_stem": "Vocals/Instrumental",
       "publish_date": "2022-07-21",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "295d1e1e3a52c17a040a4a6fe390214ad8ca0797f091b7c6d8db97d247a27271"
     },
     {
       "name": "17_HP-Wind_Inst-UVR.pth",
@@ -3092,7 +3231,8 @@
       "secondary_category_cn": "VR 风声/管乐伴奏",
       "target_stem": "No Woodwinds/Woodwinds",
       "publish_date": "2023-03-20",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "acc6d472b4b478da9c9ab5af45b167749e05a7f65b30c7d5988b3700a513aeee"
     },
     {
       "name": "model_bandit_plus_dnr_sdr_11.47.ckpt",
@@ -3114,7 +3254,8 @@
       "secondary_category_cn": "DNR 对话/音乐/音效分轨",
       "target_stem": "Speech/Music/Effects",
       "publish_date": "2023-11-20",
-      "author": "Karn N. Watcharasupat, ZFTurbo"
+      "author": "Karn N. Watcharasupat, ZFTurbo",
+      "sha256": "c48284779f7d1258a6527d3aaa18a532d45c1f506e2dcc25d5ab179a8c5e2573"
     },
     {
       "name": "gilliaan_drumsV1.ckpt",
@@ -3136,7 +3277,8 @@
       "secondary_category_cn": "鼓/打击乐",
       "target_stem": "drums/other",
       "publish_date": "2026-06-03",
-      "author": "gilliaan"
+      "author": "gilliaan",
+      "sha256": "f60c4370257257301922dec9c6528cfab1b82b02d772ae0a0090cb566d4c4ca7"
     },
     {
       "name": "bs_roformer_4stems_ft.ckpt",
@@ -3158,7 +3300,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2025-01-16",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "a64c61c5972fe3fdf331d98f06bb4d6e237147c83a4bc71fd4e00e254c9b7652"
     },
     {
       "name": "HTDemucs4.th",
@@ -3180,7 +3323,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2022-11-16",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4"
     },
     {
       "name": "mel_band_roformer_4stems_large_ver1.ckpt",
@@ -3202,7 +3346,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2025-04-12",
-      "author": "Aname-Tommy"
+      "author": "Aname-Tommy",
+      "sha256": "a2ca1ac95e203d2630994c3d4a0cebabd7160e70bb010adab794843340fb704f"
     },
     {
       "name": "mel_band_roformer_4stems_xl_ver1.ckpt",
@@ -3224,7 +3369,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2025-04-12",
-      "author": "Aname-Tommy"
+      "author": "Aname-Tommy",
+      "sha256": "ca5f7c78543d84c369319f226b7337a6cc0b2e1a75d20409fc3ebde32686e94b"
     },
     {
       "name": "MelBandRoformer4StemFTLarge.ckpt",
@@ -3246,7 +3392,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2025-02-07",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "590358e6abe3255d87d7173ca2e4005de082f14cbb466ea4c5ffedbcc3964506"
     },
     {
       "name": "model_bs_roformer_ep_17_sdr_9.6568.ckpt",
@@ -3268,7 +3415,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-28",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "3e9daecd70aaed5b5a0d1f861cc4d77eaa45afb3fc6301b1cf32c1be0f5868fb"
     },
     {
       "name": "model_mel_band_roformer_ep_168_sdr_7.8127.ckpt",
@@ -3290,7 +3438,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "3138fef1739d5a922d50258ea50805e5b55a3e795a5b593fcb0650980b5d8128"
     },
     {
       "name": "model_mel_band_roformer_ep_1_sdr_8.2175.ckpt",
@@ -3312,7 +3461,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "c50eb0498511fff2d7f3fc6d6385addae1d7cd6219c87a5be64f0a501e10eaf9"
     },
     {
       "name": "model_mel_band_roformer_ep_38_sdr_6.4698.ckpt",
@@ -3334,7 +3484,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "1e00a25bbfb5caafa3a93c1d3133ad256e32e4021552c91e20d3804ca27a6f95"
     },
     {
       "name": "model_mel_band_roformer_ep_7_sdr_6.8652.ckpt",
@@ -3356,7 +3507,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "bf2a6fd552005adc95b80f23d23517fa95a474c22f4490b31c4aafeee5003ca1"
     },
     {
       "name": "model_mel_band_roformer_experimental_ep_15_sdr_6.4908.ckpt",
@@ -3378,7 +3530,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "7164a4962b6e43a53cec05dcc866428a77b111d1569b2ba7bba103bc55a0127c"
     },
     {
       "name": "model_mel_band_roformer_experimental_ep_166_sdr_6.7022.ckpt",
@@ -3400,7 +3553,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "c8067adba1853a07cbd041c35915b08e9386fbd8516d619655a4ce458fef2636"
     },
     {
       "name": "model_mel_band_roformer_experimental_ep_48_sdr_7.0412.ckpt",
@@ -3422,7 +3576,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "2faf9582ad8811ddc573925c54c91b5c8471cbe66805de404d5fb611d59adaac"
     },
     {
       "name": "model_mel_band_roformer_experimental_ep_53_sdr_5.1235.ckpt",
@@ -3444,7 +3599,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "b6b2d654d257cb84d4546846253a098dc3cf17ce87568c00e35e41f48c9b52e7"
     },
     {
       "name": "model_mel_band_roformer_experimental_ep_9_sdr_6.5254.ckpt",
@@ -3466,7 +3622,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "8c25e58bca49df88438e96f9a7ac6f5e00cda64b7228384cd9af499ab9b88596"
     },
     {
       "name": "model_scnet_ep_36_sdr_10.0891.ckpt",
@@ -3488,7 +3645,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2025-06-18",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "ac25975f0f5704f3d1a3c3c251505b7a0f417a22eafe82773440ee4f7e14b74f"
     },
     {
       "name": "model_scnet_ep_54_sdr_9.8051.ckpt",
@@ -3510,7 +3668,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-12-12",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "fd889cc1d97619ccac59280ecc859c190cd3cc1b1557fbe3a19b1610bb67e410"
     },
     {
       "name": "model_scnet_sdr_9.3244.ckpt",
@@ -3532,7 +3691,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-08-20",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "fe550315a76e8f4aed8475d7d5952137504a3b6c63b3adcef2443bfe73aac540"
     },
     {
       "name": "SCNet-large_starrytong_fixed.ckpt",
@@ -3554,7 +3714,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-09-25",
-      "author": "starrytong, ZFTurbo"
+      "author": "starrytong, ZFTurbo",
+      "sha256": "65900dfa07d6b6e5d784c0f143920200a4bd281d6e78a806c549d0b912d5885e"
     },
     {
       "name": "scnet_checkpoint_musdb18.ckpt",
@@ -3576,7 +3737,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-07-10",
-      "author": "starrytong, ZFTurbo"
+      "author": "starrytong, ZFTurbo",
+      "sha256": "1bc0d1abb20bfdf966dcd07637bafd03e4bc13653d09ef18bc9b3e342eafe2aa"
     },
     {
       "name": "ver2.ckpt",
@@ -3598,7 +3760,8 @@
       "secondary_category_cn": "四轨分离",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2025-03-02",
-      "author": "SYH99999"
+      "author": "SYH99999",
+      "sha256": "835ce9fa6651769c28ad5a2c87f9220b003a461d7d6c57ebe0898fff5479138c"
     },
     {
       "name": "bs_mega_53stem_accordion_mvsep.ckpt",
@@ -3621,7 +3784,8 @@
       "target_stem": "accordion",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_accordion_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "aafcbe186aaec0489d28e388d9d1d3c12660c5640a8494bdaf3cbfee60c08c78"
     },
     {
       "name": "bs_mega_53stem_acoustic-guitar_mvsep.ckpt",
@@ -3644,7 +3808,8 @@
       "target_stem": "acoustic-guitar",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_acoustic-guitar_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "fa386b2e7b1ea4f12b9b5c557444c0dc78648ef4ee299de2759d86457e182b3e"
     },
     {
       "name": "bs_mega_53stem_back-vocal_mvsep.ckpt",
@@ -3667,7 +3832,8 @@
       "target_stem": "back-vocal",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_back-vocal_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "9e60a9057340574977b0f858084113d952ba4731a7bbe054bf49d1d5338ca9d9"
     },
     {
       "name": "bs_mega_53stem_banjo_mvsep.ckpt",
@@ -3690,7 +3856,8 @@
       "target_stem": "banjo",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_banjo_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "7f9d0ad56db9289c767d41104156c2dce5b88631e05958bc78479b77e62e4f0d"
     },
     {
       "name": "bs_mega_53stem_bass_mvsep.ckpt",
@@ -3713,7 +3880,8 @@
       "target_stem": "bass",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_bass_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "b17600dd1c2027a72ab34180ff6191d3bdeb786db9fbb13c58337c33fc10163c"
     },
     {
       "name": "bs_mega_53stem_bassoon_mvsep.ckpt",
@@ -3736,7 +3904,8 @@
       "target_stem": "bassoon",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_bassoon_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "2d7329356a80027377e11d6d20c1c37a6b1c8a97e6fc502379142ba88773caae"
     },
     {
       "name": "bs_mega_53stem_bells_mvsep.ckpt",
@@ -3759,7 +3928,8 @@
       "target_stem": "bells",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_bells_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "6328f387259bb50ef12e36d3ef6cc5703520a0a89cd3bd743cf4f420f87701b8"
     },
     {
       "name": "bs_mega_53stem_bowed_strings_mvsep.ckpt",
@@ -3782,7 +3952,8 @@
       "target_stem": "bowed_strings",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_bowed_strings_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "598a644d78dd6a385140b2134733eef42d9525805a84d55f224c80a1ca39ff61"
     },
     {
       "name": "bs_mega_53stem_brass_mvsep.ckpt",
@@ -3805,7 +3976,8 @@
       "target_stem": "brass",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_brass_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "e7d7bf86a031f3253019ff9dc424485d8085946fc428ab66522c568ee17b8027"
     },
     {
       "name": "bs_mega_53stem_cello_mvsep.ckpt",
@@ -3828,7 +4000,8 @@
       "target_stem": "cello",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_cello_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "bb6600ebc4dfe1d896d221073d114f51902a0b385afa23503034b9e8befba62c"
     },
     {
       "name": "bs_mega_53stem_clarinet_mvsep.ckpt",
@@ -3851,7 +4024,8 @@
       "target_stem": "clarinet",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_clarinet_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "3c4ac033c03727943a491e05dc9c9aebbd92afc3d8e83b3484881e9ed3f3dde7"
     },
     {
       "name": "bs_mega_53stem_congas_mvsep.ckpt",
@@ -3874,7 +4048,8 @@
       "target_stem": "congas",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_congas_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "78885092a3fdf0f63f349ba34e8fa4ff1ef84959a7e94f544b437e2404af5287"
     },
     {
       "name": "bs_mega_53stem_digital-piano_mvsep.ckpt",
@@ -3897,7 +4072,8 @@
       "target_stem": "digital-piano",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_digital-piano_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "481c741ff36208c9b11860297ff5c9a502873662724d35a437bf64aaade890bd"
     },
     {
       "name": "bs_mega_53stem_dobro_mvsep.ckpt",
@@ -3920,7 +4096,8 @@
       "target_stem": "dobro",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_dobro_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "a8b99b1b837f04200cbb5b99d33c0ea2ac46bb76424879385d8fc6dde8abfe0b"
     },
     {
       "name": "bs_mega_53stem_double-bass_mvsep.ckpt",
@@ -3943,7 +4120,8 @@
       "target_stem": "double-bass",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_double-bass_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "731d7bcaae4ce02f5a19116c1b5c1004bfe7208d14cc6b93aaab2753c0302cfb"
     },
     {
       "name": "bs_mega_53stem_drums_mvsep.ckpt",
@@ -3966,7 +4144,8 @@
       "target_stem": "drums",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_drums_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "abfa64203417f0874aa3936320b1666364ef1badd917f5613a3017d0ea73c7a2"
     },
     {
       "name": "bs_mega_53stem_electric-guitar_mvsep.ckpt",
@@ -3989,7 +4168,8 @@
       "target_stem": "electric-guitar",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_electric-guitar_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "cd506bfce9474f91a31001967f2c4935ce4e67f643da3df20d04058da927c553"
     },
     {
       "name": "bs_mega_53stem_flute_mvsep.ckpt",
@@ -4012,7 +4192,8 @@
       "target_stem": "flute",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_flute_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "65dfa1e2c093165812cbdf8945715e7f71566bc3a8196ecad3edce1d29bb2e45"
     },
     {
       "name": "bs_mega_53stem_french-horn_mvsep.ckpt",
@@ -4035,7 +4216,8 @@
       "target_stem": "french-horn",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_french-horn_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "484b9e68a962891daffb1d671f847509a7e6c7f72de42c445c774881dfe2c420"
     },
     {
       "name": "bs_mega_53stem_glockenspiel_mvsep.ckpt",
@@ -4058,7 +4240,8 @@
       "target_stem": "glockenspiel",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_glockenspiel_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "dc18ac41fb8e0e1cf2dcb290d67c9e2f7a295f380e91864eda9f3cc805015231"
     },
     {
       "name": "bs_mega_53stem_guitar_mvsep.ckpt",
@@ -4081,7 +4264,8 @@
       "target_stem": "guitar",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_guitar_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "9e4524d60cc7eb01eae4048ecda6e3fbf9a9a404e12838f4ed58b8dfb733762d"
     },
     {
       "name": "bs_mega_53stem_harmonica_mvsep.ckpt",
@@ -4104,7 +4288,8 @@
       "target_stem": "harmonica",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_harmonica_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "90f9e794573c6492695efb18c5bd8967f28f7a1832aa9d237a2ebe53ffd7347c"
     },
     {
       "name": "bs_mega_53stem_harp_mvsep.ckpt",
@@ -4127,7 +4312,8 @@
       "target_stem": "harp",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_harp_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "5fde42f720b062391e5a62df3b0ab86244bb0a6471b4896db3677e88cbf90ef6"
     },
     {
       "name": "bs_mega_53stem_harpsichord_mvsep.ckpt",
@@ -4150,7 +4336,8 @@
       "target_stem": "harpsichord",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_harpsichord_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "362f6c681a465aea21d3d4b8d8eba29e0e2ae41152bf0b8798201cfb00f32ee1"
     },
     {
       "name": "bs_mega_53stem_hh_mvsep.ckpt",
@@ -4173,7 +4360,8 @@
       "target_stem": "hh",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_hh_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "94901a05d358f16b2de4064eec45f0947bb28bf239040a3fe79e2ae7fadd2984"
     },
     {
       "name": "bs_mega_53stem_keys_mvsep.ckpt",
@@ -4196,7 +4384,8 @@
       "target_stem": "keys",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_keys_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "4bc2bde8c5b26d5e22720304deace45dfeaffb2d02dc07922a8f2be17d82c844"
     },
     {
       "name": "bs_mega_53stem_kick_mvsep.ckpt",
@@ -4219,7 +4408,8 @@
       "target_stem": "kick",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_kick_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "ad914b83f9ef13bedf9608771f4f1a86174e27a84f7f235dc2d1dd91bab85fbc"
     },
     {
       "name": "bs_mega_53stem_lead-vocal_mvsep.ckpt",
@@ -4242,7 +4432,8 @@
       "target_stem": "lead-vocal",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_lead-vocal_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "7622ef83040f3a1e683d4250af10bcc52ebc36f0b4188ff2101d23c6dae310ce"
     },
     {
       "name": "bs_mega_53stem_mandolin_mvsep.ckpt",
@@ -4265,7 +4456,8 @@
       "target_stem": "mandolin",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_mandolin_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "1a5589c6ee51a8f3f87f68e48aaf41792c31f63d5c0eaba497ae0ecd4bb6a675"
     },
     {
       "name": "bs_mega_53stem_marimba_mvsep.ckpt",
@@ -4288,7 +4480,8 @@
       "target_stem": "marimba",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_marimba_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "559835d6525898228f1ebcfac770ed44185217e547159a3c0f836391637fc3e8"
     },
     {
       "name": "bs_mega_53stem_oboe_mvsep.ckpt",
@@ -4311,7 +4504,8 @@
       "target_stem": "oboe",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_oboe_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "7de88790f82b86af910f943f5a31f30237c48997011e6123c5922449f2a22285"
     },
     {
       "name": "bs_mega_53stem_organ_mvsep.ckpt",
@@ -4334,7 +4528,8 @@
       "target_stem": "organ",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_organ_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "14c1c2a26fbd5061be85a31a170b6989ba296871895905ea6a1a048d200895ba"
     },
     {
       "name": "bs_mega_53stem_percussion_mvsep.ckpt",
@@ -4357,7 +4552,8 @@
       "target_stem": "percussion",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_percussion_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "82187665185d51e6050b4d6afaf45e7acafd85d1eefffd86c47ac0aa601e089f"
     },
     {
       "name": "bs_mega_53stem_piano_mvsep.ckpt",
@@ -4380,7 +4576,8 @@
       "target_stem": "piano",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_piano_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "8e58ad544386136028ec1f5764bb95a235235492144112d94782ff1333905fe9"
     },
     {
       "name": "bs_mega_53stem_saxophone_mvsep.ckpt",
@@ -4403,7 +4600,8 @@
       "target_stem": "saxophone",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_saxophone_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "7027da3852828194f224f5f822582a38015b0afc452fe3e407229084c10de6a9"
     },
     {
       "name": "bs_mega_53stem_sitar_mvsep.ckpt",
@@ -4426,7 +4624,8 @@
       "target_stem": "sitar",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_sitar_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "32683e3fcddebe1a5605fb5cffc76f8e89ec19d35f0ed49fe6f0f31476fd37d1"
     },
     {
       "name": "bs_mega_53stem_snare_mvsep.ckpt",
@@ -4449,7 +4648,8 @@
       "target_stem": "snare",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_snare_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "c4cde14867f1311836d4aa07649e39df4df43c4ba98780783fe96cd4fe8293bf"
     },
     {
       "name": "bs_mega_53stem_strings_mvsep.ckpt",
@@ -4472,7 +4672,8 @@
       "target_stem": "strings",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_strings_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "2e8b76ff287f6127e1f3dd927b56946784d368d5a40e7f4f74b1373a647675c5"
     },
     {
       "name": "bs_mega_53stem_synth_mvsep.ckpt",
@@ -4495,7 +4696,8 @@
       "target_stem": "synth",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_synth_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "04749df7e2fab770a0d26bf9aa4850c1a6cd89547fc8bfe9c9d223602c0afb82"
     },
     {
       "name": "bs_mega_53stem_tambourine_mvsep.ckpt",
@@ -4518,7 +4720,8 @@
       "target_stem": "tambourine",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_tambourine_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "8e22d5e185ab3db1262f1fc6b98eff22d9f97fc6f6e7f381cacf4624e6b69ad2"
     },
     {
       "name": "bs_mega_53stem_timpani_mvsep.ckpt",
@@ -4541,7 +4744,8 @@
       "target_stem": "timpani",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_timpani_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "a2f4813c366246f3af010340d9f1c7854bcb48e3187e51065dfaff34ca515b54"
     },
     {
       "name": "bs_mega_53stem_toms_mvsep.ckpt",
@@ -4564,7 +4768,8 @@
       "target_stem": "toms",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_toms_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "ceb45bbc16419363bb842484dadcc786a9ca290c4553c9eced0e98dc8f0f2458"
     },
     {
       "name": "bs_mega_53stem_triangle_mvsep.ckpt",
@@ -4587,7 +4792,8 @@
       "target_stem": "triangle",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_triangle_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "8e3692157868c6c7d0d4d6f36be263ed363e01cf66e4c97a400acb8c05ca250f"
     },
     {
       "name": "bs_mega_53stem_trombone_mvsep.ckpt",
@@ -4610,7 +4816,8 @@
       "target_stem": "trombone",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_trombone_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "f50d2e13e3e02cd74c3a5e084975d64a2a1f2090757c64495944a00823947f0d"
     },
     {
       "name": "bs_mega_53stem_trumpet_mvsep.ckpt",
@@ -4633,7 +4840,8 @@
       "target_stem": "trumpet",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_trumpet_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "47530e8c6ee14eb3f4469efc629b0a3942cfff062f3a7eb788cb15355fd7b724"
     },
     {
       "name": "bs_mega_53stem_tuba_mvsep.ckpt",
@@ -4656,7 +4864,8 @@
       "target_stem": "tuba",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_tuba_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "0bb341f247101ba9e723a57089e0bdade930eab9fa09c349d1d36c3272bce34f"
     },
     {
       "name": "bs_mega_53stem_ukulele_mvsep.ckpt",
@@ -4679,7 +4888,8 @@
       "target_stem": "ukulele",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_ukulele_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "56eb5a2cb4c3a45be630c27b03815ead66e9a892922b84f9ac27eeb1fe0be2f0"
     },
     {
       "name": "bs_mega_53stem_viola_mvsep.ckpt",
@@ -4702,7 +4912,8 @@
       "target_stem": "viola",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_viola_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "41d47d879a45fe94bba0db01476cce5e93395b06c756b98463b1eda95a468354"
     },
     {
       "name": "bs_mega_53stem_violin_mvsep.ckpt",
@@ -4725,7 +4936,8 @@
       "target_stem": "violin",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_violin_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "43dd11a1816ba7c58d74f4de1a48ffc05b98fc499dfb24cf8e71c5ba729f2ada"
     },
     {
       "name": "bs_mega_53stem_vocal_mvsep.ckpt",
@@ -4748,7 +4960,8 @@
       "target_stem": "vocal",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_vocal_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "917580ad6a1bab75d1b438db537ab98387839efb1809e5a50c78b7afdb96c8af"
     },
     {
       "name": "bs_mega_53stem_wind-chimes_mvsep.ckpt",
@@ -4771,7 +4984,8 @@
       "target_stem": "wind-chimes",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_wind-chimes_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "9bcb89de76916a44243e89ffd02051b527848afd8d2d618bd82e04de3bd861f3"
     },
     {
       "name": "bs_mega_53stem_wind_mvsep.ckpt",
@@ -4794,7 +5008,8 @@
       "target_stem": "wind",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_wind_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "c2ae2f8b7aa777dba3596fa8a8c0aec42b1bf3c493ebdc9aaf2daeffcab9d025"
     },
     {
       "name": "bs_mega_53stem_woodwind_mvsep.ckpt",
@@ -4817,7 +5032,8 @@
       "target_stem": "woodwind",
       "sort_key": "bs_mega_53stem_100_bs_mega_53stem_woodwind_mvsep.ckpt",
       "publish_date": "2026-04-22",
-      "author": "ZFTurbo, MVSEP, noblebarkrr"
+      "author": "ZFTurbo, MVSEP, noblebarkrr",
+      "sha256": "9a1335d2cd21cd4fdd6964e7ab96c9e9776b2643644f763e2f59bb6c53d39060"
     },
     {
       "name": "mvsep_mega_model_bs_roformer_53_stems_v1.ckpt",
@@ -4840,7 +5056,8 @@
       "target_stem": "accordion/acoustic-guitar/back-vocal/banjo/bass/bassoon/bells/bowed_strings/brass/cello/clarinet/congas/digital-piano/dobro/double-bass/drums/electric-guitar/flute/french-horn/glockenspiel/guitar/harmonica/harp/harpsichord/hh/keys/kick/lead-vocal/mandolin/marimba/oboe/organ/percussion/piano/saxophone/sitar/snare/strings/synth/tambourine/timpani/toms/triangle/trombone/trumpet/tuba/ukulele/viola/violin/vocal/wind/wind-chimes/woodwind",
       "sort_key": "bs_mega_53stem_000",
       "publish_date": "2026-04-20",
-      "author": "MVSep, ZFTurbo"
+      "author": "MVSep, ZFTurbo",
+      "sha256": "c62820893bbf86d4e734f966bd142d9157cfc8bb8e79e9d8f9ea553f3ff3519f"
     },
     {
       "name": "BS-Roformer-SW.ckpt",
@@ -4862,7 +5079,8 @@
       "secondary_category_cn": "六轨分离",
       "target_stem": "bass/drums/other/vocals/guitar/piano",
       "publish_date": "2025-08-20",
-      "author": "jarredou"
+      "author": "jarredou",
+      "sha256": "24e7d35ee9c64415673d3fd33e06a67cac2c103c5df6267ba1576459c775916e"
     },
     {
       "name": "HTDemucs4_6stems.th",
@@ -4884,7 +5102,8 @@
       "secondary_category_cn": "六轨分离",
       "target_stem": "drums/bass/other/vocals/guitar/piano",
       "publish_date": "2022-12-07",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "34c22ccb381c6f9fdbf324f04e1e2fe21aaaf293f5ded163a162697ff9a02ddd"
     },
     {
       "name": "logic_bs_roformer.ckpt",
@@ -4906,7 +5125,8 @@
       "secondary_category_cn": "六轨分离",
       "target_stem": "bass/drums/other/vocals/guitar/piano",
       "publish_date": "2025-08-11",
-      "author": "ChanTrail"
+      "author": "ChanTrail",
+      "sha256": "57c4a987b7e99b4d313018eabf7a8b7b585bfbb64e809657a7e94faede62333a"
     },
     {
       "name": "de_big_reverb_mbr_ep_362.ckpt",
@@ -4928,7 +5148,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "dry",
       "publish_date": "2024-12-27",
-      "author": "Sucial"
+      "author": "Sucial",
+      "sha256": "0506455e74ffc02bbec700df9863ae243597034003815f1418227c6dee33b6ea"
     },
     {
       "name": "dereverb_bs_roformer_anvuew_sdr_22.5050.ckpt",
@@ -4950,7 +5171,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2026-02-13",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "b4dfa4c4aa251c0afc303e5d512d904a1c2255e51d8d0dbfbddb18d740563d42"
     },
     {
       "name": "dereverb_mel_band_roformer_anvuew_sdr_19.1729.ckpt",
@@ -4972,7 +5194,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2024-09-03",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "9262877b87e9ebb0fb808a456b0a411fa677f5df31c8383c1254af531c078970"
     },
     {
       "name": "dereverb_mel_band_roformer_less_aggressive_anvuew_sdr_18.8050.ckpt",
@@ -4994,7 +5217,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2024-09-03",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "0db8f1b41c00cead1112e967262a12802fd32e76c0c3a8eb207e772bae25d07b"
     },
     {
       "name": "dereverb_mel_band_roformer_mono_anvuew.ckpt",
@@ -5016,7 +5240,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2025-02-07",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "f099ee717eb57fb0ad5eb0e7c9ad6787c36168140b61ce2b158b90c2c4ecee79"
     },
     {
       "name": "dereverb_room_anvuew_sdr_13.7432.ckpt",
@@ -5038,7 +5263,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2025-09-10",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "2edec521f09e26341c1923dc82c8c52dbc86478b42b9999f679535743c970cb3"
     },
     {
       "name": "dereverb_super_big_mbr_ep_346.ckpt",
@@ -5060,7 +5286,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "dry",
       "publish_date": "2024-12-27",
-      "author": "Sucial"
+      "author": "Sucial",
+      "sha256": "26dda242bce4405555f2d6086d079fe8cc23f1f04e02e501d2689bfe3ece0489"
     },
     {
       "name": "deverb_bs_roformer_8_256dim_8depth.ckpt",
@@ -5082,7 +5309,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "No Reverb",
       "publish_date": "2024-07-15",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "ee204fc59fa4111674536d47bd1ef3759acb9f7cf5a759ec4b867a828bb76c64"
     },
     {
       "name": "deverb_bs_roformer_8_384dim_10depth.ckpt",
@@ -5104,7 +5332,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2024-08-04",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "9c38653aaa5e49f2f7b84dd3be2b6b679e0cbea23978e6b48389ee6f0a914768"
     },
     {
       "name": "deverb_mel_band_roformer_8_256dim_6depth.ckpt",
@@ -5126,7 +5355,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2024-07-12",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "c3469d6b383b7ae0fff8aa6cb292eedf1eec132d3a960cadeecdec145123566d"
     },
     {
       "name": "deverb_mel_band_roformer_8_512dim_12depth.ckpt",
@@ -5148,7 +5378,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2024-07-12",
-      "author": "anvuew"
+      "author": "anvuew",
+      "sha256": "6bd652149c50c6b816cdde6dbbb6ab2702e742fe25ec66592c6eb1ba9eb1a1ce"
     },
     {
       "name": "deverb_mel_band_roformer_ep_27_sdr_10.4567.ckpt",
@@ -5170,7 +5401,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2024-07-13",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "29c311f2f3561c73f2084d59aa5dc2a077d907293bbbb1ce6548247ddb0671ff"
     },
     {
       "name": "Lead_VocalDereverb.ckpt",
@@ -5192,7 +5424,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "noreverb",
       "publish_date": "2025-07-31",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "097c13b298414905651867ef315d881bbf2604a5c04be28820ed5946338b3eb4"
     },
     {
       "name": "dereverb-echo_mel_band_roformer_sdr_10.0169.ckpt",
@@ -5214,7 +5447,8 @@
       "secondary_category_cn": "去混响+去回声",
       "target_stem": "dry/No dry",
       "publish_date": "2024-11-22",
-      "author": "Sucial"
+      "author": "Sucial",
+      "sha256": "cd2b737a394cfb80cd48cc9fcbaf89f5f4062f6b93066c2911617a06d8b7860a"
     },
     {
       "name": "dereverb-echo_mel_band_roformer_sdr_13.4843_v2.ckpt",
@@ -5236,7 +5470,8 @@
       "secondary_category_cn": "去混响+去回声",
       "target_stem": "dry",
       "publish_date": "2024-12-11",
-      "author": "Sucial"
+      "author": "Sucial",
+      "sha256": "396432f5af25992fe82d0286634bd879027c073721db6ab10199e75459708b9f"
     },
     {
       "name": "dereverb_echo_mbr_fused_0.5_v2_0.25_big_0.25_super.ckpt",
@@ -5258,7 +5493,8 @@
       "secondary_category_cn": "去混响+去回声",
       "target_stem": "dry",
       "publish_date": "2024-12-27",
-      "author": "Sucial"
+      "author": "Sucial",
+      "sha256": "1596b1063238f487d54a0510a8c92cb28c000c803a271dd618ac49efc99ef3f7"
     },
     {
       "name": "HTDemucs4_FT_bass.th",
@@ -5280,7 +5516,8 @@
       "secondary_category_cn": "贝斯",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2022-11-16",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "e57c48e6b0e38af4f7118d7bd08c49f0a0c0edf7d09143bdd902ea0d237303e6"
     },
     {
       "name": "model_jazz_scnet_bass_drums.ckpt",
@@ -5302,7 +5539,8 @@
       "secondary_category_cn": "贝斯",
       "target_stem": "drums/bass/piano/other",
       "publish_date": "2025-06-29",
-      "author": "jorisvaneyghen"
+      "author": "jorisvaneyghen",
+      "sha256": "9f89d89892782d39dabb356087cc36635dca2d52c13f27ba580ce0537c51030b"
     },
     {
       "name": "HTDemucs4_FT_drums.th",
@@ -5324,7 +5562,8 @@
       "secondary_category_cn": "鼓/打击乐",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2022-11-16",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "ba3fe64ae8ef66ac9a4857222ce48efbdc5eb3ad375cb79dd13debee5aaa4066"
     },
     {
       "name": "model_jazz_scnet_piano_drums.ckpt",
@@ -5346,7 +5585,8 @@
       "secondary_category_cn": "鼓/打击乐",
       "target_stem": "drums/bass/piano/other",
       "publish_date": "2025-06-29",
-      "author": "jorisvaneyghen"
+      "author": "jorisvaneyghen",
+      "sha256": "5d7fca79de2299382e72ad84d972755ed9830610b635ba55fba4f384f874a594"
     },
     {
       "name": "becruily_guitar.ckpt",
@@ -5368,7 +5608,8 @@
       "secondary_category_cn": "吉他",
       "target_stem": "Guitar",
       "publish_date": "2025-05-20",
-      "author": "becruily"
+      "author": "becruily",
+      "sha256": "83472bbf125774af5282d2e0b86df89eaf2dd45e8a4ec8d68e820ebf3e42a83c"
     },
     {
       "name": "model_mel_band_roformer_ep_314_sdr_7.9825.ckpt",
@@ -5390,7 +5631,8 @@
       "secondary_category_cn": "吉他",
       "target_stem": "guitar",
       "publish_date": "2026-01-23",
-      "author": "chenCFD"
+      "author": "chenCFD",
+      "sha256": "1a81a87b46eed215c051579ac5cff3b139bfdfb9fa3bf4666df059ef87404d14"
     },
     {
       "name": "gilliaan_bowedstrings_bs_v1.ckpt",
@@ -5412,7 +5654,8 @@
       "secondary_category_cn": "弦乐",
       "target_stem": "strings/other",
       "publish_date": "2026-06-03",
-      "author": "gilliaan"
+      "author": "gilliaan",
+      "sha256": "282fabc28fb106edcc5e5e8383ea36559602fe53d0c406c736e08f58d66710fc"
     },
     {
       "name": "gilliaan_MonoStereo_Dual_Beta1.ckpt",
@@ -5434,7 +5677,8 @@
       "secondary_category_cn": "单声道/立体声分离",
       "target_stem": "center/wide",
       "publish_date": "2026-06-03",
-      "author": "gilliaan"
+      "author": "gilliaan",
+      "sha256": "62579f748925893d0b1408e5a3319b1bbd8451a8f62d948e8438c72471f4574f"
     },
     {
       "name": "gilliaan_MonoStereo_Dual_Beta2.ckpt",
@@ -5456,7 +5700,8 @@
       "secondary_category_cn": "单声道/立体声分离",
       "target_stem": "center/wide",
       "publish_date": "2026-06-03",
-      "author": "gilliaan"
+      "author": "gilliaan",
+      "sha256": "a77908f6e91d091e549525a4ad0053ce49a06ba4901a56659a76f864bc095502"
     },
     {
       "name": "gilliaan_CenterExtractor_Single_StemV1.ckpt",
@@ -5478,7 +5723,8 @@
       "secondary_category_cn": "中央/宽声像提取",
       "target_stem": "center",
       "publish_date": "2026-06-03",
-      "author": "gilliaan"
+      "author": "gilliaan",
+      "sha256": "334bc80ca5830e87e464694ff197c60372a2758c427d63588dc0cc2c1b3c885e"
     },
     {
       "name": "gilliaan_CenterExtractor_Single_StemV2.ckpt",
@@ -5500,7 +5746,8 @@
       "secondary_category_cn": "中央/宽声像提取",
       "target_stem": "center",
       "publish_date": "2026-06-14",
-      "author": "gilliaan"
+      "author": "gilliaan",
+      "sha256": "72cbc991fc8fe96a9f6c33d5683649c662343a9e906e6c73189ff0f692ef9fe4"
     },
     {
       "name": "gilliaan_scnet_centerwide_dual.ckpt",
@@ -5522,7 +5769,8 @@
       "secondary_category_cn": "中央/宽声像提取",
       "target_stem": "center/wide",
       "publish_date": "2026-06-03",
-      "author": "gilliaan"
+      "author": "gilliaan",
+      "sha256": "3817f96f5e446d07c91a731f37a00f5a3638a27d583b9390bb81c6cf001971c4"
     },
     {
       "name": "model_htdemucs_ep_21_sdr_13.6970.ckpt",
@@ -5544,7 +5792,8 @@
       "secondary_category_cn": "相似/差异分离",
       "target_stem": "similarity/difference",
       "publish_date": "2025-10-22",
-      "author": "wesleyr36, jarredou"
+      "author": "wesleyr36, jarredou",
+      "sha256": "b9970dca36a15c0d0cf3338d24592aa35469697dc3be4b07e9056f5d54b82185"
     },
     {
       "name": "model_scnet_ep_102_sdr_12.8941.ckpt",
@@ -5566,7 +5815,8 @@
       "secondary_category_cn": "相似/差异分离",
       "target_stem": "difference",
       "publish_date": "2025-04-21",
-      "author": "wesleyr36"
+      "author": "wesleyr36",
+      "sha256": "3f372358803933b27f5c0d4273d333bee46c57741a043ca30f062f204afe5b24"
     },
     {
       "name": "model_scnet_ep_30_sdr_15.1291.ckpt",
@@ -5588,7 +5838,8 @@
       "secondary_category_cn": "相似/差异分离",
       "target_stem": "difference",
       "publish_date": "2025-04-22",
-      "author": "wesleyr36"
+      "author": "wesleyr36",
+      "sha256": "1f9a8671b338ef136afe0deb812737537264b1f42d8e5bc3fcc656e2c778a4e4"
     },
     {
       "name": "aspiration_mel_band_roformer_less_aggr_sdr_18.1201.ckpt",
@@ -5610,7 +5861,8 @@
       "secondary_category_cn": "气声/呼吸声分离",
       "target_stem": "aspiration/other",
       "publish_date": "2024-09-13",
-      "author": "Sucial"
+      "author": "Sucial",
+      "sha256": "83bfe991cec4fbadde9f30d1f79cd5293ad0b1f936256be327bba5cbb4883374"
     },
     {
       "name": "aspiration_mel_band_roformer_sdr_18.9845.ckpt",
@@ -5632,7 +5884,8 @@
       "secondary_category_cn": "气声/呼吸声分离",
       "target_stem": "aspiration/other",
       "publish_date": "2024-09-13",
-      "author": "Sucial"
+      "author": "Sucial",
+      "sha256": "9e791258c866c6c8da66052693d8cc3b64f1f42c01e052dbdc570cd278380cc5"
     },
     {
       "name": "model_scnet_ep_36_sdr_5.4596.ckpt",
@@ -5654,7 +5907,8 @@
       "secondary_category_cn": "四部和声分离",
       "target_stem": "alto/bass/soprano/tenor",
       "publish_date": "2026-01-03",
-      "author": "rbustos89"
+      "author": "rbustos89",
+      "sha256": "1e104ce6f6733542f8356ac2e59f2b7ece49ebfd2713d1ff635806de5ceb483f"
     },
     {
       "name": "model_scnet_ep_42_sdr_5.2559.ckpt",
@@ -5676,7 +5930,8 @@
       "secondary_category_cn": "四部和声分离",
       "target_stem": "alto/bass/soprano/tenor",
       "publish_date": "2026-01-03",
-      "author": "rbustos89"
+      "author": "rbustos89",
+      "sha256": "14a668939243ab1551d2643820d4ff1a2b8f3c4ac1b9642718d5673405ea2f8b"
     },
     {
       "name": "model_mel_band_roformer_ep_0_sdr_7.9319_fixed.ckpt",
@@ -5698,7 +5953,8 @@
       "secondary_category_cn": "双人/二重唱分离",
       "target_stem": "singer_1/singer_2",
       "publish_date": "2026-05-12",
-      "author": "DryPaintMan"
+      "author": "DryPaintMan",
+      "sha256": "9ae8ae1a7d2fab0a7c405fee27ac8332702a31d689de58c9fb6f63b30410832b"
     },
     {
       "name": "speech_bs_roformer_AliceN_sdr_20.4440.ckpt",
@@ -5720,7 +5976,8 @@
       "secondary_category_cn": "语音/说话人声分离",
       "target_stem": "vocals",
       "publish_date": "2026-04-15",
-      "author": "AliceN"
+      "author": "AliceN",
+      "sha256": "f4300ef0b230bf308fc8a606bbdcf38cd5002856b6dbe625b73576257f8641ae"
     },
     {
       "name": "speech_mel_roformer_AliceN_sdr_16.5716.ckpt",
@@ -5742,7 +5999,8 @@
       "secondary_category_cn": "语音/说话人声分离",
       "target_stem": "vocals/other",
       "publish_date": "2026-04-15",
-      "author": "AliceN"
+      "author": "AliceN",
+      "sha256": "f2bd58827042b372f010d9e0a6bcae025e37b4f256f329066cf160c315558137"
     },
     {
       "name": "big_beta5e.ckpt",
@@ -5764,7 +6022,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2024-11-23",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "32b876e1163716a9a007438b5a5107069586aa9b9ca653a5f63013b1edf6920c"
     },
     {
       "name": "big_beta6.ckpt",
@@ -5786,7 +6045,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2025-02-17",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "f51cbb94b4ed5c36cb36fd2024236a8af3ed6886567981702ad6f094b2c6c820"
     },
     {
       "name": "big_beta6x.ckpt",
@@ -5808,7 +6068,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2025-03-30",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "e16d702f4e20f13d60b293541c1dea75cb4414a5846b36780e28ef70352a4e5c"
     },
     {
       "name": "big_beta7.ckpt",
@@ -5830,7 +6091,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2026-02-13",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "9d68b9a8689a3500c45d3418a7811934e557760db07285f483088a0965b0eb88"
     },
     {
       "name": "BS-Roformer-Resurrection.ckpt",
@@ -5852,7 +6114,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2025-07-19",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "9dbfe5cb572e4ed32a15ec727d7bd06c8d7aba97509e6fda5bc008bb1e0b2dd5"
     },
     {
       "name": "bs_roformer_voc_hyperacev2.ckpt",
@@ -5874,7 +6137,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2025-12-18",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "54cf516f621f2f460bf660ed137e244b8931bf7a2ce85ddceecff816dbc4d668"
     },
     {
       "name": "bs_roformer_vocals_gabox.ckpt",
@@ -5896,7 +6160,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-01-23",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "18d58efe5e949e70fab11b875329af6d06ef11ccc29574bfe943fb57cc827f38"
     },
     {
       "name": "HTDemucs4_FT_vocals_official.th",
@@ -5918,7 +6183,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2022-11-16",
-      "author": "Facebook Research, Alexandre Défossez"
+      "author": "Facebook Research, Alexandre Défossez",
+      "sha256": "f3cf25b222c4eed7cd49dd8b2c9597d50c18bd154090f7b919cfa5f93cf22c49"
     },
     {
       "name": "inst_fv7b.ckpt",
@@ -5940,7 +6206,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-11-22",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "3cf9538616c835575eb07bef1fe4550b2406c852919a5644d22e9ae84a2ec6ba"
     },
     {
       "name": "instv7beta2.ckpt",
@@ -5962,7 +6229,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-02-27",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "11dcd18b2bca5ff189924145a52c9e1a145632c7659aac59b239221dca4f1703"
     },
     {
       "name": "instv7beta3.ckpt",
@@ -5984,7 +6252,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-02-27",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "bc33cc26ab805b057e47a753241bc17102564af4bc1c0e76364f3bb6a31c09d2"
     },
     {
       "name": "instv7plus.ckpt",
@@ -6006,7 +6275,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-05-31",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "7baf1aab873e534a186e2dcf6e64bebad2dbf3e2c49337729487294539118232"
     },
     {
       "name": "Kim_MelBandRoformer.ckpt",
@@ -6028,7 +6298,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2024-08-06",
-      "author": "KimberleyJSN"
+      "author": "KimberleyJSN",
+      "sha256": "87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e"
     },
     {
       "name": "kimmel_unwa_ft.ckpt",
@@ -6050,7 +6321,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2024-12-06",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "e6bd8d333880191254a6ef6be3cb0ffa4dda9d3282e36b0cce2e88a660e00d39"
     },
     {
       "name": "kimmel_unwa_ft2.ckpt",
@@ -6072,7 +6344,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2025-01-01",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "5ed7b9e4c2eebbec7a7e5e8113058f7b68ba5e6048db8eaccfbbeb884c7884c0"
     },
     {
       "name": "kimmel_unwa_ft3_prev.ckpt",
@@ -6094,7 +6367,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2025-03-12",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "1b10db0095c42576a32aeb3a1c8054af9dea0333e1c38477091d78316a007e52"
     },
     {
       "name": "last_bs_roformer.ckpt",
@@ -6116,7 +6390,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2026-02-22",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "028ea94e354218fb4218b76233834a82e281661bcb6e613f6d04a7173b6455eb"
     },
     {
       "name": "mel_band_roformer_vocal_fullness_aname.ckpt",
@@ -6138,7 +6413,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2025-02-23",
-      "author": "Aname-Tommy"
+      "author": "Aname-Tommy",
+      "sha256": "a64a27a672b457de23d9decd1fc7b58b0664a9f4f24bb43af154708e2ef07d2f"
     },
     {
       "name": "mel_band_roformer_vocals_becruily.ckpt",
@@ -6160,7 +6436,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2024-12-27",
-      "author": "becruily"
+      "author": "becruily",
+      "sha256": "a05961310cc55fbb901290c2e8be02682942f73522b6ac76bf2ec11e347ed95a"
     },
     {
       "name": "mel_band_roformer_vocals_fv1_gabox.ckpt",
@@ -6182,7 +6459,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-01-22",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "c4dff354d81152d1b4321f6491f242c060919148239fbfe22a1015513de4a7fe"
     },
     {
       "name": "mel_band_roformer_vocals_fv2_gabox.ckpt",
@@ -6204,7 +6482,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-01-22",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "2888813aa5b519941fa8548efc5a4331d63c61909007eb17fe95c367be230196"
     },
     {
       "name": "mel_band_roformer_vocals_fv3_gabox.ckpt",
@@ -6226,7 +6505,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-02-09",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "49d81446b34a7848446efde7898b25bdc32fe872c2393617acb5356649f7ea93"
     },
     {
       "name": "mel_band_roformer_vocals_fv4_gabox.ckpt",
@@ -6248,7 +6528,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-02-17",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "1a9657de5fd3ed87ad4fd1a9d2069743ecb33424836973ad0f3288e2a64e90bc"
     },
     {
       "name": "mel_band_roformer_vocals_fv5_gabox.ckpt",
@@ -6270,7 +6551,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-05-06",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "6ede0504ddc55cb44b966a8212dac75a364f8157974cc40c8e92b9f5d4f17ce2"
     },
     {
       "name": "mel_band_roformer_vocals_fv6_gabox.ckpt",
@@ -6292,7 +6574,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-08-07",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "25033d944288cb032fc51faab044bbd7f90bb81e82cada637ecdec699c2ff773"
     },
     {
       "name": "mel_band_roformer_vocals_fv7b_gabox.ckpt",
@@ -6314,7 +6597,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-10-18",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "6bb98488b80e7797e6f447c0dd8f89f2b7040eebc5e839b5a59871b7a3a19265"
     },
     {
       "name": "mel_band_roformer_vocals_gabox.ckpt",
@@ -6336,7 +6620,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-01-21",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "ff802a67501fac70587c3ff4e8dbc89c2558e7d8911c92222dfea2aaac208517"
     },
     {
       "name": "mel_band_roformer_vocals_v2_gabox.ckpt",
@@ -6358,7 +6643,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-07-19",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "fac81dbebc0992503df55110d64d86c4fb74a1529527a819a253f3d20ef72bc1"
     },
     {
       "name": "melband_roformer_big_beta1.ckpt",
@@ -6380,7 +6666,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2024-09-24",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "59dfc7ecd486cb6276b00ab5618208fddda7d6bf5c1f0f6e3e769be9fa2801de"
     },
     {
       "name": "melband_roformer_big_beta2.ckpt",
@@ -6402,7 +6689,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2024-09-26",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "756d87988f98c6333395d3621b18855d82a0faefea1dcd0c168108c1964dcde3"
     },
     {
       "name": "melband_roformer_big_beta3.ckpt",
@@ -6424,7 +6712,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2024-09-30",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "e67ca768e2fe3ef61a83702dcafa861df8a70b17a30262c4c00195e632afcd6b"
     },
     {
       "name": "melband_roformer_big_beta4.ckpt",
@@ -6446,7 +6735,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2024-10-19",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "700a9bd3831d4f7f44cc0019b238774e31045bcbc361fbb69235535c40fc1454"
     },
     {
       "name": "model_bs_roformer_ep_317_sdr_12.9755.ckpt",
@@ -6468,7 +6758,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2024-03-29",
-      "author": "viperx, playdasegunda"
+      "author": "viperx, playdasegunda",
+      "sha256": "5b84f37e8d444c8cb30c79d77f613a41c05868ff9c9ac6c7049c00aefae115aa"
     },
     {
       "name": "model_bs_roformer_ep_368_sdr_12.9628.ckpt",
@@ -6490,7 +6781,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2024-03-29",
-      "author": "viperx, playdasegunda"
+      "author": "viperx, playdasegunda",
+      "sha256": "f6c94864adfb73bbb0ca58ec14d58dd0b364549e9fb61433ae51916f3e2f8d0b"
     },
     {
       "name": "model_bsrofomer_essid_vocals.ckpt",
@@ -6512,7 +6804,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2025-05-14",
-      "author": "Essid"
+      "author": "Essid",
+      "sha256": "5f4af693f8fd546f218f2df63514e063479ff29e445f21e54f79c33685d64d47"
     },
     {
       "name": "model_mel_band_roformer_ep_3005_sdr_11.4360.ckpt",
@@ -6534,7 +6827,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2024-03-29",
-      "author": "viperx, playdasegunda"
+      "author": "viperx, playdasegunda",
+      "sha256": "21b9d0958e35b8ebfbe2afe69bbd5444e5ffe2f5d80ae0d583b833d2f3c0d139"
     },
     {
       "name": "model_vocals.ckpt",
@@ -6556,7 +6850,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2025-10-02",
-      "author": "Aname-Tommy"
+      "author": "Aname-Tommy",
+      "sha256": "e89b915fb0d4b1f23a9ebed8f499ada3c212256fa6f449e1b2c16412eeb3c38e"
     },
     {
       "name": "model_vocals_mel_band_roformer_sdr_8.42.ckpt",
@@ -6578,7 +6873,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals",
       "publish_date": "2023-11-06",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "d9ce706b49cebf0af018590d8deb47ad5434987bf8f7bd3a87a4e5e8c30acb26"
     },
     {
       "name": "voc_fv7.ckpt",
@@ -6600,7 +6896,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2026-01-27",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "77b9e4b54802d670c02daceb30c61ec825dc54ca6c29c34b03cdd5e9f78382b6"
     },
     {
       "name": "vocfv7beta2.ckpt",
@@ -6622,7 +6919,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-11-13",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "85bcaa03568f96e56b245302c177658e8cb83aa6e2f4ae260e67202db9d56123"
     },
     {
       "name": "vocfv7beta3.ckpt",
@@ -6644,7 +6942,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "Vocals",
       "publish_date": "2025-11-22",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "45463b0051651b7ed15677cc41f21bd384d66796938f46955617bf6f1d661988"
     },
     {
       "name": "bs_roformer_male_female_by_aufr33_sdr_7.2889.ckpt",
@@ -6666,7 +6965,8 @@
       "secondary_category_cn": "男女声/合唱分离",
       "target_stem": "male/female",
       "publish_date": "2025-01-18",
-      "author": "aufr33"
+      "author": "aufr33",
+      "sha256": "3cf11736d1b42a11ae55d8299316585921477dd2a671b24b663660846ca9861b"
     },
     {
       "name": "model_chorus_bs_roformer_ep_146_sdr_23.8613.ckpt",
@@ -6688,7 +6988,8 @@
       "secondary_category_cn": "男女声/合唱分离",
       "target_stem": "male/female",
       "publish_date": "2024-12-07",
-      "author": "Sucial"
+      "author": "Sucial",
+      "sha256": "755e3641645687c618a448605ba71c30abd3be1b1a8861e5bfa12362a85c609a"
     },
     {
       "name": "model_chorus_bs_roformer_ep_267_sdr_24.1275.ckpt",
@@ -6710,7 +7011,8 @@
       "secondary_category_cn": "男女声/合唱分离",
       "target_stem": "male/female",
       "publish_date": "2024-12-07",
-      "author": "Sucial"
+      "author": "Sucial",
+      "sha256": "123c00786bdbc6bd462dddb35cd21fd6ae99ab8319f93f63a8abc1012e593d94"
     },
     {
       "name": "becruily_deux.ckpt",
@@ -6732,7 +7034,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "Vocals/Instrumental",
       "publish_date": "2025-12-29",
-      "author": "becruily"
+      "author": "becruily",
+      "sha256": "10255c02295bf3e3865d4ee50ff752d7b19b124ed5fd93b147babc4333eda3aa"
     },
     {
       "name": "BS-Roformer-Resurrection-Inst.ckpt",
@@ -6754,7 +7057,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2025-07-31",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "16311025a5133ae6411760ccfe9e3e66b31a01d9d8bec0a03fa7ec4bedac7a15"
     },
     {
       "name": "bs_roformer_instrumental_resurrection_gabox.ckpt",
@@ -6776,7 +7080,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2025-09-10",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "d28b3a422531e1ca482d29302a5b67614eb45c09d72ce954258011ce24ef0919"
     },
     {
       "name": "duality_v1.ckpt",
@@ -6798,7 +7103,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "vocals",
       "publish_date": "2025-09-21",
-      "author": "Aname-Tommy"
+      "author": "Aname-Tommy",
+      "sha256": "69c244e76d7142a948f0d41c67e293112ba84f12a28c89d24b22a3fecd9ef79e"
     },
     {
       "name": "essid_mel_vocal_v1.ckpt",
@@ -6820,7 +7126,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2025-05-14",
-      "author": "Essid"
+      "author": "Essid",
+      "sha256": "4d4c8f69c52adce7b2fd3602fc004b27b4305700b70232b461fb3bb15400c3f2"
     },
     {
       "name": "essid_mel_vocal_v2.ckpt",
@@ -6842,7 +7149,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2025-05-14",
-      "author": "Essid"
+      "author": "Essid",
+      "sha256": "33ef2fc4c87d4d1d02614027643246ff287f57e8fad497138c3b8a2574a2bed5"
     },
     {
       "name": "inst_v1_plus_test.ckpt",
@@ -6864,7 +7172,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2025-04-03",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "25fe6ab4db95a6c20468f6c082f9bfc30904b8727ed8d069110bd0960da4879a"
     },
     {
       "name": "inst_v1e.ckpt",
@@ -6886,7 +7195,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2024-11-20",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "df2bcdb8838b88264f5381dbb0ccd84a9926c9775cf548c34d8846f5cd20fe96"
     },
     {
       "name": "inst_v1e_plus.ckpt",
@@ -6908,7 +7218,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2025-04-04",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "6a4ddba739f0352407fb6e18b29206b82318ec427fe37fcedb0f83241e4e15fb"
     },
     {
       "name": "INSTV10.ckpt",
@@ -6930,7 +7241,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2025-03-05",
-      "author": "GaboxR67"
+      "author": "GaboxR67",
+      "sha256": "6eb987c3fd93c66adfea2e4284d1da668e80a98f75b6436b4be454780a728182"
     },
     {
       "name": "melband_roformer_inst_v1.ckpt",
@@ -6952,7 +7264,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2024-10-22",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "6f88d96958b2b7dec32286b0ced00bbcbd37e28741cad9038758b1eaf9b5c057"
     },
     {
       "name": "melband_roformer_inst_v2.ckpt",
@@ -6974,7 +7287,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2024-11-04",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "bd19766620f7d6f58fdf7aaada7e89907fe41bc64490ce3faa9a6dab15d6e1f2"
     },
     {
       "name": "melband_roformer_instvoc_duality_v1.ckpt",
@@ -6998,7 +7312,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "Vocals/Instrumental",
       "publish_date": "2024-10-29",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "4640a59d454bf9f69d67460592ab71e7cdce3afa0c0a6f0cf4500bb4ac0b8381"
     },
     {
       "name": "melband_roformer_instvox_duality_v2.ckpt",
@@ -7022,7 +7337,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "Vocals/Instrumental",
       "publish_date": "2024-10-30",
-      "author": "pcunwa"
+      "author": "pcunwa",
+      "sha256": "b4a69558708f2857e36ac86a0e03ed95c4e3d8b9c5b8113963987d0d7df7e20f"
     },
     {
       "name": "metal_roformer_inst_mesk_preview.ckpt",
@@ -7044,7 +7360,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2025-04-01",
-      "author": "meskvlla33"
+      "author": "meskvlla33",
+      "sha256": "46f3f92abdd76ebe192f7c9e6167bf4d75fcffd21628f7844e7e48da42bcd7eb"
     },
     {
       "name": "model_vocals_htdemucs_sdr_8.78.ckpt",
@@ -7066,7 +7383,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "vocals/other",
       "publish_date": "2023-11-06",
-      "author": "ZFTurbo"
+      "author": "ZFTurbo",
+      "sha256": "0ea6e9495685045e6b4e66174131be5d19808bb0d6d1a1ba717d238f9380e8d0"
     },
     {
       "name": "neo_inst_beta.ckpt",
@@ -7088,7 +7406,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "other",
       "publish_date": "2026-05-16",
-      "author": "natanworkspace"
+      "author": "natanworkspace",
+      "sha256": "ec725df7ccea51b3250004aa0299a7fbac3dfaab2beb19f2dd04d2a4296736b0"
     },
     {
       "name": "MDX23C-8KFFT-InstVoc_HQ.ckpt",
@@ -7110,7 +7429,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "Vocals/Instrumental",
       "publish_date": "2023-09-26",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "49d51472769e34a2501cd1da782346a3212555c3a5619fc2c53507445528d816"
     },
     {
       "name": "MDX23C-8KFFT-InstVoc_HQ_2.ckpt",
@@ -7132,7 +7452,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "Vocals/Instrumental",
       "publish_date": "2024-02-16",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "7d960d8e40a458120412c1bd807e013d2dbca7b959cc9da2bbcb0eb203d1daea"
     },
     {
       "name": "MDX23C_D1581.ckpt",
@@ -7154,7 +7475,8 @@
       "secondary_category_cn": "人声-伴奏双向分离",
       "target_stem": "Vocals/Instrumental",
       "publish_date": "2023-07-09",
-      "author": "UVR, TRvlvr"
+      "author": "UVR, TRvlvr",
+      "sha256": "d7d4d2137f12764950205b095da20032fef1d41f077bacc8582f20ed40e8cb28"
     },
     {
       "name": "model_mdx23c_ep_0_sdr_14.6632.ckpt",
@@ -7176,7 +7498,8 @@
       "secondary_category_cn": "人声提取",
       "target_stem": "vocals/other",
       "publish_date": "2025-05-17",
-      "author": "Essid"
+      "author": "Essid",
+      "sha256": "f75a7e9cf05664fd265e14c7225d85c15c6498b98c55a7ddbfd44fbd0ec13841"
     },
     {
       "name": "MDX23C-De-Reverb-aufr33-jarredou.ckpt",
@@ -7198,7 +7521,8 @@
       "secondary_category_cn": "去混响",
       "target_stem": "dry/No dry",
       "publish_date": "2024-09-12",
-      "author": "aufr33, jarredou"
+      "author": "aufr33, jarredou",
+      "sha256": "eae2471b707758d74db38ac1b1d5800e12f57c4e9d1ebbb2faf004b8e086e914"
     },
     {
       "name": "MDX23C-DrumSep-aufr33-jarredou.ckpt",
@@ -7220,7 +7544,8 @@
       "secondary_category_cn": "鼓组细分",
       "target_stem": "kick/snare/toms/hh/ride/crash",
       "publish_date": "2024-07-13",
-      "author": "aufr33, jarredou"
+      "author": "aufr33, jarredou",
+      "sha256": "d2a4aa53eb584d21eead358a4e66d1882ad182911be018f052b5da73be9096d0"
     },
     {
       "name": "model_mdx23c_ep_271_l1_freq_72.2383.ckpt",
@@ -7242,7 +7567,8 @@
       "secondary_category_cn": "中央/宽声像提取",
       "target_stem": "Similarity",
       "publish_date": "2024-10-21",
-      "author": "wesleyr36, ZFTurbo"
+      "author": "wesleyr36, ZFTurbo",
+      "sha256": "1227f8d97c7436004d03e46091427393abefebcc08ce53ef30082742c4e482f7"
     },
     {
       "name": "gilliaan_bsroformer_bowedstrings_v2.ckpt",
@@ -7263,9 +7589,10 @@
       "author": "gilliaan",
       "notes": "",
       "primary_category": "single_instrument",
-      "primary_category_cn": "single_instrument_cn",
+      "primary_category_cn": "单乐器/单音轨",
       "secondary_category": "strings",
-      "secondary_category_cn": "strings_cn"
+      "secondary_category_cn": "弦乐",
+      "sha256": "e49feede4125404930ea4dd2cd634b8a5850cc9e24dc0565a01ccac466a5bbff"
     },
     {
       "name": "gilliaan_melroformer_karaoke_v1.ckpt",
@@ -7286,9 +7613,10 @@
       "author": "gilliaan",
       "notes": "",
       "primary_category": "karaoke",
-      "primary_category_cn": "卡拉OK",
+      "primary_category_cn": "卡拉OK/和声",
       "secondary_category": "",
-      "secondary_category_cn": ""
+      "secondary_category_cn": "卡拉OK/和声",
+      "sha256": "6aee6813b27f5f27d81c9be46f17c0db34fa7194e5e57276211a76477506061f"
     },
     {
       "name": "gilliaan_bsroformer_cleaninvert_v1.ckpt",
@@ -7311,7 +7639,8 @@
       "primary_category": "vocal",
       "primary_category_cn": "人声",
       "secondary_category": "vocal_instrumental_dual",
-      "secondary_category_cn": "人声/伴奏"
+      "secondary_category_cn": "人声-伴奏双向分离",
+      "sha256": "c8e93c31ac540f4c5cf2afcf85d23d78150e30215e8b5c89fdf308a1df99a45f"
     },
     {
       "name": "gilliaan_bsroformer_deeffect_v1beta.ckpt",
@@ -7332,9 +7661,10 @@
       "author": "gilliaan",
       "notes": "",
       "primary_category": "reverb_echo_control",
-      "primary_category_cn": "混响/回声控制",
+      "primary_category_cn": "混响/回声处理",
       "secondary_category": "dereverb_deecho",
-      "secondary_category_cn": "去混响去回声"
+      "secondary_category_cn": "去混响+去回声",
+      "sha256": "c18a1bcb951257166cef8ab2455cd15b53961836f29b5ddae632846ec6800b5e"
     },
     {
       "name": "gilliaan_bsroformer_centerwide_v3beta.ckpt",
@@ -7355,9 +7685,10 @@
       "author": "gilliaan",
       "notes": "",
       "primary_category": "spatial",
-      "primary_category_cn": "空间/立体声",
+      "primary_category_cn": "声像/空间分离",
       "secondary_category": "phantom_center_wide",
-      "secondary_category_cn": "中置/宽场"
+      "secondary_category_cn": "中央/宽声像提取",
+      "sha256": "9dc81b9d8080224325d96cf54b195d149f7cf7ab508b9b982efb17a35e9c8d66"
     },
     {
       "name": "gilliaan_melroformer_centerwide_v3.ckpt",
@@ -7378,9 +7709,10 @@
       "author": "gilliaan",
       "notes": "",
       "primary_category": "spatial",
-      "primary_category_cn": "空间/立体声",
+      "primary_category_cn": "声像/空间分离",
       "secondary_category": "mono_stereo_duality",
-      "secondary_category_cn": "单声道/立体声"
+      "secondary_category_cn": "单声道/立体声分离",
+      "sha256": "2b909a3e49abcea44f36e81760a2f1769e14fde0b59a4bbd737c2eef2180ca75"
     },
     {
       "name": "gilliaan_bsspatialroformer_centerwide_v4.ckpt",
@@ -7401,9 +7733,10 @@
       "author": "gilliaan",
       "notes": "",
       "primary_category": "spatial",
-      "primary_category_cn": "空间/立体声",
+      "primary_category_cn": "声像/空间分离",
       "secondary_category": "mono_stereo_duality",
-      "secondary_category_cn": "单声道/立体声"
+      "secondary_category_cn": "单声道/立体声分离",
+      "sha256": "96378a70ffa5c0fb2b7886ce8024d205e805c48d629281de8c641c380bf9c535"
     },
     {
       "name": "gilliaan_melroformer_stereoizer_alpha1.ckpt",
@@ -7424,9 +7757,10 @@
       "author": "gilliaan",
       "notes": "",
       "primary_category": "spatial",
-      "primary_category_cn": "空间/立体声",
+      "primary_category_cn": "声像/空间分离",
       "secondary_category": "mono_stereo_duality",
-      "secondary_category_cn": "单声道/立体声"
+      "secondary_category_cn": "单声道/立体声分离",
+      "sha256": "689bf7f02c8a45b697ca970d206a10738e58772859cc1cbb81418e59be26c62a"
     },
     {
       "name": "bs_roformer_trombone_viperx_v1.ckpt",
@@ -7447,9 +7781,10 @@
       "author": "Jotapemj",
       "notes": "",
       "primary_category": "single_instrument",
-      "primary_category_cn": "单乐器",
+      "primary_category_cn": "单乐器/单音轨",
       "secondary_category": "wind",
-      "secondary_category_cn": "管乐"
+      "secondary_category_cn": "管乐",
+      "sha256": "cdd79dcf44f9ce4bfb6c7c56fb48b71fa72d6cc2a3689c7f3c1aceff392f197d"
     },
     {
       "name": "becruily_delimit.ckpt",
@@ -7472,7 +7807,8 @@
       "primary_category": "cleanup",
       "primary_category_cn": "音频清理/修复",
       "secondary_category": "audio_restoration",
-      "secondary_category_cn": "音频/人声修复"
+      "secondary_category_cn": "音频/人声修复",
+      "sha256": "c10473cc54c18d525f0514ff63dad57a47a65f26c89d7a2f262e9c61a2129d82"
     },
     {
       "name": "becruily_invert_clean.ckpt",
@@ -7495,7 +7831,8 @@
       "primary_category": "vocal",
       "primary_category_cn": "人声",
       "secondary_category": "vocal_instrumental_dual",
-      "secondary_category_cn": "人声/伴奏"
+      "secondary_category_cn": "人声-伴奏双向分离",
+      "sha256": "1b57697b744d958d915990216d7e32dc1139d1a77b3263ed51de9b07f5e586aa"
     },
     {
       "name": "BS_Roformer_FNF2.ckpt",
@@ -7516,9 +7853,10 @@
       "author": "MrDense267",
       "notes": "",
       "primary_category": "experimental_general",
-      "primary_category_cn": "实验性/通用",
+      "primary_category_cn": "实验/通用分离",
       "secondary_category": "",
-      "secondary_category_cn": ""
+      "secondary_category_cn": "通用源分离",
+      "sha256": "1c63cb63a8d6b2996470b612ab83b4ed353518b95819bc3772ecd77577803313"
     },
     {
       "name": "BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt",
@@ -7541,7 +7879,8 @@
       "primary_category": "vocal",
       "primary_category_cn": "人声",
       "secondary_category": "vocal_extraction",
-      "secondary_category_cn": "人声提取"
+      "secondary_category_cn": "人声提取",
+      "sha256": "69ee40e6121255cbe87e958d8294f302fe6377dd2d4eff0fe629be270854ff88"
     },
     {
       "name": "mel_band_roformer_duality_student.ckpt",
@@ -7564,7 +7903,8 @@
       "primary_category": "vocal",
       "primary_category_cn": "人声",
       "secondary_category": "vocal_instrumental_dual",
-      "secondary_category_cn": "人声/伴奏"
+      "secondary_category_cn": "人声-伴奏双向分离",
+      "sha256": "14a9b7a5ded1cae7d268465674be4700fc0e5713365448f522c29cae01337a26"
     },
     {
       "name": "mel_band_roformer_duality_kara2_student.ckpt",
@@ -7585,9 +7925,10 @@
       "author": "musetric",
       "notes": "",
       "primary_category": "karaoke",
-      "primary_category_cn": "卡拉OK",
+      "primary_category_cn": "卡拉OK/和声",
       "secondary_category": "",
-      "secondary_category_cn": ""
+      "secondary_category_cn": "卡拉OK/和声",
+      "sha256": "851bf0e1458dab491446b19b1442b12433b5de7d9dfed8f98de5c73de0ae5115"
     },
     {
       "name": "Xeno_Mel_voc_model.ckpt",
@@ -7610,7 +7951,8 @@
       "primary_category": "vocal",
       "primary_category_cn": "人声",
       "secondary_category": "vocal_extraction",
-      "secondary_category_cn": "人声提取"
+      "secondary_category_cn": "人声提取",
+      "sha256": "9da3681f47eb0e42f67b6037eda9579022e218c0da57cf61ed05d7a1cb9d4c69"
     },
     {
       "name": "Mel_Band_Xen0_V3.ckpt",
@@ -7633,7 +7975,8 @@
       "primary_category": "vocal",
       "primary_category_cn": "人声",
       "secondary_category": "vocal_extraction",
-      "secondary_category_cn": "人声提取"
+      "secondary_category_cn": "人声提取",
+      "sha256": "1577f0159b3002793c6fa10e046dbd428ef11b128f4221b5315c37d0df776688"
     },
     {
       "name": "mini_bs_roformer_v25_46m.ckpt",
@@ -7643,8 +7986,8 @@
       ],
       "model_type": "bs_roformer",
       "architecture": "bs_roformer",
-      "supported": true,
-      "unsupported_reason": "",
+      "supported": false,
+      "unsupported_reason": "Uses a custom Mini-BS-RoFormer architecture that is not implemented in pymss-core.",
       "relpath": "music_stems/four_stem/mini_bs_roformer_v25_46m.ckpt",
       "config_relpath": "",
       "auxiliary_relpaths": [],
@@ -7654,9 +7997,10 @@
       "author": "HiDolen",
       "notes": "transformers-style repo; yaml must be derived from MSST config",
       "primary_category": "music_stems",
-      "primary_category_cn": "乐器分轨",
+      "primary_category_cn": "音乐多轨/分轨",
       "secondary_category": "four_stem",
-      "secondary_category_cn": "四轨"
+      "secondary_category_cn": "四轨分离",
+      "sha256": "de6a067a248daf6e17b6ef2805d4e85d9527947c0326a44a9285b829cf327218"
     },
     {
       "name": "gilliaan_mdx23c_centerwide_v3beta.ckpt",
@@ -7677,9 +8021,10 @@
       "author": "gilliaan",
       "notes": "mdx23c arch; v2e also exists in same dir",
       "primary_category": "spatial",
-      "primary_category_cn": "空间/立体声",
+      "primary_category_cn": "声像/空间分离",
       "secondary_category": "phantom_center_wide",
-      "secondary_category_cn": "中置/宽场"
+      "secondary_category_cn": "中央/宽声像提取",
+      "sha256": "7e5645187b0fca32663ca08ef6e66729ca327f1ad653a85ca754e2e76ab7d2ae"
     },
     {
       "name": "gilliaan_scnet_centerwide_v2.ckpt",
@@ -7692,7 +8037,7 @@
       "supported": true,
       "unsupported_reason": "",
       "relpath": "spatial/phantom_center_wide/gilliaan_scnet_centerwide_v2.ckpt",
-      "config_relpath": "",
+      "config_relpath": "spatial/phantom_center_wide/gilliaan_scnet_centerwide_dual.yaml",
       "auxiliary_relpaths": [],
       "size_bytes": 214023632,
       "target_stem": "center / wide",
@@ -7700,9 +8045,10 @@
       "author": "gilliaan",
       "notes": "scnet arch",
       "primary_category": "spatial",
-      "primary_category_cn": "空间/立体声",
+      "primary_category_cn": "声像/空间分离",
       "secondary_category": "phantom_center_wide",
-      "secondary_category_cn": "中置/宽场"
+      "secondary_category_cn": "中央/宽声像提取",
+      "sha256": "33323f593c1faaaacb5b1ea3cd27aecd3cfc6d70e85a8e92df963c5baf128cc6"
     },
     {
       "name": "bandit_v2_checkpoint_multi.ckpt",
@@ -7712,8 +8058,8 @@
       ],
       "model_type": "bandit_v2",
       "architecture": "bandit_v2",
-      "supported": true,
-      "unsupported_reason": "",
+      "supported": false,
+      "unsupported_reason": "Published as a PyTorch Lightning training checkpoint; a converted state dict is required.",
       "relpath": "experimental_general/bandit_v2_checkpoint_multi.ckpt",
       "config_relpath": "",
       "auxiliary_relpaths": [],
@@ -7723,11 +8069,12 @@
       "author": "jsoncx",
       "notes": "bandit_v2; stem order unverified, mark experimental",
       "primary_category": "experimental_general",
-      "primary_category_cn": "实验性/通用",
+      "primary_category_cn": "实验/通用分离",
       "secondary_category": "",
-      "secondary_category_cn": ""
+      "secondary_category_cn": "通用源分离",
+      "sha256": "abcfccf65446752a057f4a302c941479a54b7560ebf8d7bca039d2ea98e64cfc"
     }
   ],
   "skipped": [],
-  "unsupported_count": 0
+  "unsupported_count": 2
 }
