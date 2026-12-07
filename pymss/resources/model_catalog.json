@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "updated_at": "2026-12-07T05:37:52+00:00",
   "source_repository": {
     "huggingface": "https://huggingface.co/pymss-project/pymss-models",
     "modelscope": "https://www.modelscope.cn/models/pymss-project/pymss-models",
