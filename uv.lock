@@ -1209,7 +1209,7 @@ wheels = [
 
 [[package]]
 name = "pymss"
-version = "2.4.2"
+version = "2.5.0"
 source = { editable = "." }
 dependencies = [
     { name = "av" },
@@ -1248,7 +1248,7 @@ requires-dist = [
     { name = "mlx", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'", specifier = ">=0.31.0" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "packaging", specifier = ">=24.0" },
-    { name = "pymss-core", specifier = "==0.1.17" },
+    { name = "pymss-core", specifier = "==0.1.18" },
     { name = "pysocks", marker = "extra == 'proxy'", specifier = ">=1.7.1,<2" },
     { name = "pyyaml", specifier = ">=6.0.1" },
     { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2.0" },
@@ -1268,7 +1268,7 @@ dev = [
 
 [[package]]
 name = "pymss-core"
-version = "0.1.17"
+version = "0.1.18"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -1276,9 +1276,9 @@ dependencies = [
     { name = "torch", version = "2.11.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
     { name = "torch", version = "2.12.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux' and sys_platform != 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/af/6d/642c6cd9747bbc8ad020096dcbc78922b07bdb9e1aa3061a0050ceff11ef/pymss_core-0.1.17.tar.gz", hash = "sha256:efa384da70bb97993a405b8398c33fc080d46495dfc6bbcc07886b979b8751c1", size = 179776, upload-time = "2026-11-27T13:52:47.744Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d8/e5/c21e719e484d93c4de0f76f6b34e7671b939a7c2fba59151685ebf7dfd64/pymss_core-0.1.18.tar.gz", hash = "sha256:08c42bf100194a256b691774eb85e7c54fcece7518a5b1ec6f591126cf31da96", size = 185368, upload-time = "2026-12-01T15:40:42.014Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f1/09/5a33d2f47c0944c3e86e5c94cc2f9685efe2f3bde6723f4f6be384fdc38d/pymss_core-0.1.17-py3-none-any.whl", hash = "sha256:7ca688dfd0163874c542dfd487cc6065ec8848c70875640ea4033ca18cdad48f", size = 175677, upload-time = "2026-11-27T13:52:46.453Z" },
+    { url = "https://files.pythonhosted.org/packages/67/c0/f57fbb301c1fabdd9b79ad96b0b268fac7c06683177159b9caff0dec6a0b/pymss_core-0.1.18-py3-none-any.whl", hash = "sha256:c46eae4f7649419787bbb71a8be9a78282eaf58b37312da16c80370d6087bf19", size = 179361, upload-time = "2026-12-01T15:40:40.818Z" },
 ]
 
 [[package]]
