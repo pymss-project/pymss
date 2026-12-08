@@ -62,7 +62,7 @@ title = "My Chain"
 
 | 类型 | 作用 | 消费方 |
 |---|---|---|
-| Operation | 可执行操作（`register_operation`），单一定义，在清单中静态声明 | CLI、工作流节点（`op.<id>`）、Studio 自动表单与自定义页面 |
+| Operation | 可执行操作（`register_operation`），单一定义，在清单中静态声明 | CLI、工作流节点（`op.<id>`）、Studio 表单工具（`form_operations`）与自定义页面 |
 | graph | 声明本插件附带 DAG 文件，并引用暴露的操作 | pymss 图运行时（子图/模板） |
 | node | 工作流节点类型的纯数据声明 | 工作流编辑器 |
 

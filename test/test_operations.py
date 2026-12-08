@@ -97,6 +97,30 @@ def test_runtime_register_and_describe():
     assert described["params"]["properties"]["target_lufs"]["minimum"] == -70
 
 
+def test_presentation_hints_pass_through_registration_and_serialization():
+    params = {
+        "type": "object",
+        "properties": {
+            "target_lufs": {
+                "type": "number",
+                "title": "Target loudness",
+                "description": "Integrated loudness after normalization.",
+                "default": -14,
+                "x-pymss": {"order": 1, "step": 0.5, "unit": "LUFS"},
+            }
+        },
+    }
+    rt = create_runtime()
+    rt.register(
+        spec=_loudnorm_spec(params=params, inputs={"audio": {"type": "audio", "title": "Source"}}),
+        run=_run_loudnorm,
+        source="test",
+    )
+    described = json.loads(json.dumps(rt.describe_operation("pymss.loudnorm.normalize")))
+    assert described["params"]["properties"]["target_lufs"] == params["properties"]["target_lufs"]
+    assert described["inputs"]["audio"] == {"type": "audio", "title": "Source"}
+
+
 def test_runtime_is_isolated_from_other_instances():
     rt1 = create_runtime()
     rt2 = create_runtime()

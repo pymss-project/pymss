@@ -66,13 +66,25 @@ def run_gain(ctx, inputs, params):
 
 当前支持 `number` / `integer` / `string` / `boolean` 与 `default` / `minimum` / `maximum` / `enum` / `required` / `additionalProperties`。默认值填充与校验由 runtime 统一执行；宿主只负责展示与传值。
 
+参数、输入端口和输出端口还可以携带展示提示。runtime 不校验这些键，只原样写入 `describe` 结果，由宿主解释：
+
+| 键 | 位置 | 含义 |
+|---|---|---|
+| `title` | 参数、端口 | 显示名称，缺省时宿主由参数名生成 |
+| `description` | 参数、端口 | 说明文字 |
+| `x-pymss.order` | 参数 | 排序权重，数值小者在前；未设置的参数按名称排在其后 |
+| `x-pymss.step` | `number` / `integer` 参数 | 输入步长；整数参数忽略小数步长 |
+| `x-pymss.unit` | `number` / `integer` 参数 | 单位后缀，最长 16 个字符 |
+
+宿主忽略无法识别或取值无效的提示，并输出警告，不影响操作执行。
+
 ## 使用入口
 
 | 入口 | 命令 / 位置 |
 |---|---|
 | CLI | `pymss ops list` / `pymss ops describe <id>` / `pymss ops run <id> --input audio=a.wav --param gain_db=-3` |
 | 工作流图 | 节点类型 `op.<operation id>`，参数写在 `node.data["params"]`（命名参数，不是 widgets 位置） |
-| pymss-studio | 工具页 "插件操作"：自动生成表单，后台任务执行 |
+| pymss-studio | 插件在 `[tool.pymss.studio]` 中声明 `form_operations` 后，工具页按操作描述生成表单并以后台任务执行；也可提供自定义页面 |
 | ComfyUI | 节点 `pymss_op_<id 下划线>`：音频输入端口 + 参数 widget 自动生成 |
 
 ## 内置操作
