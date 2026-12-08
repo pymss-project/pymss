@@ -72,7 +72,7 @@ def run_gain(ctx, inputs, params):
 |---|---|---|
 | `title` | 参数、端口 | 显示名称，缺省时宿主由参数名生成 |
 | `description` | 参数、端口 | 说明文字 |
-| `x-pymss.order` | 参数 | 排序权重，数值小者在前；未设置的参数按名称排在其后 |
+| `x-pymss.order` | 参数、端口 | 排序权重，数值小者在前；未设置的条目按名称排在其后 |
 | `x-pymss.step` | `number` / `integer` 参数 | 输入步长；整数参数忽略小数步长 |
 | `x-pymss.unit` | `number` / `integer` 参数 | 单位后缀，最长 16 个字符 |
 

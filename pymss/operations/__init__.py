@@ -12,10 +12,11 @@ Design (round 2 of the plugin redesign, docs/plugin-redesign-plan.md):
   operations outright.
 - Validation is deliberately small: object-typed params with type/default/
   minimum/maximum/enum support and additionalProperties checking. It is not a
-  full JSON-Schema implementation; unsupported parameter types are rejected at
-  register time. Other keywords, including the ``title``/``description`` and
-  ``x-pymss`` presentation hints, are not validated and pass through
-  ``to_dict`` unchanged for hosts to interpret.
+  full JSON-Schema implementation; unsupported parameter types and
+  minimum/maximum/default/enum values inconsistent with their type are
+  rejected when the spec is built. Other keywords, including the
+  ``title``/``description`` and ``x-pymss`` presentation hints, are not
+  validated and pass through ``to_dict`` unchanged for hosts to interpret.
 """
 
 from __future__ import annotations
