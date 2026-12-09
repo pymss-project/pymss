@@ -60,6 +60,40 @@ class KitBuiltinTests(unittest.TestCase):
         self.assertEqual(output.suffix, ".flac")
         self.assertTrue(output.is_file())
 
+    def test_interrupted_ffmpeg_leaves_no_file_under_the_output_name(self):
+        from unittest import mock
+
+        from pymss.operations import kit_builtins
+
+        target = Path(tempfile.mkdtemp(prefix="pymss-kit-partial-", dir=self.work))
+        run = kit_builtins._run
+
+        def interrupted(command):
+            if Path(command[-1]).parent != target:
+                return run(command)
+            Path(command[-1]).write_bytes(b"partial")
+            raise RuntimeError("ffmpeg was interrupted")
+
+        with mock.patch.object(kit_builtins, "_run", interrupted):
+            for operation, params in (
+                ("pymss.kit.convert", {"format": "mp3"}),
+                ("pymss.kit.slice", {"min_length_ms": 800, "hop_size_ms": 50}),
+                ("pymss.kit.merge", {}),
+            ):
+                with self.subTest(operation), self.assertRaisesRegex(RuntimeError, "interrupted"):
+                    self.runtime.run(operation, inputs={"audio": str(self.source)},
+                                     params={"output_dir": str(target), **params}, context=self.ctx)
+        self.assertEqual(list(target.iterdir()), [])
+
+    def test_convert_keeps_an_existing_output(self):
+        target = Path(tempfile.mkdtemp(prefix="pymss-kit-existing-", dir=self.work))
+        existing = target / "in_44100_PCM-24.wav"
+        existing.write_bytes(b"kept")
+        result = self.runtime.run("pymss.kit.convert", inputs={"audio": str(self.source)},
+                                  params={"output_dir": str(target)}, context=self.ctx)
+        self.assertEqual(existing.read_bytes(), b"kept")
+        self.assertEqual(Path(result["audio_file"]), target / "in_44100_PCM-24_2.wav")
+
     def test_convert_rejects_unknown_format(self):
         with self.assertRaises(Exception):
             self.runtime.run(

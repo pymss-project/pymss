@@ -56,15 +56,15 @@ def _require_output_dir(value: Any) -> Path:
     return path
 
 
-def _available_path(path: Path) -> Path:
-    if not path.exists():
-        return path
-    stem, suffix = path.stem, path.suffix
-    for index in range(1, 10_000):
-        candidate = path.with_name(f"{stem}_{index}{suffix}")
-        if not candidate.exists():
-            return candidate
-    raise RuntimeError(f"unable to allocate a free filename for {path.name}")
+def _render(path: Path, command: list[str]) -> Path:
+    """Run an FFmpeg command that ends with its output path; publish the file only once complete.
+
+    An interrupted command leaves at most a private partial, never an incomplete
+    file under the output name, and an existing file is never replaced.
+    """
+    from ..plugins.kit import render_output
+
+    return render_output(path, lambda partial: _run([*command, str(partial)]))
 
 
 # ---------------------------------------------------------------------------
@@ -100,8 +100,8 @@ def _convert_run(ctx, inputs, params):
         command += ["-b:a", str(params.get("ogg_bit_rate", "320k"))]
         ext, detail = "ogg", params.get("ogg_bit_rate", "320k")
 
-    output = _available_path(output_dir / f"{source.stem}_{sample_rate}_{detail}.{ext}".replace(" ", "_"))
-    _run([_ffmpeg(), *command, "-y", str(output)])
+    output = _render(output_dir / f"{source.stem}_{sample_rate}_{detail}.{ext}".replace(" ", "_"),
+                     [_ffmpeg(), *command, "-y"])
     if ctx is not None and getattr(ctx, "progress", None):
         ctx.report_progress(1.0, f"converted {source.name}")
     return {"audio_file": str(output), "format": fmt, "sample_rate": sample_rate}
@@ -288,9 +288,9 @@ def _slice_run(ctx, inputs, params):
     files: list[str] = []
     total = len(intervals)
     for index, (start, end) in enumerate(intervals, start=1):
-        output = _available_path(output_dir / f"{source.stem}_segment_{index:03d}.{fmt}")
-        _run([_ffmpeg(), "-ss", f"{start:.6f}", "-i", str(source), "-t", f"{max(0.0, end - start):.6f}",
-              "-vn", *codec, "-y", str(output)])
+        output = _render(output_dir / f"{source.stem}_segment_{index:03d}.{fmt}",
+                         [_ffmpeg(), "-ss", f"{start:.6f}", "-i", str(source), "-t", f"{max(0.0, end - start):.6f}",
+                          "-vn", *codec, "-y"])
         files.append(str(output))
         if ctx is not None and getattr(ctx, "progress", None):
             ctx.report_progress(index / total, f"segment {index}/{total}")
@@ -309,7 +309,6 @@ def _merge_run(ctx, inputs, params):
     extras = [Path(part.strip()) for part in raw_extras.split(";") if part.strip()]
     ordered = [source, *extras]
     output_dir = _require_output_dir(params["output_dir"])
-    output = _available_path(output_dir / f"merged_{source.stem}.wav")
 
     with tempfile.TemporaryDirectory(prefix="pymss-merge-") as temp:
         segments: list[Path] = []
@@ -321,7 +320,8 @@ def _merge_run(ctx, inputs, params):
                 ctx.report_progress(index / (len(ordered) + 1), f"normalized {path.name}")
         listing = Path(temp) / "segments.txt"
         listing.write_text("".join(f"file '{str(p)}'\n" for p in segments), encoding="utf-8")
-        _run([_ffmpeg(), "-f", "concat", "-safe", "0", "-i", str(listing), "-c:a", "pcm_s24le", "-y", str(output)])
+        output = _render(output_dir / f"merged_{source.stem}.wav",
+                         [_ffmpeg(), "-f", "concat", "-safe", "0", "-i", str(listing), "-c:a", "pcm_s24le", "-y"])
     return {"audio_file": str(output), "count": len(ordered)}
 
 
