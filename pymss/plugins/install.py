@@ -25,9 +25,11 @@ import tempfile
 import tomllib
 import urllib.parse
 import urllib.request
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Iterator
 from uuid import uuid4
 
 from .loader import get_plugins_dir
@@ -55,6 +57,21 @@ def _registry_url(explicit: str | None = None) -> str:
 
 class InstallError(Exception):
     """Raised when a plugin install fails."""
+
+
+@contextmanager
+def staging_directory(parent: Path, prefix: str) -> Iterator[Path]:
+    """Create a temporary directory whose contents can be renamed into place.
+
+    ``tempfile`` directories carry a private ACL on Windows, and a rename keeps
+    it on the installed plugin. Recreating the directory lets it inherit the
+    permissions of ``parent`` instead.
+    """
+    with tempfile.TemporaryDirectory(prefix=prefix, dir=parent) as name:
+        path = Path(name)
+        path.rmdir()
+        path.mkdir()
+        yield path
 
 
 def _clear_macos_attributes(plugin_dir: Path) -> None:
@@ -341,8 +358,8 @@ def install(
     if ref is None and not _is_url(arg) and "@" in arg and not arg.startswith(("/", ".", "~")):
         arg, ref = arg.rsplit("@", 1)
 
-    with tempfile.TemporaryDirectory(prefix=".staging-", dir=plugins_dir) as temporary:
-        staged = Path(temporary) / "plugin"
+    with staging_directory(plugins_dir, ".staging-") as temporary:
+        staged = temporary / "plugin"
         resolved_registry_url = None
         source_meta = {}
         local = Path(arg).expanduser()
@@ -601,10 +618,10 @@ def update(name: str, plugins_dir: Path | None = None) -> InstallResult:
     registry_url = manifest.get("registry_url")
     if source == "registry" and not registry_url:
         raise InstallError(f"plugin '{name}' has no registry URL in its install manifest")
-    with tempfile.TemporaryDirectory(prefix=".update-", dir=plugins_dir) as temporary:
+    with staging_directory(plugins_dir, ".update-") as temporary:
         candidate = install(
             name if source == "registry" else url,
-            plugins_dir=Path(temporary), subpath=subpath, registry_url=registry_url,
+            plugins_dir=temporary, subpath=subpath, registry_url=registry_url,
             expected_plugin_id=name,
         )
         backup = plugins_dir / f".previous-{name}-{uuid4().hex}"

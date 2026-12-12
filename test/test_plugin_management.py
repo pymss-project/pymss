@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import importlib
 import json
 import os
@@ -94,6 +95,47 @@ def test_failed_macos_cleanup_keeps_the_installed_binding_and_skips_verification
         manager.update("author.provider")
     assert {p.relative_to(installed): p.read_bytes() for p in installed.rglob("*") if p.is_file()} == before
     probe.assert_not_called()
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows ACL inheritance")
+def test_installed_plugins_inherit_the_store_permissions(tmp_path):
+    install_mod = importlib.import_module("pymss.plugins.install")
+
+    def permissions(path):
+        listing = subprocess.run(["icacls", path.name], cwd=path.parent, capture_output=True, check=True).stdout
+        return [line.strip() for line in listing.replace(path.name.encode("ascii"), b"").splitlines()]
+
+    store = tmp_path / "store"
+    store.mkdir()
+    subprocess.run(["icacls", str(store), "/grant", "*S-1-1-0:(OI)(CI)R"], capture_output=True, check=True)
+    reference = store / "reference"
+    reference.mkdir()
+    (reference / "__init__.py").write_text("")
+
+    def assert_inherited(plugin):
+        assert permissions(plugin) == permissions(reference)
+        assert permissions(plugin / "__init__.py") == permissions(reference / "__init__.py")
+
+    package = source(tmp_path)
+    command_line = store / "command-line"
+    assert_inherited(install_mod.install(str(package), plugins_dir=command_line).path)
+    assert_inherited(install_mod.update("author.provider", plugins_dir=command_line).path)
+
+    manager = service(store / "cpu")
+    installed = manager.context.root / "installed/author.provider"
+    manager.install(str(package))
+    assert_inherited(installed)
+    manager.update("author.provider")
+    assert_inherited(installed)
+
+    bundled = tmp_path / "bundled"
+    shutil.copytree(package, bundled / "author.provider")
+    files = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in package.iterdir()}
+    (bundled / "manifest.json").write_text(json.dumps({"schemaVersion": 1, "plugins": [
+        {"name": "author.provider", "version": "1.0", "files": files}]}), encoding="utf-8")
+    preinstalled = PluginService(PluginContext(store / "bundled/cpu", bundled_root=bundled), manager.policy)
+    preinstalled.manage("prepare_preinstalled")
+    assert_inherited(preinstalled.context.root / "installed/author.provider")
 
 
 def test_inventory_api_import_and_query_do_not_initialize_the_core(tmp_path):

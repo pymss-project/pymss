@@ -529,10 +529,11 @@ def _prepare_preinstalled(root: Path, task_id: str | None, requested: str | None
                 raise ValueError(f"Invalid preinstalled plugin file: {name}/{relative}")
             if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
                 raise ValueError(f"Preinstalled plugin checksum mismatch: {name}/{relative}")
+        from pymss.plugins.install import staging_directory
         transactions = root / "transactions"
         transactions.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=transactions, prefix="install-preinstalled-") as temporary:
-            staged = Path(temporary) / name
+        with staging_directory(transactions, "install-preinstalled-") as temporary:
+            staged = temporary / name
             staged.mkdir()
             for relative in row["files"]:
                 target = staged / relative
@@ -896,6 +897,7 @@ def _acquire_source(target: str, directory: Path, subpath: str | None = None, *,
 @contextmanager
 def _installation_transaction(root: Path, *, concurrent: bool) -> Iterator[Path]:
     # Keep a lease journal until source cleanup; profiles stay at stable paths.
+    from pymss.plugins.install import staging_directory
     try:
         with ExitStack() as resources:
             with runtime_lock(root / ".lock", timeout=180, cancelled=management_context()[1].cancelled) if concurrent else nullcontext():
@@ -903,7 +905,7 @@ def _installation_transaction(root: Path, *, concurrent: bool) -> Iterator[Path]
                     _recover_when_idle(root)
                 transactions = root / "transactions"
                 transactions.mkdir(parents=True, exist_ok=True)
-                directory = Path(resources.enter_context(tempfile.TemporaryDirectory(dir=transactions, prefix="install-")))
+                directory = resources.enter_context(staging_directory(transactions, "install-"))
                 resources.enter_context(runtime_lock(directory / ".lease", timeout=0))
             yield directory
     finally:
