@@ -240,7 +240,7 @@ def _fold_windows(counter, windows, step, start_offset=0):
         kernel_size=(1, chunk_size),
         stride=(1, step),
     )
-    counter[..., start_offset : start_offset + output_length] += folded_counter.view(1, 1, output_length)
+    counter[..., start_offset : start_offset + output_length] += folded_counter.view(1, 1, output_length).to(counter.device)
 
 
 def _fold_chunk_batch(result, chunks, windows, step, start_offset=0):
@@ -269,7 +269,7 @@ def _fold_chunk_batch(result, chunks, windows, step, start_offset=0):
         kernel_size=(1, chunk_size),
         stride=(1, step),
     )
-    result[..., start_offset : start_offset + output_length] += folded.view(n_sources, n_channels, output_length)
+    result[..., start_offset : start_offset + output_length] += folded.view(n_sources, n_channels, output_length).to(result.device)
 
 
 def _ensure_source_dim(x, chunk_batch):
@@ -407,36 +407,23 @@ def _prepare_mix_for_chunks(mix, border):
     return mix, length_init
 
 
-def _init_overlap_buffers(config, mix, device, use_fast_path, source_indices=None):
-    """Implement the init overlap buffers helper.
+def _init_overlap_buffers(config, mix, source_indices=None):
+    """Allocate the full-track accumulation buffers in system memory.
+
+    Their size grows with the track length, so keeping them on the accelerator
+    would make long recordings run out of device memory.
 
     Args:
         config (AttrDict | dict): Loaded pymss configuration.
-        mix (np.ndarray): Mix value.
-        device (Any): Device value.
-        use_fast_path (Any): Use fast path value.
+        mix (torch.Tensor): Padded input track.
         source_indices (Any, optional): Source indices value. Defaults to None.
 
     Returns:
         Any: Computed result."""
     req_shape = (_source_count(config, source_indices),) + tuple(mix.shape)
-    result_device = device if use_fast_path else "cpu"
-    counter_shape = (1, 1, mix.shape[1])
-    result = torch.zeros(req_shape, dtype=torch.float32, device=result_device)
-    counter = torch.zeros(counter_shape, dtype=torch.float32, device=result_device)
+    result = torch.zeros(req_shape, dtype=torch.float32)
+    counter = torch.zeros((1, 1, mix.shape[1]), dtype=torch.float32)
     return result, counter
-
-
-def _model_mix(mix, device):
-    """Implement the model mix helper.
-
-    Args:
-        mix (np.ndarray): Mix value.
-        device (Any): Device value.
-
-    Returns:
-        Any: Computed result."""
-    return mix.to(device) if torch.device(device).type != "cpu" else mix
 
 
 @contextmanager
@@ -549,6 +536,7 @@ def _run_complete_chunks(
     step,
     batch_size,
     progress,
+    device,
     source_indices=None,
 ):
     """Run complete chunks.
@@ -563,6 +551,7 @@ def _run_complete_chunks(
         step (Any): Step value.
         batch_size (Any): Batch size value.
         progress (Any): Progress value.
+        device (Any): Inference device.
         source_indices (Any, optional): Source indices value. Defaults to None.
 
     Returns:
@@ -578,19 +567,14 @@ def _run_complete_chunks(
         return 0
 
     inputs = mix.unfold(-1, chunk_size, step).permute(1, 0, 2)[:n_complete]
-    fold_windows = torch.stack(windows[:n_complete], dim=0).to(device=result.device, dtype=torch.float32)
-    _fold_windows(counter, fold_windows, step)
 
     for batch_start in range(0, n_complete, batch_size):
         batch_end = min(batch_start + batch_size, n_complete)
-        chunks = _run_model_chunk(model, inputs[batch_start:batch_end].contiguous(), chunk_size, source_indices)
-        _fold_chunk_batch(
-            result,
-            chunks,
-            fold_windows[batch_start:batch_end],
-            step,
-            start_offset=batch_start * step,
-        )
+        batch = inputs[batch_start:batch_end].contiguous().to(device)
+        chunks = _run_model_chunk(model, batch, chunk_size, source_indices)
+        batch_windows = torch.stack(windows[batch_start:batch_end], dim=0).to(device=device, dtype=torch.float32)
+        _fold_windows(counter, batch_windows, step, start_offset=batch_start * step)
+        _fold_chunk_batch(result, chunks, batch_windows, step, start_offset=batch_start * step)
         progress.update(step * (batch_end - batch_start))
 
     return n_complete
@@ -608,6 +592,7 @@ def _run_tail_chunks(
     batch_size,
     first_chunk,
     progress,
+    device,
     source_indices=None,
 ):
     """Run tail chunks.
@@ -624,6 +609,7 @@ def _run_tail_chunks(
         batch_size (Any): Batch size value.
         first_chunk (Any): First chunk value.
         progress (Any): Progress value.
+        device (Any): Inference device.
         source_indices (Any, optional): Source indices value. Defaults to None.
 
     Returns:
@@ -632,7 +618,7 @@ def _run_tail_chunks(
         batch_indices = range(batch_start, min(batch_start + batch_size, len(starts)))
         batch = [(_extract_chunk(mix, starts[idx], chunk_size), idx) for idx in batch_indices]
         batch_data = [chunk for (chunk, _), _ in batch]
-        chunks = _run_model_chunk(model, torch.stack(batch_data, dim=0), chunk_size, source_indices)
+        chunks = _run_model_chunk(model, torch.stack(batch_data, dim=0).to(device), chunk_size, source_indices)
         for j, ((_, length), idx) in enumerate(batch):
             start = starts[idx]
             _add_weighted_chunk(result, counter, chunks[j], windows[idx], start, length)
@@ -641,41 +627,25 @@ def _run_tail_chunks(
 
 
 def _finalize_overlap(result, counter, length_init, border):
-    """Implement the finalize overlap helper.
+    """Normalize the accumulated track in place and crop the padded border.
+
+    ``result`` is consumed: a second full-length copy would double the memory
+    needed for long recordings.
 
     Args:
-        result (Any): Result value.
-        counter (Any): Counter value.
-        length_init (Any): Length init value.
-        border (Any): Border value.
+        result (torch.Tensor): Accumulated sources in system memory.
+        counter (torch.Tensor): Accumulated window weights.
+        length_init (int): Length init value.
+        border (int): Border value.
 
     Returns:
-        Any: Computed result."""
+        np.ndarray: Separated sources."""
     if length_init > 2 * border and border > 0:
         start, end = border, border + length_init
     else:
         start, end = 0, result.shape[-1]
 
-    result = result[..., start:end]
-    counter = counter[..., start:end]
-    output_shape = result.shape[:-1] + (end - start,)
-
-    if not device_profile(result.device).is_accelerator:
-        estimated_sources = (result / counter).cpu().numpy()
-        np.nan_to_num(estimated_sources, copy=False, nan=0.0)
-        return estimated_sources
-
-    counter_min, counter_max = torch.aminmax(counter)
-    divide_counter = bool((counter_min - 1).abs().item() > 1e-6 or (counter_max - 1).abs().item() > 1e-6)
-    samples_per_chunk = max(1, (512 * 1024 * 1024) // (max(1, result.shape[0] * result.shape[1]) * 4))
-    estimated_sources_t = torch.empty(output_shape, dtype=torch.float32, device="cpu")
-    for offset in range(0, result.shape[-1], samples_per_chunk):
-        chunk_end = min(offset + samples_per_chunk, result.shape[-1])
-        source = result[..., offset:chunk_end]
-        if divide_counter:
-            source = source / counter[..., offset:chunk_end]
-        estimated_sources_t[..., offset:chunk_end].copy_(source)
-    estimated_sources = estimated_sources_t.numpy()
+    estimated_sources = result[..., start:end].div_(counter[..., start:end]).numpy()
     np.nan_to_num(estimated_sources, copy=False, nan=0.0)
     return estimated_sources
 
@@ -1112,11 +1082,10 @@ def demix_track(config, model, mix, device, pbar=False, source_indices=None, pro
     # MPS needs the slow path (mlx handoff); every other accelerator mirrors the
     # CUDA kernel set, including the CUDA-impersonating domestic vendors and XPU.
     use_complete_fast_path = device_profile(device).device_type != "mps"
-    mix_device = _model_mix(mix, device)
 
     with _autocast(device, _resolve_use_amp(config)):
         with torch.inference_mode():
-            result, counter = _init_overlap_buffers(config, mix, device, use_complete_fast_path, source_indices)
+            result, counter = _init_overlap_buffers(config, mix, source_indices)
             progress = _ProgressContext(pbar, mix.shape[1], progress_callback, sample_rate=sample_rate)
 
             with _model_source_context(model, source_indices):
@@ -1124,7 +1093,7 @@ def demix_track(config, model, mix, device, pbar=False, source_indices=None, pro
                 if use_complete_fast_path:
                     complete_chunks = _run_complete_chunks(
                         model,
-                        mix_device,
+                        mix,
                         chunk_windows,
                         result,
                         counter,
@@ -1132,12 +1101,13 @@ def demix_track(config, model, mix, device, pbar=False, source_indices=None, pro
                         step,
                         batch_size,
                         progress,
+                        device,
                         source_indices,
                     )
 
                 _run_tail_chunks(
                     model,
-                    mix_device,
+                    mix,
                     chunk_starts,
                     chunk_windows,
                     result,
@@ -1147,6 +1117,7 @@ def demix_track(config, model, mix, device, pbar=False, source_indices=None, pro
                     batch_size,
                     complete_chunks,
                     progress,
+                    device,
                     source_indices,
                 )
                 progress.emit(mix.shape[1])
