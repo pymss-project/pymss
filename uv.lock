@@ -1248,7 +1248,7 @@ requires-dist = [
     { name = "mlx", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'", specifier = ">=0.31.0" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "packaging", specifier = ">=24.0" },
-    { name = "pymss-core", git = "https://github.com/pymss-project/pymss-core.git?rev=f123afda70b7dd406c169001216ae888085d52d8" },
+    { name = "pymss-core", git = "https://github.com/pymss-project/pymss-core.git?rev=628be16126f7a767e2502fa6685a110c0d87f7b5" },
     { name = "pysocks", marker = "extra == 'proxy'", specifier = ">=1.7.1,<2" },
     { name = "pyyaml", specifier = ">=6.0.1" },
     { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2.0" },
@@ -1269,7 +1269,7 @@ dev = [
 [[package]]
 name = "pymss-core"
 version = "0.1.20"
-source = { git = "https://github.com/pymss-project/pymss-core.git?rev=f123afda70b7dd406c169001216ae888085d52d8#f123afda70b7dd406c169001216ae888085d52d8" }
+source = { git = "https://github.com/pymss-project/pymss-core.git?rev=628be16126f7a767e2502fa6685a110c0d87f7b5#628be16126f7a767e2502fa6685a110c0d87f7b5" }
 dependencies = [
     { name = "numpy" },
     { name = "pyyaml" },

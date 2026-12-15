@@ -225,7 +225,7 @@ pymss infer mel_band_roformer_duality_kara2_student -i song.wav -o results --dev
 
 This model requires `pymss-core` 0.1.20. Keep the `mel_band_roformer` model type. The YAML selects `LeadBackingRoformer` automatically. The four outputs are all vocals (`vocals`), backing vocals (`backing`), lead vocals (`lead`), and accompaniment (`instrumental`). When remixing, use either `vocals` or the two individual vocal tracks to avoid doubling the vocals.
 
-Tested on PyTorch CPU and Apple Silicon MPS. Native MLX is unavailable for this model, so `--device auto` uses PyTorch MPS on Apple Silicon.
+On Apple Silicon, `--device auto` prefers native MLX. Use `--device mlx` to request MLX explicitly or `--device mps` for PyTorch MPS. CPU inference is also supported.
 
 ---
 

@@ -225,7 +225,7 @@ pymss infer mel_band_roformer_duality_kara2_student -i song.wav -o results --dev
 
 此模型需要 `pymss-core` 0.1.20。保留 `mel_band_roformer` 类型即可，core 会根据 YAML 自动识别 `LeadBackingRoformer`。输出包括总人声 `vocals`、和声 `backing`、主唱 `lead` 和伴奏 `instrumental`。总人声已包含主唱和和声，混音时请避免重复叠加。
 
-已在 PyTorch CPU 和 Apple Silicon MPS 上验证。此模型暂不支持原生 MLX，`--device auto` 在 Apple Silicon 上使用 PyTorch MPS。
+在 Apple Silicon 上，`--device auto` 优先使用原生 MLX。可用 `--device mlx` 显式选择 MLX，或用 `--device mps` 选择 PyTorch MPS。也支持 CPU 推理。
 
 ---
 

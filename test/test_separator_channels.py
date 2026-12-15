@@ -6,7 +6,12 @@ import torch
 import yaml
 
 from pymss.config import AttrDict
-from pymss.separator import OUTPUT_NORMALIZE_PEAK, MSSeparator, _model_input_channels
+from pymss.separator import (
+    OUTPUT_NORMALIZE_PEAK,
+    MSSeparator,
+    _apply_model_output_contract,
+    _model_input_channels,
+)
 
 
 class ChannelModel(torch.nn.Module):
@@ -19,6 +24,14 @@ class ChannelModel(torch.nn.Module):
         assert audio.shape[1] == self.audio_channels
         self.calls.append(audio.detach().cpu().numpy().copy())
         return torch.stack((audio * 0.25, audio * 0.75), dim=1)
+
+
+class FourStemModel(torch.nn.Module):
+    audio_channels = 2
+    pymss_output_stems = ("vocals", "backing", "lead", "instrumental")
+
+    def forward(self, audio):
+        return torch.stack((audio * 0.1, audio * 0.2, audio * 0.3, audio * 0.4), dim=1)
 
 
 def make_separator(channels, *, tta=False, standardize=False, normalize=False, callback=None):
@@ -110,6 +123,27 @@ def test_target_complement_uses_each_original_channel():
     audio = channel_audio(2)
     results = separator.separate(audio, pbar=False)
     np.testing.assert_allclose(results["vocals"] + results["other"], audio.T, atol=1e-6)
+
+
+def test_fixed_four_stem_model_uses_direct_outputs_and_supports_subset():
+    separator = make_separator(2)
+    separator.model = FourStemModel()
+    separator.config.training.target_instrument = "vocals"
+    _apply_model_output_contract(separator.model, separator.config)
+
+    assert separator.config.training.instruments == ["vocals", "backing", "lead", "instrumental"]
+    assert separator.config.training.target_instrument is None
+
+    audio = channel_audio(2)
+    results = separator.separate(audio, pbar=False)
+    assert list(results) == ["vocals", "backing", "lead", "instrumental"]
+    for stem, gain in zip(results, (0.1, 0.2, 0.3, 0.4), strict=True):
+        np.testing.assert_allclose(results[stem], audio.T * gain, atol=1e-6)
+
+    selected = separator.separate(audio, pbar=False, stems=["backing", "instrumental"])
+    assert list(selected) == ["backing", "instrumental"]
+    for stem in selected:
+        np.testing.assert_allclose(selected[stem], results[stem], atol=1e-6)
 
 
 @pytest.mark.parametrize("shape", [(0,), (0, 20), (2, 0), (2, 3, 20)])
