@@ -1248,7 +1248,7 @@ requires-dist = [
     { name = "mlx", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'", specifier = ">=0.31.0" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "packaging", specifier = ">=24.0" },
-    { name = "pymss-core", specifier = "==0.1.19" },
+    { name = "pymss-core", git = "https://github.com/pymss-project/pymss-core.git?rev=f123afda70b7dd406c169001216ae888085d52d8" },
     { name = "pysocks", marker = "extra == 'proxy'", specifier = ">=1.7.1,<2" },
     { name = "pyyaml", specifier = ">=6.0.1" },
     { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2.0" },
@@ -1268,17 +1268,13 @@ dev = [
 
 [[package]]
 name = "pymss-core"
-version = "0.1.19"
-source = { registry = "https://pypi.org/simple" }
+version = "0.1.20"
+source = { git = "https://github.com/pymss-project/pymss-core.git?rev=f123afda70b7dd406c169001216ae888085d52d8#f123afda70b7dd406c169001216ae888085d52d8" }
 dependencies = [
     { name = "numpy" },
     { name = "pyyaml" },
     { name = "torch", version = "2.11.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
     { name = "torch", version = "2.12.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux' and sys_platform != 'win32'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/27/01/0370fff6f72a4aae0b6aae2591724db749b60a221f51eaea8209c4da3ff8/pymss_core-0.1.19.tar.gz", hash = "sha256:bd3e20a9276febb665372fff03936a36adf7c2f637f20a3ae5c524cb542519fa", size = 185923, upload-time = "2026-12-12T10:31:53.904982Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/f5/40/6b673a75cc657e86ad8555710bb02268470da5bc8158339b9812612400cf/pymss_core-0.1.19-py3-none-any.whl", hash = "sha256:17d1351a26fae9e8d32643cc16b7838aa4440ba40ed22c1e911fbb66cca72687", size = 179582, upload-time = "2026-12-12T10:31:52.305928Z" },
 ]
 
 [[package]]
