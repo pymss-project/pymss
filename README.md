@@ -206,7 +206,7 @@ Plugins live in `~/.pymss/plugins/` (`PYMSS_PLUGINS_DIR`). Write your own operat
 | Architecture (`model_type`) | Highlights |
 | --- | --- |
 | `bs_roformer`, `bs_conformer` | Band-Split RoFormer / Conformer, **BS PolarFormer** (`use_pope: true`, no Triton required), **HyperACE** |
-| `mel_band_roformer`, `mel_band_conformer` | Mel-Band RoFormer / Conformer family, including `LeadBackingRoformer` (152 catalog models) |
+| `mel_band_roformer`, `mel_band_conformer` | Mel-Band RoFormer / Conformer family, including Duality Kara2 Student (152 catalog models) |
 | `htdemucs` | HTDemucs v4 including CaC (`htdemucs.cac: true`) |
 | `mdx23c`, `scnet`, `apollo` | MDX23C, SCNet, Apollo audio restoration |
 | `bandit`, `bandit_v2` | Cinematic / multi-stem Bandit v1 & v2 |
@@ -223,7 +223,7 @@ Plugins live in `~/.pymss/plugins/` (`PYMSS_PLUGINS_DIR`). Write your own operat
 pymss infer mel_band_roformer_duality_kara2_student -i song.wav -o results --device auto
 ```
 
-This model requires `pymss-core` 0.1.20. Keep the `mel_band_roformer` model type. The YAML selects `LeadBackingRoformer` automatically. The four outputs are all vocals (`vocals`), backing vocals (`backing`), lead vocals (`lead`), and accompaniment (`instrumental`). When remixing, use either `vocals` or the two individual vocal tracks to avoid doubling the vocals.
+This model requires `pymss-core` 0.1.20. Keep the `mel_band_roformer` model type. The YAML enables pooling and a secondary vocal mask in `MelBandRoformer`. The four outputs are all vocals (`vocals`), backing vocals (`backing`), lead vocals (`lead`), and accompaniment (`instrumental`). When remixing, use either `vocals` or the two individual vocal tracks to avoid doubling the vocals.
 
 On Apple Silicon, `--device auto` prefers native MLX. Use `--device mlx` to request MLX explicitly or `--device mps` for PyTorch MPS. CPU inference is also supported.
 

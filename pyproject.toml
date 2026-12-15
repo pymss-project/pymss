@@ -39,7 +39,7 @@ dependencies = [
     "librosa>=0.10.2",
     "numpy>=1.26",
     "packaging>=24.0",
-    "pymss-core @ git+https://github.com/pymss-project/pymss-core.git@628be16126f7a767e2502fa6685a110c0d87f7b5",
+    "pymss-core @ git+https://github.com/pymss-project/pymss-core.git@e14784e9c110026cace6794c7970857f5e04b354",
     "pyyaml>=6.0.1",
     "torch>=2.4",
     "tqdm>=4.60",

@@ -206,7 +206,7 @@ pymss uninstall pymss.loudnorm
 | 模型架构（`model_type`） | 亮点与支持范围 |
 | --- | --- |
 | `bs_roformer`, `bs_conformer` | Band-Split RoFormer / Conformer、**BS PolarFormer**（`use_pope: true`，无需 Triton）、**HyperACE** |
-| `mel_band_roformer`, `mel_band_conformer` | Mel-Band RoFormer / Conformer 系列（含 `LeadBackingRoformer`，内置 152 个模型） |
+| `mel_band_roformer`, `mel_band_conformer` | Mel-Band RoFormer / Conformer 系列（含 Duality Kara2 Student，内置 152 个模型） |
 | `htdemucs` | HTDemucs v4，支持 CaC 配置（`htdemucs.cac: true`） |
 | `mdx23c`, `scnet`, `apollo` | MDX23C、SCNet、Apollo 音质修复 |
 | `bandit`, `bandit_v2` | 影视 / 多轨 Bandit v1 & v2 |
@@ -223,7 +223,7 @@ pymss uninstall pymss.loudnorm
 pymss infer mel_band_roformer_duality_kara2_student -i song.wav -o results --device auto
 ```
 
-此模型需要 `pymss-core` 0.1.20。保留 `mel_band_roformer` 类型即可，core 会根据 YAML 自动识别 `LeadBackingRoformer`。输出包括总人声 `vocals`、和声 `backing`、主唱 `lead` 和伴奏 `instrumental`。总人声已包含主唱和和声，混音时请避免重复叠加。
+此模型需要 `pymss-core` 0.1.20。保留 `mel_band_roformer` 类型即可，core 会根据 YAML 在 `MelBandRoformer` 中启用池化和二级人声掩码。输出包括总人声 `vocals`、和声 `backing`、主唱 `lead` 和伴奏 `instrumental`。总人声已包含主唱和和声，混音时请避免重复叠加。
 
 在 Apple Silicon 上，`--device auto` 优先使用原生 MLX。可用 `--device mlx` 显式选择 MLX，或用 `--device mps` 选择 PyTorch MPS。也支持 CPU 推理。
 
