@@ -798,6 +798,21 @@ def _apply_target_instrument_override(config, override, logger=None):
     return config
 
 
+def _apply_model_output_contract(model, config, override=None, logger=None):
+    """Use a model's fixed output stem contract instead of target/residual inference."""
+    stem_names = getattr(model, "pymss_output_stems", None)
+    if not stem_names:
+        return _apply_target_instrument_override(config, override, logger)
+    if override and logger is not None:
+        logger.warning(
+            f"Ignoring target_instrument_override={override!r} for {type(model).__name__}: "
+            f"the model returns {list(stem_names)} stems directly."
+        )
+    config.training.instruments = list(stem_names)
+    config.training.target_instrument = None
+    return config
+
+
 def _get_store_dir(store_dirs, instr):
     """Return store dir.
 
@@ -1364,7 +1379,7 @@ class MSSeparator:
         with init_context:
             model, config = get_model_from_config(model_type, self.config_path, model_kwargs_override=model_kwargs_override)
 
-        _apply_target_instrument_override(config, self.target_instrument_override, self.logger)
+        _apply_model_output_contract(model, config, self.target_instrument_override, self.logger)
         self.update_inference_params(config, self.inference_params)
         self.apply_model_inference_config(model, config)
 

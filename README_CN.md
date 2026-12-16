@@ -25,7 +25,7 @@
 ## 核心特性
 
 - **几乎全品牌 GPU / 加速卡原生适配**：纯 PyTorch 算子实现、零手写 CUDA 扩展，统一支持 **NVIDIA CUDA**、**AMD ROCm**、**Intel Arc XPU**、**Apple Silicon MLX/MPS**、**Google TPU**、**华为昇腾 NPU**，以及 **7 家国产 GPU**（摩尔线程、壁仞、天数智芯、沐曦、燧原、海光、寒武纪）。
-- **内置 326 个开箱即用模型**：自动下载权重与配置，覆盖 BS/Mel-Band RoFormer 与 Conformer、PolarFormer、HyperACE、HTDemucs、MDX23C、SCNet、Bandit v1/v2、Apollo、UVR VR 及 Legacy Demucs/TasNet。
+- **内置 345 个开箱即用模型**：自动下载权重与配置，覆盖 BS/Mel-Band RoFormer 与 Conformer、PolarFormer、HyperACE、HTDemucs、MDX23C、SCNet、Bandit v1/v2、Apollo、UVR VR 及 Legacy Demucs/TasNet。
 - **极致推理性能**：RTX 5090 实测最高 **356.9x RTFx**（1 小时音频仅需 **10–35 秒**），支持 cuDNN / AOTriton SDPA 与 Apple Silicon 原生 MLX 全模型后端。
 - **全场景使用入口**：CLI 命令行、Python API、多模型 YAML 工作流、无需 ComfyUI 运行时的 `comfy-mss` JSON 图执行引擎、多模型融合（Ensemble），以及可选的 HTTP Server 与 WebUI。
 - **可扩展插件生态**：23 项内置 DSP/音频编解码能力共享全局能力池，官方市场同时支持 GitHub 与 GitCode 自动择优。
@@ -139,7 +139,7 @@ pymss infer bs_roformer_voc_hyperacev2 \
 
 ```sh
 # 切换 HF 镜像源并指定模型目录
-pymss --model-dir /path/to/models infer bs_roformer_voc_hyperacev2 \
+pymss infer bs_roformer_voc_hyperacev2 --model-dir /path/to/models \
   --source hf-mirror -i input.wav -o results
 
 # 一次性注册本地权重，之后像内置模型一样按名称调用
@@ -206,7 +206,7 @@ pymss uninstall pymss.loudnorm
 | 模型架构（`model_type`） | 亮点与支持范围 |
 | --- | --- |
 | `bs_roformer`, `bs_conformer` | Band-Split RoFormer / Conformer、**BS PolarFormer**（`use_pope: true`，无需 Triton）、**HyperACE** |
-| `mel_band_roformer`, `mel_band_conformer` | Mel-Band RoFormer / Conformer 系列（内置 144+ 模型） |
+| `mel_band_roformer`, `mel_band_conformer` | Mel-Band RoFormer / Conformer 系列（含 Duality Kara2 Student，内置 152 个模型） |
 | `htdemucs` | HTDemucs v4，支持 CaC 配置（`htdemucs.cac: true`） |
 | `mdx23c`, `scnet`, `apollo` | MDX23C、SCNet、Apollo 音质修复 |
 | `bandit`, `bandit_v2` | 影视 / 多轨 Bandit v1 & v2 |
@@ -214,6 +214,18 @@ pymss uninstall pymss.loudnorm
 | `legacy_demucs`, `legacy_tasnet` | 零外部依赖 `.th` 加载器，支持经典 Demucs、v3、ConvTasNet、CaC HDemucs |
 
 `model_type="auto"` 可基于 YAML 自动识别架构；来自 Hugging Face / MSST-WebUI 的 `inference.num_overlap` 配置会自动换算为 `overlap_size`。兼容细节与高速 overlap 配置见 [docs/models-and-benchmarks.md](./docs/models-and-benchmarks.md)。
+
+---
+
+### 分离主唱与和声
+
+```sh
+pymss infer mel_band_roformer_duality_kara2_student -i song.wav -o results --device auto
+```
+
+此模型需要 `pymss-core` 0.1.20。保留 `mel_band_roformer` 类型即可，core 会根据 YAML 在 `MelBandRoformer` 中启用池化和二级人声掩码。输出包括总人声 `vocals`、和声 `backing`、主唱 `lead` 和伴奏 `instrumental`。总人声已包含主唱和和声，混音时请避免重复叠加。
+
+在 Apple Silicon 上，`--device auto` 优先使用原生 MLX。可用 `--device mlx` 显式选择 MLX，或用 `--device mps` 选择 PyTorch MPS。也支持 CPU 推理。
 
 ---
 

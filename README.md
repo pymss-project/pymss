@@ -25,7 +25,7 @@
 ## Highlights
 
 - **Runs on virtually every GPU & AI accelerator**: Pure PyTorch with zero custom CUDA extensions — unified support for **NVIDIA CUDA**, **AMD ROCm**, **Intel Arc XPU**, **Apple Silicon MLX/MPS**, **Google TPU**, **Huawei Ascend NPU**, and **7 domestic Chinese GPU families** (Moore Threads, Biren, Iluvatar, MetaX, Enflame, Hygon, Cambricon).
-- **326 ready-to-use catalog models**: Auto-downloads weights and configs across BS/Mel-Band RoFormer & Conformer, PolarFormer, HyperACE, HTDemucs, MDX23C, SCNet, Bandit v1/v2, Apollo, UVR VR, and Legacy Demucs/TasNet.
+- **345 ready-to-use catalog models**: Auto-downloads weights and configs across BS/Mel-Band RoFormer & Conformer, PolarFormer, HyperACE, HTDemucs, MDX23C, SCNet, Bandit v1/v2, Apollo, UVR VR, and Legacy Demucs/TasNet.
 - **Production speed**: Up to **356.9x RTFx** on RTX 5090 (1 hour of audio separated in **10–35 seconds**), with cuDNN / AOTriton SDPA and native Apple MLX acceleration.
 - **Flexible interfaces**: CLI, Python API, multi-step YAML workflows, native `comfy-mss` ComfyUI JSON graph runner (no ComfyUI needed), audio ensembling, and an optional HTTP Server + WebUI.
 - **Extensible plugin system**: Shared capability pool (23 built-in DSP/codec capabilities) with official GitHub & GitCode marketplace support.
@@ -139,7 +139,7 @@ Switch download mirror or model cache directory, or register local weights for r
 
 ```sh
 # Use Hugging Face mirror and a custom model directory
-pymss --model-dir /path/to/models infer bs_roformer_voc_hyperacev2 \
+pymss infer bs_roformer_voc_hyperacev2 --model-dir /path/to/models \
   --source hf-mirror -i input.wav -o results
 
 # Register local weights once, then call by name like a catalog model
@@ -206,7 +206,7 @@ Plugins live in `~/.pymss/plugins/` (`PYMSS_PLUGINS_DIR`). Write your own operat
 | Architecture (`model_type`) | Highlights |
 | --- | --- |
 | `bs_roformer`, `bs_conformer` | Band-Split RoFormer / Conformer, **BS PolarFormer** (`use_pope: true`, no Triton required), **HyperACE** |
-| `mel_band_roformer`, `mel_band_conformer` | Mel-Band RoFormer / Conformer family (144+ catalog models) |
+| `mel_band_roformer`, `mel_band_conformer` | Mel-Band RoFormer / Conformer family, including Duality Kara2 Student (152 catalog models) |
 | `htdemucs` | HTDemucs v4 including CaC (`htdemucs.cac: true`) |
 | `mdx23c`, `scnet`, `apollo` | MDX23C, SCNet, Apollo audio restoration |
 | `bandit`, `bandit_v2` | Cinematic / multi-stem Bandit v1 & v2 |
@@ -214,6 +214,18 @@ Plugins live in `~/.pymss/plugins/` (`PYMSS_PLUGINS_DIR`). Write your own operat
 | `legacy_demucs`, `legacy_tasnet` | Dependency-free `.th` loader for classic Demucs, v3, ConvTasNet, CaC HDemucs |
 
 `model_type="auto"` automatically detects YAML-based architectures, and Hugging Face / MSST configs using `inference.num_overlap` are converted to `overlap_size` automatically. See [docs/models-and-benchmarks.md](./docs/models-and-benchmarks.md) for compatibility notes and fast overlap tuning.
+
+---
+
+### Separate lead and backing vocals
+
+```sh
+pymss infer mel_band_roformer_duality_kara2_student -i song.wav -o results --device auto
+```
+
+This model requires `pymss-core` 0.1.20. Keep the `mel_band_roformer` model type. The YAML enables pooling and a secondary vocal mask in `MelBandRoformer`. The four outputs are all vocals (`vocals`), backing vocals (`backing`), lead vocals (`lead`), and accompaniment (`instrumental`). When remixing, use either `vocals` or the two individual vocal tracks to avoid doubling the vocals.
+
+On Apple Silicon, `--device auto` prefers native MLX. Use `--device mlx` to request MLX explicitly or `--device mps` for PyTorch MPS. CPU inference is also supported.
 
 ---
 
