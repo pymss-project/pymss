@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T05:37:52+00:00",
+  "updated_at": "2026-12-16T01:39:03+00:00",
   "source_repository": {
     "huggingface": "https://huggingface.co/pymss-project/pymss-models",
     "modelscope": "https://www.modelscope.cn/models/pymss-project/pymss-models",
@@ -7921,7 +7921,7 @@
       "config_relpath": "karaoke/mel_band_roformer_duality_kara2_student.yaml",
       "auxiliary_relpaths": [],
       "size_bytes": 464402411,
-      "target_stem": "vocals / instrumental",
+      "target_stem": "vocals/backing/lead/instrumental",
       "publish_date": "2026-10-27",
       "author": "musetric",
       "notes": "",
