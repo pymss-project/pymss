@@ -481,7 +481,10 @@ def _run_model_chunk(model, arr, chunk_size, source_indices=None):
     target = _model_target(model)
     chunks = _fit_tensor_length(_ensure_source_dim(model(arr), arr).float(), chunk_size)
     already_selected = (
-        source_indices is not None and hasattr(target, "_active_source_indices") and chunks.shape[1] == len(source_indices)
+        source_indices is not None
+        and hasattr(target, "_active_source_indices")
+        and not getattr(target, "pymss_output_stems", None)
+        and chunks.shape[1] == len(source_indices)
     )
     return _select_sources(chunks, source_indices, already_selected=already_selected)
 

@@ -30,6 +30,9 @@ class FourStemModel(torch.nn.Module):
     audio_channels = 2
     pymss_output_stems = ("vocals", "backing", "lead", "instrumental")
 
+    def _active_source_indices(self):
+        return getattr(self, "_pymss_source_indices", None)
+
     def forward(self, audio):
         return torch.stack((audio * 0.1, audio * 0.2, audio * 0.3, audio * 0.4), dim=1)
 
@@ -144,6 +147,21 @@ def test_fixed_four_stem_model_uses_direct_outputs_and_supports_subset():
     assert list(selected) == ["backing", "instrumental"]
     for stem in selected:
         np.testing.assert_allclose(selected[stem], results[stem], atol=1e-6)
+
+
+def test_fixed_four_stem_model_preserves_content_when_all_stems_are_reordered():
+    separator = make_separator(2)
+    separator.model = FourStemModel()
+    _apply_model_output_contract(separator.model, separator.config)
+
+    audio = channel_audio(2)
+    results = separator.separate(audio, pbar=False)
+    stems = ["instrumental", "lead", "backing", "vocals"]
+    reordered = separator.separate(audio, pbar=False, stems=stems)
+
+    assert list(reordered) == stems
+    for stem in stems:
+        np.testing.assert_allclose(reordered[stem], results[stem], atol=1e-6, err_msg=stem)
 
 
 @pytest.mark.parametrize("shape", [(0,), (0, 20), (2, 0), (2, 3, 20)])
