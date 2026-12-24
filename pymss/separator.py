@@ -267,6 +267,20 @@ def _select_device(device, device_ids, logger):
                 logger.debug("ROCm/HIP device is available in Torch, setting Torch device to CUDA device (backed by ROCm)")
             else:
                 logger.debug("CUDA is available in Torch, setting Torch device to CUDA")
+            # CUDA-impersonating vendors (Iluvatar, MetaX, Hygon, ...) expose
+            # devices as ``cuda`` but still need their vendor shims -- most
+            # importantly ``fft_dtype``, which promotes half-precision FFT
+            # inputs that ixFFT/MACA/hipFFT reject under AMP. The explicit
+            # vendor-alias path installs them in ``_resolve_public_device``;
+            # this shortcut must do the same or ``auto``/``cuda`` fails on
+            # such hardware while ``--device iluvatar`` works. Installing is
+            # idempotent, so the explicit-alias path may call it twice.
+            vendor = device_profile("cuda").vendor
+            if vendor not in ("nvidia", "rocm", "cpu"):
+                try:
+                    prepare_device_alias(vendor)
+                except Exception as error:  # noqa: BLE001 - best-effort for auto/cuda selection
+                    logger.debug(f"Skipping {vendor} vendor shims for CUDA device: {error}")
             return f"cuda:{device_ids[0]}"
         if _xpu_runtime_available():
             xpu_count = torch.xpu.device_count()

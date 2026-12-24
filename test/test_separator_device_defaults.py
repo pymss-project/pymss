@@ -41,6 +41,52 @@ def test_select_device_auto_prefers_hip_as_cuda(monkeypatch):
     assert _select_device("auto", [0], DummyLogger()) == "cuda:0"
 
 
+@pytest.mark.parametrize("device", ["auto", "cuda"])
+def test_select_device_prepares_shims_for_cuda_impersonating_vendor(monkeypatch, device):
+    """Iluvatar exposes devices as CUDA but needs its vendor shims (fft_dtype).
+
+    The explicit ``--device iluvatar`` path installs them via
+    ``_resolve_public_device``; the ``auto``/``cuda`` shortcut in
+    ``_select_device`` must do the same or AMP half-precision FFTs reach
+    ixFFT unsupported. Regression test for that gap.
+    """
+    from pymss import separator
+    from pymss_core.device import clear_device_cache
+
+    prepared = []
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+    monkeypatch.setattr(torch.cuda, "get_device_name", lambda index=0: "Iluvatar MR-V100", raising=False)
+    monkeypatch.setattr(torch.version, "hip", None, raising=False)
+    monkeypatch.delenv("PYMSS_DEVICE_BACKEND", raising=False)
+    monkeypatch.setattr(separator, "prepare_device_alias", lambda name: prepared.append(name) or "cuda")
+    clear_device_cache()
+    try:
+        assert _select_device(device, [0], DummyLogger()) == "cuda:0"
+    finally:
+        clear_device_cache()
+    assert prepared == ["iluvatar"]
+
+
+def test_select_device_auto_skips_vendor_shims_for_nvidia(monkeypatch):
+    from pymss import separator
+    from pymss_core.device import clear_device_cache
+
+    prepared = []
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+    monkeypatch.setattr(torch.cuda, "get_device_name", lambda index=0: "NVIDIA GeForce RTX 4090", raising=False)
+    monkeypatch.setattr(torch.version, "hip", None, raising=False)
+    monkeypatch.delenv("PYMSS_DEVICE_BACKEND", raising=False)
+    monkeypatch.setattr(separator, "prepare_device_alias", lambda name: prepared.append(name) or "cuda")
+    clear_device_cache()
+    try:
+        assert _select_device("auto", [0], DummyLogger()) == "cuda:0"
+    finally:
+        clear_device_cache()
+    assert prepared == []
+
+
 def test_select_device_cuda_prefers_hip_as_cuda(monkeypatch):
     monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
     monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
