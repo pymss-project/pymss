@@ -1,6 +1,6 @@
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from importlib import resources
 from pathlib import Path
@@ -50,6 +50,9 @@ class ModelEntry:
     target_stem: str
     target_instrument_override: str = ""
     sort_key: str = ""
+    config_sha256: str = ""
+    config_size_bytes: int = 0
+    legacy_config_sha256: list[str] = field(default_factory=list, hash=False)
 
     @property
     def stem(self):
@@ -82,6 +85,7 @@ class ModelEntry:
 
         Returns:
             Any: Computed result."""
+        legacy = data.get("legacy_config_sha256")
         return cls(
             name=data["name"],
             aliases=tuple(data.get("aliases", ())),
@@ -100,6 +104,9 @@ class ModelEntry:
             target_stem=data.get("target_stem", ""),
             target_instrument_override=data.get("target_instrument_override", ""),
             sort_key=data.get("sort_key", ""),
+            config_sha256=data.get("config_sha256") or "",
+            config_size_bytes=int(data.get("config_size_bytes") or 0),
+            legacy_config_sha256=list(legacy) if isinstance(legacy, (list, tuple)) else list(),
         )
 
 

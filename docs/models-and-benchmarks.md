@@ -6,6 +6,8 @@ Updated official model configurations use a batch size of `1`. MSS and VR models
 
 Use `--param batch_size=4` for a CLI override or set `inference_params={"batch_size": 4}` in Python. Workflow steps inherit the model batch size when no workflow or step value is set. Existing numeric parameter nodes retain their values.
 
+To update a previously downloaded official configuration, stop tasks using that model and run `pymss sync-config MODEL_NAME` with the same `--model-dir` used for inference. This only replaces a recognized older official YAML. It leaves local edits, user models and weights untouched. If the catalog has no migration metadata, the command reports `unavailable`.
+
 ## Architecture Auto-Detection (`model_type="auto"`)
 
 `model_type="auto"` inspects the YAML configuration via `pymss-core` and resolves:

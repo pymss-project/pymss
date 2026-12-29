@@ -7,8 +7,8 @@ import warnings
 from .backends import SUPPORTED_DEVICES
 from .ensemble import ENSEMBLE_ALGORITHMS, save_ensemble_audio
 from .logger import get_separation_logger
-from .model_download import download_all, download_model
-from .model_registry import create_separator, list_models, register_model, resolve_model, unregister_model
+from .model_download import download_all, download_model, sync_catalog_config
+from .model_registry import create_separator, get_model_entry, list_models, register_model, resolve_model, unregister_model
 from .progress import _CliInferenceProgress
 from .user_models import KNOWN_MODEL_TYPES, list_user_models
 from .workflow import load_workflow_file, validate_workflow, write_workflow_template
@@ -289,6 +289,14 @@ def cmd_plugins(args):
         for row in entries:
             print(f"  {row['name']} v{row.get('version') or '?'} installed")
     return 0
+
+
+def cmd_sync_config(args):
+    """Refresh an existing, unmodified official configuration without downloading weights."""
+    entry = get_model_entry(args.model)
+    status = sync_catalog_config(entry, args.model_dir, source=args.source, endpoint=args.endpoint)
+    print(f"{entry.name}: {status}")
+    return 0 if status in {"updated", "current", "custom"} else 1
 
 
 def cmd_download(args):
@@ -746,6 +754,13 @@ def build_parser():
     download_parser.add_argument("--force", action="store_true")
     download_parser.add_argument("--supported-only", action="store_true", help="Only used with model='all'.")
     download_parser.set_defaults(func=cmd_download)
+
+    sync_parser = subparsers.add_parser("sync-config", help="Update an existing official model config, preserving local edits.")
+    sync_parser.add_argument("model")
+    sync_parser.add_argument("--model-dir", help="Local model cache directory.")
+    sync_parser.add_argument("--source", default="modelscope", choices=["modelscope", "huggingface", "hf-mirror"])
+    sync_parser.add_argument("--endpoint", help="Custom resolve endpoint serving relative model paths.")
+    sync_parser.set_defaults(func=cmd_sync_config)
 
     # ==========================
     # Plugins (install / uninstall / list)

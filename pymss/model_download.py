@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -13,11 +14,13 @@ from pathlib import Path
 
 from tqdm import tqdm
 
+from .catalog_remote import _is_safe_relpath
 from .model_registry import (
     auxiliary_paths_for,
     config_path_for,
     get_model_entry,
     model_path_for,
+    model_root,
 )
 
 
@@ -638,6 +641,107 @@ def files_for_model(model_name, model_dir=None):
     return entry, files
 
 
+def _config_metadata(entry):
+    size = getattr(entry, "config_size_bytes", 0)
+    digest = getattr(entry, "config_sha256", "")
+    return (size if isinstance(size, int) and size > 0 else None), (digest or "").lower()
+
+
+def _config_update_target(entry, model_dir):
+    from .user_models import list_user_models
+
+    relpath = getattr(entry, "config_relpath", "")
+    if (getattr(entry, "source", None) == "user" or not getattr(entry, "supported", False)
+            or not _is_safe_relpath(relpath) or relpath == getattr(entry, "relpath", None)):
+        return "unavailable"
+    _, digest = _config_metadata(entry)
+    if not re.fullmatch(r"[0-9a-f]{64}", digest):
+        return "unavailable"
+    path = config_path_for(entry, model_dir)
+    resolved = path.resolve()
+    if path.is_symlink() or not resolved.is_relative_to(model_root(model_dir).resolve()):
+        return "custom"
+    if not path.is_file():
+        return "missing"
+    original = _sha256(path)
+    if original == digest:
+        return "current"
+    legacy = getattr(entry, "legacy_config_sha256", None) or ()
+    if not any(isinstance(value, str) and original == value.lower() for value in legacy):
+        return "custom"
+    # A user registration can point directly to an otherwise unmodified catalog YAML.
+    if any(user.config_path and Path(user.config_path).resolve() == resolved for user in list_user_models()):
+        return "custom"
+    return path, original
+
+
+def prepare_catalog_config(entry, model_dir, staging_dir, *, source="modelscope", endpoint=None,
+                           timeout=10, progress_callback=None, proxy=None):
+    """Download and validate an eligible update without writing to the model directory."""
+    target = _config_update_target(entry, model_dir)
+    if isinstance(target, str):
+        return target, None
+    path, original = target
+    size, digest = _config_metadata(entry)
+    staged = Path(staging_dir) / entry.config_relpath
+    if staged.resolve() == path.resolve():
+        raise ValueError("Staging must be separate from the installed configuration")
+    # A previous publication may have yielded to inference. Recheck the current catalog
+    # before reusing staged bytes, never reuse a previous update plan.
+    if not _already_valid(staged, size, digest):
+        url = remote_url(entry.config_relpath, source=source, endpoint=endpoint)
+        _download_file(url, staged, size, digest, timeout=timeout, retries=0, progress_callback=progress_callback, proxy=proxy)
+    # The transfer validates the digest. Check YAML structure before reserving the runtime.
+    _validate_config_yaml(staged)
+    return "prepared", original
+
+
+def _validate_config_yaml(path):
+    import yaml
+
+    try:
+        document = yaml.compose(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    except (UnicodeError, yaml.YAMLError) as exc:
+        raise DownloadValidationError(f"invalid YAML for {path.name}") from exc
+    if not isinstance(document, yaml.MappingNode) or not document.value:
+        raise DownloadValidationError(f"expected a non-empty YAML mapping for {path.name}")
+
+
+def publish_catalog_config(entry, model_dir, staging_dir, original):
+    """Publish a prepared update only if both the local file and catalog still match."""
+    target = _config_update_target(entry, model_dir)
+    if isinstance(target, str):
+        return target
+    path, current = target
+    if current != original:
+        return "custom"
+    staged = Path(staging_dir) / entry.config_relpath
+    # Publication can run in another process or on another volume. Verify the exact
+    # bytes being published against the current catalog, not the previous process.
+    with tempfile.NamedTemporaryFile(dir=path.parent, suffix=path.suffix, delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        shutil.copyfile(staged, temporary)
+        _validate_downloaded_file(temporary, path, *_config_metadata(entry))
+        os.replace(temporary, path)
+        return "updated"
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def sync_catalog_config(entry, model_dir=None, *, source="modelscope", endpoint=None, timeout=10,
+                        progress_callback=None, proxy=None) -> str:
+    """Update a known older official config, preserving custom files and weights."""
+    with tempfile.TemporaryDirectory(prefix="pymss-config-") as staging:
+        status, original = prepare_catalog_config(
+            entry, model_dir, staging, source=source, endpoint=endpoint,
+            timeout=timeout, progress_callback=progress_callback, proxy=proxy,
+        )
+        if status != "prepared":
+            return status
+        return publish_catalog_config(entry, model_dir, staging, original)
+
+
 def _catalog_size_and_hash(entry, relpath):
     if relpath != getattr(entry, "relpath", None):
         return None, ""
@@ -679,9 +783,11 @@ def download_model(model_name, model_dir=None, source="modelscope", endpoint=Non
             A usable local cache is reused without network access. Checks use
             the catalog's primary size/hash and require non-empty
             config/auxiliary files; they cannot verify unknown hashes. Custom
-            endpoints skip catalog checks. Defaults to True.
+            endpoints skip catalog checks. A requested remote index takes
+            precedence for new configurations. Defaults to True.
         force (bool, optional): Whether to redownload files even when existing
-            local files appear valid. Defaults to False.
+            local files appear valid. Existing valid configs and symlinks are
+            preserved. Malformed YAML is backed up before repair. Defaults to False.
         timeout (int, optional): Network timeout in seconds. Defaults to 30.
         progress_callback (callable | None, optional): Optional callback called
             as ``callback(done, total, message)`` during each file download.
@@ -721,6 +827,11 @@ def download_model(model_name, model_dir=None, source="modelscope", endpoint=Non
         ...     timeout=60,
         ... )"""
     entry, files = files_for_model(model_name, model_dir)
+    # A dangling or empty config link cannot be reused or replaced, even with force=True.
+    for relpath, dest in files:
+        if relpath == getattr(entry, "config_relpath", None) and dest.is_symlink():
+            if not dest.is_file() or not dest.stat().st_size:
+                raise DownloadValidationError(f"Model configuration symlink must point to a non-empty file: {dest}")
     use_catalog = verify and endpoint is None
     if use_catalog and not force and _cached_model_is_usable(entry, files):
         return {"entry": entry, "downloaded": [], "skipped": [str(dest) for _, dest in files]}
@@ -737,7 +848,22 @@ def download_model(model_name, model_dir=None, source="modelscope", endpoint=Non
 
     for relpath, dest in files:
         expected_size, expected_sha256 = _expected_size_and_hash(relpath, index)
-        if use_catalog:
+        if relpath == getattr(entry, "config_relpath", None):
+            if dest.is_file() and dest.stat().st_size > 0:
+                if not force or dest.is_symlink():
+                    skipped.append(str(dest))
+                    continue
+                try:
+                    _validate_config_yaml(dest)
+                except DownloadValidationError:
+                    with tempfile.NamedTemporaryFile(dir=dest.parent, prefix=dest.name + ".", suffix=".bak", delete=False) as backup:
+                        backup.write(dest.read_bytes())
+                else:
+                    skipped.append(str(dest))
+                    continue
+            if use_catalog and expected_size is None and not expected_sha256:
+                expected_size, expected_sha256 = _config_metadata(entry)
+        elif use_catalog:
             size, digest = _catalog_size_and_hash(entry, relpath)
             expected_size = expected_size if expected_size is not None else size
             expected_sha256 = expected_sha256 or digest
