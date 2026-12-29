@@ -18,7 +18,7 @@ Usage:
     python tools/build_model_catalog.py scan <dir> --meta meta.json [--check]
 
 Scan mode walks <dir> recursively; every *.ckpt|*.pth|*.th file is a candidate
-model. A sibling *.yaml with the same stem is its config. Directory layout
+model. Use a same-stem YAML or the existing catalog config when absent. Directory layout
 relative to <dir> becomes the relpath and drives category mapping.
 
 With --check the merged catalog is NOT written; a diff report prints to stdout.
@@ -167,16 +167,22 @@ def file_meta_for(meta: dict, relpath: str, name: str) -> dict:
     return meta.get(relpath) or meta.get(name) or {}
 
 
-def build_entry(model_path: Path, relpath: str, config_path: Path | None, file_meta: dict,
+def read_config(path: Path, compute_hash: bool) -> tuple[dict, dict]:
+    try:
+        cfg = load_msst_yaml(path)
+    except Exception as exc:
+        print(f"  warn: yaml parse failed for {path.name}: {exc}", file=sys.stderr)
+        cfg = {}
+    metadata = {}
+    if compute_hash:
+        metadata = {"config_sha256": sha256_file(path), "config_size_bytes": path.stat().st_size}
+    return cfg, metadata
+
+
+def build_entry(model_path: Path, relpath: str, config_relpath: str, cfg: dict, file_meta: dict,
                 categories: CategoryLabels | None, default_author: str, default_date: str,
                 compute_hash: bool) -> dict:
     name = model_path.name
-    cfg = {}
-    if config_path and config_path.is_file():
-        try:
-            cfg = load_msst_yaml(config_path)
-        except Exception as exc:
-            print(f"  warn: yaml parse failed for {config_path.name}: {exc}", file=sys.stderr)
     model_cfg = cfg.get("model") or {}
     audio_cfg = cfg.get("audio") or {}
     arch = detect_architecture(model_cfg)
@@ -190,7 +196,7 @@ def build_entry(model_path: Path, relpath: str, config_path: Path | None, file_m
         "supported": arch != "unknown",
         "unsupported_reason": "" if arch != "unknown" else "architecture not detected from config",
         "relpath": relpath,
-        "config_relpath": relpath.rsplit(".", 1)[0] + ".yaml" if config_path else "",
+        "config_relpath": config_relpath,
         "auxiliary_relpaths": [],
         "size_bytes": model_path.stat().st_size,
         **dict(zip(CATEGORY_FIELDS, categories or ("", "", "", ""))),
@@ -213,7 +219,8 @@ def build_entry(model_path: Path, relpath: str, config_path: Path | None, file_m
 
 def scan(root: Path, catalog: dict, meta: dict, author: str, date: str, compute_hash: bool) -> tuple[list[dict], list[str]]:
     index = category_index(catalog)
-    known = {item["name"] for item in catalog["models"]}
+    known = {item["name"]: item for item in catalog["models"]}
+    configs = {}
     out, uncategorized = [], []
     for path in sorted(root.rglob("*")):
         if not path.is_file() or path.suffix.lower() not in MODEL_SUFFIXES:
@@ -222,14 +229,22 @@ def scan(root: Path, catalog: dict, meta: dict, author: str, date: str, compute_
             continue
         relpath = path.relative_to(root).as_posix()
         stem_yaml = path.with_suffix(".yaml")
-        config = stem_yaml if stem_yaml.is_file() else None
+        config_relpath = known.get(path.name, {}).get("config_relpath", "")
+        if stem_yaml.is_file():
+            config_relpath = stem_yaml.relative_to(root).as_posix()
+        if config_relpath and config_relpath not in configs:
+            config = root / config_relpath
+            configs[config_relpath] = read_config(config, compute_hash) if config.is_file() else None
+        config_data = configs.get(config_relpath)
+        cfg, metadata = config_data or ({}, {})
         file_meta = file_meta_for(meta, relpath, path.name)
         categories = categories_for(relpath, index)
         if path.name not in known and categories is None and not all(file_meta.get(key) for key in CATEGORY_FIELDS):
             uncategorized.append(relpath)
-        entry = build_entry(path, relpath, config, file_meta, categories, author, date, compute_hash)
+        entry = build_entry(path, relpath, config_relpath, cfg, file_meta, categories, author, date, compute_hash)
+        entry.update(metadata)
         out.append(entry)
-        print(f"  {relpath}: arch={entry['architecture']} stem={entry['target_stem']!r} cfg={'yes' if config else 'NO'}")
+        print(f"  {relpath}: arch={entry['architecture']} stem={entry['target_stem']!r} cfg={'yes' if config_data else 'NO'}")
     return out, uncategorized
 
 
@@ -240,7 +255,13 @@ def _is_missing(value) -> bool:
 def merge_into_catalog(catalog: dict, new_entries: list[dict], meta: dict, check: bool) -> None:
     by_name = {m["name"]: m for m in catalog["models"]}
     added, updated, unchanged = [], [], []
+    pending = {}
+    config_metadata = {}
     for entry in new_entries:
+        if entry.get("config_sha256"):
+            config_metadata[entry["config_relpath"]] = {
+                key: entry[key] for key in ("config_sha256", "config_size_bytes")
+            }
         existing = by_name.get(entry["name"])
         if existing is None:
             catalog["models"].append(entry)
@@ -253,12 +274,22 @@ def merge_into_catalog(catalog: dict, new_entries: list[dict], meta: dict, check
         for key in CURATED_FIELDS:
             if explicit.get(key) or (_is_missing(existing.get(key)) and not _is_missing(entry.get(key))):
                 changes[key] = entry[key]
+        pending[entry["name"]] = changes
+
+    # A partial scan can refresh a YAML shared with checkpoints outside the scan.
+    for name, existing in by_name.items():
+        changes = pending.get(name, {})
+        config_relpath = changes.get("config_relpath", existing.get("config_relpath"))
+        if config_relpath in config_metadata:
+            changes.update(config_metadata[config_relpath])
+        elif name not in pending:
+            continue
         diff_keys = [key for key, value in changes.items() if existing.get(key) != value]
         if diff_keys:
             existing.update({key: changes[key] for key in diff_keys})
-            updated.append((entry["name"], diff_keys))
+            updated.append((name, diff_keys))
         else:
-            unchanged.append(entry["name"])
+            unchanged.append(name)
 
     catalog["model_count"] = len(catalog["models"])
     catalog["supported_count"] = sum(1 for m in catalog["models"] if m.get("supported"))
