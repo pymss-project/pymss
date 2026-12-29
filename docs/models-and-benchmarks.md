@@ -1,5 +1,11 @@
 # Model Compatibility & Benchmarks
 
+## Inference batch size
+
+Updated official model configurations use a batch size of `1`. MSS and VR models honor `inference.batch_size` from the supplied YAML. When omitted, the kernel uses `1`. A larger value processes more chunks or patches together and may require more device memory. It does not control concurrent files.
+
+Use `--param batch_size=4` for a CLI override or set `inference_params={"batch_size": 4}` in Python. Workflow steps inherit the model batch size when no workflow or step value is set. Existing numeric parameter nodes retain their values.
+
 ## Architecture Auto-Detection (`model_type="auto"`)
 
 `model_type="auto"` inspects the YAML configuration via `pymss-core` and resolves:

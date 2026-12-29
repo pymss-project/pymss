@@ -268,6 +268,12 @@ def register_user_model(
         raise FileNotFoundError(f"config file not found: {config_file}")
 
     stored_params = _normalize_inference_params(inference_params)
+    if "batch_size" in stored_params:
+        from .workflow import parse_batch_size
+
+        batch = parse_batch_size(stored_params.pop("batch_size"))
+        if batch is not None:
+            stored_params["batch_size"] = batch
     if overlap_size is not None:
         stored_params["overlap_size"] = int(overlap_size)
 

@@ -9,6 +9,8 @@ from typing import Any, Callable
 import numpy as np
 import yaml
 
+from .inference_defaults import DEFAULT_BATCH_SIZE
+
 
 WORKFLOW_TEMPLATE = """version: 1
 
@@ -686,9 +688,33 @@ def _step_option(workflow: Workflow, step: WorkflowStep, key: str, override: Any
     return workflow.defaults.get(key)
 
 
+def parse_batch_size(value: Any) -> int | None:
+    """Return a positive batch size or None to inherit the model setting."""
+    if value is None:
+        return None
+    if isinstance(value, str):
+        text = value.strip()
+        if not text or text.lower() == "default":
+            return None
+        if re.fullmatch(r"[+]?[0-9]+(?:\.0*)?", text):
+            value = int(text.partition(".")[0])
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    if type(value) is not int or value <= 0:
+        raise WorkflowError(f"batch_size must be 'Default' or a positive integer, got {value!r}")
+    return value
+
+
 def _merged_inference_params(workflow: Workflow, step: WorkflowStep) -> dict[str, Any]:
     defaults = workflow.defaults.get("inference_params") or {}
-    return {**defaults, **(step.inference_params or {})}
+    merged = {**defaults, **(step.inference_params or {})}
+    if "batch_size" in merged:
+        # Legacy YAML null explicitly resets the batch size to 1.
+        value = merged.pop("batch_size")
+        batch = DEFAULT_BATCH_SIZE if value is None else parse_batch_size(value)
+        if batch is not None:
+            merged["batch_size"] = batch
+    return merged
 
 
 def _safe_filename_part(value: str) -> str:

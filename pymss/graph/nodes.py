@@ -37,6 +37,7 @@ from typing import Any
 import numpy as np
 import torch
 
+from ..workflow import WorkflowError, parse_batch_size
 from .core import (
     AUDIO,
     AudioArtifact,
@@ -553,16 +554,25 @@ def _mss_params_signature(node: DAGNode) -> NodeSignature:
     )
 
 
+def _batch_size_widget(values: list[Any]) -> int | None:
+    try:
+        return parse_batch_size(widget(values, 0))
+    except WorkflowError as exc:
+        raise DAGError(str(exc)) from exc
+
+
 def _execute_mss_params(ctx: NodeContext, inputs: dict[str, Any]) -> NodeResult:
     widgets_values = node_data(ctx_node_of(ctx, "pymss_mss_params")).get("widgets_values", [])
-    batch_size = int(widget(widgets_values, 0, 1) or 1)
+    batch_size = _batch_size_widget(widgets_values)
     overlap = parse_default_int(widget(widgets_values, 1, "Default"), "overlap_size")
     chunk = parse_default_int(widget(widgets_values, 2, "Default"), "chunk_size")
     normalize = _coerce_bool(None, widget(widgets_values, 3, False))
     enable_tta = _coerce_bool(None, widget(widgets_values, 4, False))
     standardize = _coerce_bool(None, widget(widgets_values, 5, False))
 
-    params: dict[str, Any] = {"batch_size": max(1, batch_size)}
+    params: dict[str, Any] = {}
+    if batch_size is not None:
+        params["batch_size"] = batch_size
     if overlap is not None:
         params["overlap_size"] = overlap
     if chunk is not None:
@@ -588,8 +598,8 @@ def _vr_params_signature(node: DAGNode) -> NodeSignature:
 
 def _execute_vr_params(ctx: NodeContext, inputs: dict[str, Any]) -> NodeResult:
     widgets_values = node_data(ctx_node_of(ctx, "pymss_vr_params")).get("widgets_values", [])
+    batch_size = _batch_size_widget(widgets_values)
     params = {
-        "batch_size": int(widget(widgets_values, 0, 1) or 1),
         "window_size": int(widget(widgets_values, 1, 512) or 512),
         "aggression": int(widget(widgets_values, 2, 5) or 5),
         "enable_tta": _coerce_bool(None, widget(widgets_values, 3, False)),
@@ -599,6 +609,8 @@ def _execute_vr_params(ctx: NodeContext, inputs: dict[str, Any]) -> NodeResult:
         "normalize": _coerce_bool(None, widget(widgets_values, 7, False)),
         "use_amp": True,
     }
+    if batch_size is not None:
+        params["batch_size"] = batch_size
     return NodeResult(outputs={0: ParamsArtifact(params=params, params_type="vr")})
 
 

@@ -10,6 +10,7 @@ from pymss_core import get_model_from_config as _core_get_model_from_config
 
 from .backends import amp_supported, autocast_dtype, device_profile
 from .config import load_config
+from .inference_defaults import DEFAULT_BATCH_SIZE
 from .progress import _ProgressContext
 
 # XPU deliberately stays in FP32 until bf16 AMP has model accuracy benchmarks.
@@ -946,7 +947,7 @@ def warmup_mlx_full(model, config):
 
     compute_dtype = getattr(model, "mps_model_compute_dtype", torch.float16)
     mx_dtype = mx.float16 if compute_dtype == torch.float16 else mx.float32
-    batch_size = max(1, int(config.inference.get("batch_size", 1) or 1))
+    batch_size = max(1, int(config.inference.get("batch_size") or DEFAULT_BATCH_SIZE))
     chunk_size = config.audio.get("chunk_size", config.inference.get("chunk_size", None))
     channel_candidates = _mlx_warmup_channel_candidates(model)
     selected_channels, last_error = None, None
@@ -1021,7 +1022,7 @@ def demix_track_mlx_full(config, model, mix, device, pbar=False, source_indices=
     step = _get_inference_step(config, C)
     border = C - step
     fade_size = min(C // 10, border)
-    batch_size = config.inference.batch_size
+    batch_size = config.inference.get("batch_size", DEFAULT_BATCH_SIZE)
 
     mix, length_init = _mlx_prepare_mix_for_chunks(mix, border)
     starts, windows = _mlx_build_chunk_plan(mix.shape[1], C, step, fade_size)
@@ -1078,7 +1079,7 @@ def demix_track(config, model, mix, device, pbar=False, source_indices=None, pro
     step = _get_inference_step(config, C)
     border = C - step
     fade_size = min(C // 10, border)
-    batch_size = config.inference.batch_size
+    batch_size = config.inference.get("batch_size", DEFAULT_BATCH_SIZE)
 
     mix, length_init = _prepare_mix_for_chunks(mix, border)
     chunk_starts, chunk_windows = _build_chunk_plan(mix.shape[1], C, step, fade_size)
@@ -1162,7 +1163,7 @@ def demix_track_demucs(config, model, mix, device, pbar=False, source_indices=No
     S = len(source_names)
     sample_rate = int(config.training.samplerate)
     C = sample_rate * config.training.segment
-    batch_size = config.inference.batch_size
+    batch_size = config.inference.get("batch_size", DEFAULT_BATCH_SIZE)
     step = _get_inference_step(config, C)
 
     with _autocast(device, _resolve_use_amp(config)):

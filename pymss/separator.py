@@ -18,6 +18,7 @@ from .audio_io import downmix_to_stereo, list_audio_tracks, load_audio, save_aud
 from .utils import _resolve_use_amp, clear_mlx_cache, demix, get_model_from_config
 from .logger import get_separation_logger, set_log_level
 from .config import AttrDict, load_config
+from .inference_defaults import DEFAULT_BATCH_SIZE
 from pymss_core import ModelTypeDetectionError, clear_model_runtime_caches, detect_model_type
 from .backends import (
     SUPPORTED_DEVICES,
@@ -1296,7 +1297,7 @@ class MSSeparator:
             MSS-style models return a Torch module.
 
         Notes:
-            VR models are initialized from built-in metadata. MSS-style models
+            VR uses built-in metadata and an optional YAML batch size. MSS-style models
             load the YAML config, apply ``inference_params``, configure optional
             attention/model backends, then load the state dict."""
         start_time = time()
@@ -1305,6 +1306,11 @@ class MSSeparator:
             from .modules.vocal_remover import VRSeparator
 
             model_data = get_vr_model_metadata(self.model_path)
+            batch_size = DEFAULT_BATCH_SIZE
+            if self.inference_params.get("batch_size") is None and self.config_path_given and os.path.isfile(self.config_path):
+                # The VR architecture and precision still come from the runtime.
+                inference = load_config(self.config_path).get("inference") or {}
+                batch_size = inference.get("batch_size", DEFAULT_BATCH_SIZE)
             instruments = [model_data["primary_stem"], model_data["secondary_stem"]]
             config = AttrDict(
                 {
@@ -1317,7 +1323,7 @@ class MSSeparator:
                         "sample_rate": 44100,
                     },
                     "inference": {
-                        "batch_size": 2,
+                        "batch_size": batch_size,
                         "window_size": 512,
                         "aggression": 5,
                         "enable_tta": self.use_tta,
@@ -1538,6 +1544,7 @@ class MSSeparator:
             ``standardize=True`` standardizes the input mix before inference and
             restores scale afterward. ``normalize=True`` peak-normalizes the
             selected output stems together after separation."""
+        config.inference.setdefault("batch_size", DEFAULT_BATCH_SIZE)
         if "normalize" not in config.inference:
             config.inference["normalize"] = False
         standardize = params.get("standardize")
