@@ -6,6 +6,7 @@ from importlib import resources
 from pathlib import Path
 
 from . import catalog_remote
+from .inference_defaults import normalize_batch_override
 from .user_models import KNOWN_MODEL_TYPES
 
 
@@ -457,7 +458,7 @@ def unregister_model(name):
 def _merge_resolved_inference_params(resolved, inference_params=None):
     merged = dict(resolved.get("inference_params") or {})
     if inference_params:
-        merged.update(inference_params)
+        merged.update(normalize_batch_override(inference_params))
     return merged
 
 

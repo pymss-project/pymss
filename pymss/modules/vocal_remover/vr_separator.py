@@ -14,7 +14,7 @@ from pymss_core.npu_fft import masked_spectrum, numpy_complex_to_device
 from pymss_core.modules.vocal_remover.uvr_lib_v5.vr_network import nets_new
 
 from ...backends import device_profile
-from ...inference_defaults import DEFAULT_BATCH_SIZE
+from ...inference_defaults import resolve_batch_size
 from ...utils import _autocast
 
 from .common_separator import CommonSeparator
@@ -98,7 +98,7 @@ class VRSeparator(CommonSeparator):
         self.enable_tta = bool(arch_config.get("enable_tta", False))
         self.enable_post_process = bool(arch_config.get("enable_post_process", False))
         self.post_process_threshold = float(arch_config.get("post_process_threshold", 0.2))
-        self.batch_size = int(arch_config.get("batch_size", DEFAULT_BATCH_SIZE))
+        self.batch_size = resolve_batch_size(arch_config.get("batch_size"))
         self.window_size = int(arch_config.get("window_size", 512))
         self.high_end_process = bool(arch_config.get("high_end_process", False))
         self.use_amp = bool(arch_config.get("use_amp", True))

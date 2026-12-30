@@ -9,7 +9,7 @@ from typing import Any, Callable
 import numpy as np
 import yaml
 
-from .inference_defaults import DEFAULT_BATCH_SIZE
+from .inference_defaults import DEFAULT_BATCH_SIZE, parse_batch_size
 
 
 WORKFLOW_TEMPLATE = """version: 1
@@ -192,12 +192,16 @@ def validate_workflow_structure(workflow: Workflow) -> Workflow:
             raise WorkflowError(f"step {step.id!r} stems must not be empty.")
         if step.output_format is not None and str(step.output_format).lower() not in _OUTPUT_FORMATS:
             raise WorkflowError(f"step {step.id!r} has unsupported output_format {step.output_format!r}.")
+        if step.inference_params:
+            _workflow_batch_size(step.inference_params.get("batch_size"), f"step {step.id!r}")
     default_format = workflow.defaults.get("output_format")
     if default_format is not None and str(default_format).lower() not in _OUTPUT_FORMATS:
         raise WorkflowError(f"defaults.output_format must be one of: {sorted(_OUTPUT_FORMATS)}.")
     default_inference_params = workflow.defaults.get("inference_params")
     if default_inference_params is not None and not isinstance(default_inference_params, dict):
         raise WorkflowError("defaults.inference_params must be a mapping.")
+    if default_inference_params:
+        _workflow_batch_size(default_inference_params.get("batch_size"), "defaults")
     return workflow
 
 
@@ -688,21 +692,11 @@ def _step_option(workflow: Workflow, step: WorkflowStep, key: str, override: Any
     return workflow.defaults.get(key)
 
 
-def parse_batch_size(value: Any) -> int | None:
-    """Return a positive batch size or None to inherit the model setting."""
-    if value is None:
-        return None
-    if isinstance(value, str):
-        text = value.strip()
-        if not text or text.lower() == "default":
-            return None
-        if re.fullmatch(r"[+]?[0-9]+(?:\.0*)?", text):
-            value = int(text.partition(".")[0])
-    if isinstance(value, float) and value.is_integer():
-        value = int(value)
-    if type(value) is not int or value <= 0:
-        raise WorkflowError(f"batch_size must be 'Default' or a positive integer, got {value!r}")
-    return value
+def _workflow_batch_size(value: Any, location: str) -> int | None:
+    try:
+        return parse_batch_size(value)
+    except ValueError as exc:
+        raise WorkflowError(f"{location} inference_params: {exc}") from exc
 
 
 def _merged_inference_params(workflow: Workflow, step: WorkflowStep) -> dict[str, Any]:
@@ -711,7 +705,7 @@ def _merged_inference_params(workflow: Workflow, step: WorkflowStep) -> dict[str
     if "batch_size" in merged:
         # Legacy YAML null explicitly resets the batch size to 1.
         value = merged.pop("batch_size")
-        batch = DEFAULT_BATCH_SIZE if value is None else parse_batch_size(value)
+        batch = DEFAULT_BATCH_SIZE if value is None else _workflow_batch_size(value, f"step {step.id!r}")
         if batch is not None:
             merged["batch_size"] = batch
     return merged

@@ -156,3 +156,17 @@ def test_load_rejects_invalid_inference_parameter_value(asgi_client_factory, fak
     assert loaded == []
 
 
+def test_batch_override_without_yaml_default(asgi_client_factory, fake_loader, monkeypatch):
+    loaded = fake_loader()
+    monkeypatch.setattr("pymss.server.state._preload_config", lambda _: {"inference": {}})
+    client = asgi_client_factory(create_app(ServerConfig()))
+    for invalid in (0, -1, 1.5, True):
+        response = client.post("/v1/models/load", json={"model": "model-a", "inference_params": {"batch_size": invalid}})
+        assert response.status_code == 400
+        assert response.json()["error"]["code"] == "invalid_inference_parameter"
+    assert loaded == []
+    response = client.post("/v1/models/load", json={"model": "model-a", "inference_params": {"batch_size": "4"}})
+    assert response.status_code == 200
+    assert "batch_size" in response.json()["model"]["pymss"]["supported_parameters"]["inference"]
+
+

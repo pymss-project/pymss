@@ -6,6 +6,7 @@ import warnings
 
 from .backends import SUPPORTED_DEVICES
 from .ensemble import ENSEMBLE_ALGORITHMS, save_ensemble_audio
+from .inference_defaults import normalize_batch_override
 from .logger import get_separation_logger
 from .model_download import download_all, download_model, sync_catalog_config
 from .model_registry import create_separator, get_model_entry, list_models, register_model, resolve_model, unregister_model
@@ -373,6 +374,7 @@ def cmd_infer(args):
     """Run separation inference over an input file or folder."""
     from .plugins import ensure_plugins_loaded
 
+    inference_params = normalize_batch_override(_parse_key_value(args.param))
     ensure_plugins_loaded()
     _ensure_model_files(args)
     logger = get_separation_logger()
@@ -396,7 +398,7 @@ def cmd_infer(args):
         logger=logger,
         debug=args.debug,
         progress_callback=inference_progress,
-        inference_params=_parse_key_value(args.param),
+        inference_params=inference_params,
     ) as separator:
         try:
             files = separator.process_folder(args.input)
