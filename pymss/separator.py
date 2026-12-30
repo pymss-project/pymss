@@ -18,6 +18,7 @@ from .audio_io import downmix_to_stereo, list_audio_tracks, load_audio, save_aud
 from .utils import _resolve_use_amp, clear_mlx_cache, demix, get_model_from_config
 from .logger import get_separation_logger, set_log_level
 from .config import AttrDict, load_config
+from .inference_defaults import parse_batch_size, resolve_batch_size
 from pymss_core import ModelTypeDetectionError, clear_model_runtime_caches, detect_model_type
 from .backends import (
     SUPPORTED_DEVICES,
@@ -136,7 +137,6 @@ def _resolve_public_device(device, inference_params, logger):
         if not torch.backends.mps.is_available():
             raise RuntimeError("device='mlx' requires Apple Silicon MPS support")
         inference_params.setdefault("mps_model_backend", "mlx_full")
-        inference_params.setdefault("mps_model_compute_dtype", "float16")
         logger.debug("Mapping device='mlx' to device='mps' with MLX full model backend")
         return "mps", inference_params
     if requested_device == "rocm":
@@ -329,7 +329,6 @@ def _prefer_mlx_for_auto(requested_device, selected_device, inference_params, lo
     if requested_device == "auto" and torch.device(selected_device).type == "mps":
         if "mps_model_backend" not in inference_params:
             inference_params["mps_model_backend"] = "mlx_full"
-            inference_params.setdefault("mps_model_compute_dtype", "float16")
             logger.debug("Auto device selected MPS, enabling MLX full model backend")
     return inference_params
 
@@ -1296,7 +1295,7 @@ class MSSeparator:
             MSS-style models return a Torch module.
 
         Notes:
-            VR models are initialized from built-in metadata. MSS-style models
+            VR uses built-in metadata and an optional YAML batch size. MSS-style models
             load the YAML config, apply ``inference_params``, configure optional
             attention/model backends, then load the state dict."""
         start_time = time()
@@ -1305,6 +1304,16 @@ class MSSeparator:
             from .modules.vocal_remover import VRSeparator
 
             model_data = get_vr_model_metadata(self.model_path)
+            batch_size = parse_batch_size(self.inference_params.get("batch_size"))
+            if batch_size is None and self.config_path_given and os.path.isfile(self.config_path):
+                # The VR architecture and precision still come from the runtime.
+                vr_config = load_config(self.config_path)
+                if vr_config is not None and not isinstance(vr_config, dict):
+                    raise ValueError(f"VR configuration must be a mapping: {self.config_path}")
+                inference = (vr_config or {}).get("inference")
+                if inference is not None and not isinstance(inference, dict):
+                    raise ValueError(f"VR inference must be a mapping: {self.config_path}")
+                batch_size = (inference or {}).get("batch_size")
             instruments = [model_data["primary_stem"], model_data["secondary_stem"]]
             config = AttrDict(
                 {
@@ -1317,7 +1326,7 @@ class MSSeparator:
                         "sample_rate": 44100,
                     },
                     "inference": {
-                        "batch_size": 2,
+                        "batch_size": batch_size,
                         "window_size": 512,
                         "aggression": 5,
                         "enable_tta": self.use_tta,
@@ -1538,6 +1547,9 @@ class MSSeparator:
             ``standardize=True`` standardizes the input mix before inference and
             restores scale afterward. ``normalize=True`` peak-normalizes the
             selected output stems together after separation."""
+        config.inference["batch_size"] = (
+            parse_batch_size(params.get("batch_size")) or resolve_batch_size(config.inference.get("batch_size"))
+        )
         if "normalize" not in config.inference:
             config.inference["normalize"] = False
         standardize = params.get("standardize")
@@ -1545,7 +1557,7 @@ class MSSeparator:
             config.inference["normalize"] = standardize
 
         for key, section in INFERENCE_PARAM_TARGETS.items():
-            if key in {"standardize", "normalize"}:
+            if key in {"batch_size", "standardize", "normalize"}:
                 continue
             value = params.get(key)
             if value is None:
@@ -1553,6 +1565,16 @@ class MSSeparator:
             if key not in PASSTHROUGH_INFERENCE_PARAMS:
                 value = float(value) if key in {"post_process_threshold", "overlap"} else int(value)
             config[section][key] = value
+
+        # HTDemucs can emit silent stems with the full MLX backend in FP16.
+        # Resolve the default only after merging YAML and explicit overrides.
+        backend = config.inference.get("mps_model_backend")
+        if backend is not None and not isinstance(backend, str):
+            raise ValueError("mps_model_backend must be 'torch' or 'mlx_full'")
+        if backend and backend.lower() == "mlx_full":
+            config.inference["mps_model_backend"] = "mlx_full"
+            if config.inference.get("mps_model_compute_dtype") is None:
+                config.inference["mps_model_compute_dtype"] = "float32" if self.model_type == "htdemucs" else "float16"
 
         from .utils import apply_msst_inference_compat
 

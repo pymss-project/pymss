@@ -11,6 +11,13 @@ from pymss.workflow import load_workflow_data
 from test.test_audio_downmix import write_layout_wav
 
 
+@pytest.fixture(scope="module", autouse=True)
+def load_builtin_nodes():
+    from pymss.graph.core import _load_builtin_nodes
+
+    _load_builtin_nodes()
+
+
 @pytest.fixture
 def custom_model(tmp_path):
     config = {
@@ -83,6 +90,81 @@ def test_compiled_auto_keeps_detection_error(tmp_path, custom_model):
     with pytest.raises(ModelTypeDetectionError, match="Set model_type explicitly"):
         run_dag(dag, input_path=str(input_path), output_dir=tmp_path / "out", device="cpu")
     assert not list((tmp_path / "out").rglob("*.wav"))
+
+
+def test_negative_yaml_batch_does_not_create_silent_outputs(tmp_path, custom_model):
+    model_path, config_path, config, input_path, _ = custom_model
+    config["inference"]["batch_size"] = -1
+    config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+    dag = custom_dag(model_path, config_path, "bs_roformer")
+    with pytest.raises(ValueError, match="batch_size"):
+        run_dag(dag, input_path=str(input_path), output_dir=tmp_path / "out", device="cpu")
+    assert not list((tmp_path / "out").rglob("*.wav"))
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("name, aliases, dotted, query", [
+    ("Voice", [], "voice.v2", "VOICE"),
+    ("Backing", ["Choir"], "choir.ckpt", "CHOIR"),
+])
+def test_explicit_names_take_priority_over_stems(tmp_path, reverse, name, aliases, dotted, query):
+    from pymss import user_models
+
+    registry = tmp_path / "registry.json"
+    entries = [(name, aliases), (dotted, [])]
+    if reverse:
+        entries.reverse()
+    for key, alternate in entries:
+        user_models.register_user_model(
+            key, "bs_roformer", tmp_path / f"{key}.ckpt", tmp_path / "model.yaml",
+            aliases=alternate, require_exists=False, path=registry,
+        )
+
+    assert user_models.get_user_model_entry(dotted.upper(), path=registry).name == dotted
+    assert user_models.get_user_model_entry(query, path=registry).name == name
+    assert user_models.unregister_user_model(query, path=registry).name == name
+    assert [entry.name for entry in user_models.list_user_models(path=registry)] == [dotted]
+    assert user_models.get_user_model_entry(query, path=registry).name == dotted
+
+
+@pytest.mark.parametrize("widget, expected", [("Default", 1), ("", 1), (3, 3)])
+def test_named_custom_graph_inherits_registered_batch(tmp_path, monkeypatch, custom_model, widget, expected):
+    from pymss import user_models
+    from pymss.separator import MSSeparator
+
+    model_path, config_path, config, input_path, audio = custom_model
+    config["inference"]["batch_size"] = 8
+    config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+    monkeypatch.setattr(user_models, "DEFAULT_USER_MODELS_PATH", tmp_path / "registry.json")
+    user_models.register_user_model("registered", "bs_roformer", model_path, config_path,
+                                    aliases=["alias"], inference_params={"batch_size": 1})
+    other_path = tmp_path / "alias.ckpt"
+    other_model, _ = get_model_from_config("bs_roformer", config_path)
+    torch.save(other_model.state_dict(), other_path)
+    user_models.register_user_model("Alias.ckpt", "bs_roformer", other_path, config_path,
+                                    inference_params={"batch_size": 4})
+    try:
+        dag = custom_dag(model_path, config_path, "bs_roformer")
+        split = next(node for node in dag.nodes if node.id == "step:split")
+        split.data.pop("model_path")
+        split.data.pop("config_path")
+        split.data["widgets_values"][0] = "alias"
+        params = next(node for node in dag.nodes if node.id == "params:split")
+        params.data["widgets_values"][0] = widget
+        loaded = []
+        load = MSSeparator.load_model
+
+        def capture(separator):
+            model, cfg = load(separator)
+            loaded.append((str(separator.model_path), cfg.inference.batch_size))
+            return model, cfg
+
+        monkeypatch.setattr(MSSeparator, "load_model", capture)
+        paths = run_dag(dag, input_path=str(input_path), output_dir=tmp_path / "out", device="cpu")
+        assert loaded == [(str(model_path), expected)]
+        assert_saved_stems(paths, audio[0])
+    finally:
+        user_models.clear_user_model_caches()
 
 
 def test_registered_custom_graph_still_resolves_model_name(tmp_path, monkeypatch, custom_model):

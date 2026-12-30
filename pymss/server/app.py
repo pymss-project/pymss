@@ -5,6 +5,7 @@ import json
 import logging
 from pathlib import Path
 
+from ..inference_defaults import parse_batch_size
 from ..model_download import DownloadError, download_model
 from ..model_registry import model_root
 from .audio import (
@@ -398,10 +399,14 @@ def _parse_load_payload(payload):
     if not model:
         raise APIError(400, "invalid_model", "The 'model' field is required.", param="model")
     inference_params = payload.get("inference_params")
-    if inference_params is None:
-        inference_params = None
-    elif not isinstance(inference_params, dict):
+    if inference_params is not None and not isinstance(inference_params, dict):
         raise APIError(400, "invalid_inference_parameter", "inference_params must be an object.", param="inference_params")
+    if inference_params and "batch_size" in inference_params:
+        # Reject malformed requests before switching away from a working model.
+        try:
+            parse_batch_size(inference_params["batch_size"])
+        except ValueError as exc:
+            raise APIError(400, "invalid_inference_parameter", str(exc), param="inference_params") from exc
     source = payload.get("source")
     endpoint = payload["endpoint"] if "endpoint" in payload else DEFAULT_ENDPOINT
     _validate_download_source(source, endpoint)

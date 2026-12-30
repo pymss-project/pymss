@@ -4,6 +4,7 @@ import asyncio
 from dataclasses import dataclass, field
 
 from ..config import load_config
+from ..inference_defaults import normalize_batch_override, parse_batch_size
 from ..logger import get_separation_logger
 from ..model_download import download_model
 from ..model_registry import create_separator, resolve_model
@@ -17,7 +18,6 @@ FLOAT_INFERENCE_PARAMS = frozenset({"post_process_threshold", "overlap"})
 
 VR_SUPPORTED_PARAMETERS = {
     "aggression",
-    "batch_size",
     "enable_post_process",
     "enable_tta",
     "fuse_conv_bn",
@@ -181,7 +181,7 @@ def _is_parameter_supported(config, model_type, key, section_name):
 
     Returns:
         bool: True when the condition is satisfied."""
-    if model_type == "vr" and key in VR_SUPPORTED_PARAMETERS:
+    if key == "batch_size" or (model_type == "vr" and key in VR_SUPPORTED_PARAMETERS):
         return True
     # standardize is legacy input standardization backed by MSS YAML inference.normalize.
     # normalize is output peak normalization owned by runtime inference params.
@@ -222,6 +222,12 @@ def validate_inference_params(params, config, model_type):
             raise InferenceParameterError(f"Unknown inference parameter: {key}")
         if not _is_parameter_supported(config, model_type, key, section_name):
             raise InferenceParameterError(f"Inference parameter {key!r} is not supported by this model")
+        if key == "batch_size":
+            try:
+                parse_batch_size(value)
+            except ValueError as exc:
+                raise InferenceParameterError(str(exc)) from exc
+            continue
         if key in PASSTHROUGH_INFERENCE_PARAMS:
             continue
         try:
@@ -263,6 +269,15 @@ def _resolve_existing_or_download(model, model_dir, source, endpoint):
         return resolve_model(model, model_dir=model_dir, require_supported=True, require_exists=True)
 
 
+def _load_inference_params(config, overrides=None):
+    # Merge first so an explicit Default clears only this request's server override.
+    params = {**(config.inference_params or {}), **(overrides or {})}
+    try:
+        return normalize_batch_override(params)
+    except ValueError as exc:
+        raise InferenceParameterError(str(exc)) from exc
+
+
 def load_model(config, model, source=None, endpoint=DEFAULT_ENDPOINT, inference_params=None):
     """Resolve and load a model into server state.
 
@@ -277,9 +292,7 @@ def load_model(config, model, source=None, endpoint=DEFAULT_ENDPOINT, inference_
         Any: Computed result."""
     source = source or config.source
     endpoint = config.endpoint if endpoint is DEFAULT_ENDPOINT else endpoint
-    params = dict(config.inference_params or {})
-    if inference_params is not None:
-        params.update(inference_params)
+    params = _load_inference_params(config, inference_params)
 
     resolved = _resolve_existing_or_download(model, config.model_dir, source, endpoint)
     pre_config = _preload_config(resolved)
@@ -351,6 +364,9 @@ def load_state(config):
     )
     if config.model:
         state.loaded = load_model(config, config.model)
+    else:
+        # An unloaded server must reject invalid startup defaults before listening.
+        _load_inference_params(config)
     return state
 
 

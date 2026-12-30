@@ -6,6 +6,7 @@ from importlib import resources
 from pathlib import Path
 
 from . import catalog_remote
+from .inference_defaults import normalize_batch_override
 from .user_models import KNOWN_MODEL_TYPES
 
 
@@ -50,6 +51,9 @@ class ModelEntry:
     target_stem: str
     target_instrument_override: str = ""
     sort_key: str = ""
+    config_sha256: str = ""
+    config_size_bytes: int = 0
+    legacy_config_sha256: tuple[str, ...] = ()
 
     @property
     def stem(self):
@@ -82,6 +86,7 @@ class ModelEntry:
 
         Returns:
             Any: Computed result."""
+        legacy = data.get("legacy_config_sha256")
         return cls(
             name=data["name"],
             aliases=tuple(data.get("aliases", ())),
@@ -100,6 +105,9 @@ class ModelEntry:
             target_stem=data.get("target_stem", ""),
             target_instrument_override=data.get("target_instrument_override", ""),
             sort_key=data.get("sort_key", ""),
+            config_sha256=data.get("config_sha256") or "",
+            config_size_bytes=int(data.get("config_size_bytes") or 0),
+            legacy_config_sha256=tuple(legacy) if isinstance(legacy, (list, tuple)) else (),
         )
 
 
@@ -450,7 +458,7 @@ def unregister_model(name):
 def _merge_resolved_inference_params(resolved, inference_params=None):
     merged = dict(resolved.get("inference_params") or {})
     if inference_params:
-        merged.update(inference_params)
+        merged.update(normalize_batch_override(inference_params))
     return merged
 
 

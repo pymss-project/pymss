@@ -35,7 +35,7 @@ jobs:
       - name: Install audio tools
         run: command -v ffmpeg && command -v ffprobe || brew install ffmpeg
       - name: Install package and test dependencies
-        run: python -m pip install --disable-pip-version-check --prefer-binary -e . pytest soundfile
+        run: python -m pip install --disable-pip-version-check --prefer-binary -e '.[server]' pytest soundfile
       - name: Verify plugins, graph execution, symbolic links and audio operations
         env:
           PYMSS_PLUGINS_DIR: ${{ runner.temp }}/pymss-ci-plugins
@@ -48,3 +48,13 @@ jobs:
             test/test_backends.py test/test_backends_musa.py test/test_device_release_contracts.py \
             test/test_separator_device_defaults.py test/test_use_amp.py test/test_overlap_finalize.py \
             test/test_separator_channels.py test/test_npu_runtime.py test/test_xpu_runtime.py test/test_audio_tracks.py
+      - name: Verify batch defaults, server overrides and model configuration updates
+        env:
+          PYMSS_CATALOG_OFFLINE: "1"
+          PYMSS_USER_MODELS: ${{ runner.temp }}/pymss-ci-user-models.json
+          PYMSS_PLUGINS_DIR: ${{ runner.temp }}/pymss-ci-batch-plugins
+        run: |
+          python -m pytest -q -ra \
+            test/test_batch_size.py test/test_graph_custom_models.py test/test_mlx_warmup.py \
+            test/server/test_dynamic_model_management_endpoints.py \
+            test/test_catalog_config_sync.py test/test_batch_config_migration.py test/test_build_model_catalog.py

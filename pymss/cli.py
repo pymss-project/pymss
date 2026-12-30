@@ -6,9 +6,10 @@ import warnings
 
 from .backends import SUPPORTED_DEVICES
 from .ensemble import ENSEMBLE_ALGORITHMS, save_ensemble_audio
+from .inference_defaults import normalize_batch_override
 from .logger import get_separation_logger
-from .model_download import download_all, download_model
-from .model_registry import create_separator, list_models, register_model, resolve_model, unregister_model
+from .model_download import download_all, download_model, sync_catalog_config
+from .model_registry import create_separator, get_model_entry, list_models, register_model, resolve_model, unregister_model
 from .progress import _CliInferenceProgress
 from .user_models import KNOWN_MODEL_TYPES, list_user_models
 from .workflow import load_workflow_file, validate_workflow, write_workflow_template
@@ -291,6 +292,14 @@ def cmd_plugins(args):
     return 0
 
 
+def cmd_sync_config(args):
+    """Refresh an existing, unmodified official configuration without downloading weights."""
+    entry = get_model_entry(args.model)
+    status = sync_catalog_config(entry, args.model_dir, source=args.source, endpoint=args.endpoint)
+    print(f"{entry.name}: {status}")
+    return 0 if status in {"updated", "current", "custom"} else 1
+
+
 def cmd_download(args):
     """Implement the cmd download helper.
 
@@ -365,6 +374,7 @@ def cmd_infer(args):
     """Run separation inference over an input file or folder."""
     from .plugins import ensure_plugins_loaded
 
+    inference_params = normalize_batch_override(_parse_key_value(args.param))
     ensure_plugins_loaded()
     _ensure_model_files(args)
     logger = get_separation_logger()
@@ -388,7 +398,7 @@ def cmd_infer(args):
         logger=logger,
         debug=args.debug,
         progress_callback=inference_progress,
-        inference_params=_parse_key_value(args.param),
+        inference_params=inference_params,
     ) as separator:
         try:
             files = separator.process_folder(args.input)
@@ -608,6 +618,7 @@ def cmd_serve(args):
     """Start the OpenAI-style HTTP inference server."""
     from .plugins import ensure_plugins_loaded
 
+    inference_params = normalize_batch_override(_parse_key_value(args.param))
     # Load once at startup: plugins may provide codecs/capabilities used by
     # later requests; per-request loading would be redundant (idempotent) but
     # surfacing load failures at boot is the useful behavior.
@@ -626,7 +637,7 @@ def cmd_serve(args):
         host=args.host,
         port=args.port,
         debug=args.debug,
-        inference_params=_parse_key_value(args.param),
+        inference_params=inference_params,
         max_audio_seconds=args.max_audio_seconds,
         max_request_bytes=args.max_request_bytes,
         max_queue_size=args.max_queue_size,
@@ -746,6 +757,13 @@ def build_parser():
     download_parser.add_argument("--force", action="store_true")
     download_parser.add_argument("--supported-only", action="store_true", help="Only used with model='all'.")
     download_parser.set_defaults(func=cmd_download)
+
+    sync_parser = subparsers.add_parser("sync-config", help="Update an existing official model config, preserving local edits.")
+    sync_parser.add_argument("model")
+    sync_parser.add_argument("--model-dir", help="Local model cache directory.")
+    sync_parser.add_argument("--source", default="modelscope", choices=["modelscope", "huggingface", "hf-mirror"])
+    sync_parser.add_argument("--endpoint", help="Custom resolve endpoint serving relative model paths.")
+    sync_parser.set_defaults(func=cmd_sync_config)
 
     # ==========================
     # Plugins (install / uninstall / list)

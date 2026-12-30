@@ -16,9 +16,10 @@ meta json sets them explicitly.
 Usage:
     python tools/build_model_catalog.py scan <dir> [--author NAME] [--date YYYY-MM-DD] [--check]
     python tools/build_model_catalog.py scan <dir> --meta meta.json [--check]
+    python tools/build_model_catalog.py scan <dir> --published-catalog previous-release.json
 
 Scan mode walks <dir> recursively; every *.ckpt|*.pth|*.th file is a candidate
-model. A sibling *.yaml with the same stem is its config. Directory layout
+model. Use a same-stem YAML or the existing catalog config when absent. Directory layout
 relative to <dir> becomes the relpath and drives category mapping.
 
 With --check the merged catalog is NOT written; a diff report prints to stdout.
@@ -27,6 +28,8 @@ Meta json may supply per-file overrides:
                                "primary_category": "...", "primary_category_cn": "...",
                                "secondary_category": "...", "secondary_category_cn": "..."}}
 A model in a directory without catalog entries needs the four category fields.
+Only pass a verified release snapshot to --published-catalog. Local scans
+refresh checksums but never authorize a draft for automatic replacement.
 """
 from __future__ import annotations
 
@@ -34,40 +37,22 @@ import argparse
 import hashlib
 import json
 import posixpath
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
+if not __package__:
+    # Direct execution must use the validator from this checkout.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from pymss._catalog_config import load_catalog_yaml as load_msst_yaml
+from pymss._catalog_config import validate_catalog_config
 
 CATALOG_PATH = Path(__file__).resolve().parent.parent / "pymss" / "resources" / "model_catalog.json"
 
 MODEL_SUFFIXES = {".ckpt", ".pth", ".th", ".chpt", ".pt"}
-
-# --- tolerant yaml loader (MSST configs use !!python/tuple) ---
-
-
-class MSSTLoader(yaml.SafeLoader):
-    pass
-
-
-def _unknown_constructor(loader, tag_suffix, node):
-    if isinstance(node, yaml.SequenceNode):
-        return loader.construct_sequence(node)
-    if isinstance(node, yaml.MappingNode):
-        return loader.construct_mapping(node)
-    return loader.construct_scalar(node)
-
-
-MSSTLoader.add_multi_constructor("tag:yaml.org,2002:python/", _unknown_constructor)
-
-
-def load_msst_yaml(path: Path) -> dict:
-    with open(path, encoding="utf-8") as f:
-        data = yaml.load(f, Loader=MSSTLoader)
-    return data if isinstance(data, dict) else {}
-
 
 # --- architecture detection (validated against 356 legacy configs) ---
 # num_bands          -> mel_band_roformer (156/356)
@@ -77,7 +62,9 @@ def load_msst_yaml(path: Path) -> dict:
 # num_stems+nfft no roformer feats        -> demucs-ish / other -> unknown
 
 
-def detect_architecture(model_cfg: dict) -> str:
+def detect_architecture(model_cfg: dict | str) -> str:
+    if model_cfg == "htdemucs":
+        return "htdemucs"
     if not isinstance(model_cfg, dict) or not model_cfg:
         return "unknown"
     if "freqs_per_bands" in model_cfg:
@@ -100,7 +87,7 @@ def detect_target_stem(cfg: dict) -> str:
     model_cfg = cfg.get("model") or {}
     target = training.get("target_instrument")
     instruments = training.get("instruments")
-    sources = model_cfg.get("sources")
+    sources = model_cfg.get("sources") if isinstance(model_cfg, dict) else None
     if isinstance(target, str) and target:
         if isinstance(instruments, list) and len(instruments) > 1:
             others = [str(i) for i in instruments if str(i) != target]
@@ -167,16 +154,18 @@ def file_meta_for(meta: dict, relpath: str, name: str) -> dict:
     return meta.get(relpath) or meta.get(name) or {}
 
 
-def build_entry(model_path: Path, relpath: str, config_path: Path | None, file_meta: dict,
+def read_config(path: Path, compute_hash: bool) -> tuple[dict, dict]:
+    cfg = load_msst_yaml(path)
+    metadata = {}
+    if compute_hash:
+        metadata = {"config_sha256": sha256_file(path), "config_size_bytes": path.stat().st_size}
+    return cfg, metadata
+
+
+def build_entry(model_path: Path, relpath: str, config_relpath: str, cfg: dict, file_meta: dict,
                 categories: CategoryLabels | None, default_author: str, default_date: str,
                 compute_hash: bool) -> dict:
     name = model_path.name
-    cfg = {}
-    if config_path and config_path.is_file():
-        try:
-            cfg = load_msst_yaml(config_path)
-        except Exception as exc:
-            print(f"  warn: yaml parse failed for {config_path.name}: {exc}", file=sys.stderr)
     model_cfg = cfg.get("model") or {}
     audio_cfg = cfg.get("audio") or {}
     arch = detect_architecture(model_cfg)
@@ -190,7 +179,7 @@ def build_entry(model_path: Path, relpath: str, config_path: Path | None, file_m
         "supported": arch != "unknown",
         "unsupported_reason": "" if arch != "unknown" else "architecture not detected from config",
         "relpath": relpath,
-        "config_relpath": relpath.rsplit(".", 1)[0] + ".yaml" if config_path else "",
+        "config_relpath": config_relpath,
         "auxiliary_relpaths": [],
         "size_bytes": model_path.stat().st_size,
         **dict(zip(CATEGORY_FIELDS, categories or ("", "", "", ""))),
@@ -213,7 +202,12 @@ def build_entry(model_path: Path, relpath: str, config_path: Path | None, file_m
 
 def scan(root: Path, catalog: dict, meta: dict, author: str, date: str, compute_hash: bool) -> tuple[list[dict], list[str]]:
     index = category_index(catalog)
-    known = {item["name"] for item in catalog["models"]}
+    known = {item["name"]: item for item in catalog["models"]}
+    config_types = defaultdict(set)
+    for item in catalog["models"]:
+        if item.get("config_relpath") and item.get("model_type"):
+            config_types[item["config_relpath"]].add(item["model_type"])
+    configs = {}
     out, uncategorized = [], []
     for path in sorted(root.rglob("*")):
         if not path.is_file() or path.suffix.lower() not in MODEL_SUFFIXES:
@@ -222,14 +216,30 @@ def scan(root: Path, catalog: dict, meta: dict, author: str, date: str, compute_
             continue
         relpath = path.relative_to(root).as_posix()
         stem_yaml = path.with_suffix(".yaml")
-        config = stem_yaml if stem_yaml.is_file() else None
+        config_relpath = known.get(path.name, {}).get("config_relpath", "")
+        if stem_yaml.is_file():
+            config_relpath = stem_yaml.relative_to(root).as_posix()
+        if config_relpath and config_relpath not in configs:
+            config = root / config_relpath
+            configs[config_relpath] = read_config(config, compute_hash) if config.is_file() else None
+        config_data = configs.get(config_relpath)
+        cfg, metadata = config_data or ({}, {})
+        if config_data:
+            # A partial scan can change the metadata of every model sharing this file.
+            kind = known.get(path.name, {}).get("model_type") or detect_architecture(cfg.get("model"))
+            try:
+                for model_type in config_types[config_relpath] | {kind}:
+                    validate_catalog_config(cfg, model_type)
+            except ValueError as exc:
+                raise ValueError(f"{config_relpath}: {exc}") from exc
         file_meta = file_meta_for(meta, relpath, path.name)
         categories = categories_for(relpath, index)
         if path.name not in known and categories is None and not all(file_meta.get(key) for key in CATEGORY_FIELDS):
             uncategorized.append(relpath)
-        entry = build_entry(path, relpath, config, file_meta, categories, author, date, compute_hash)
+        entry = build_entry(path, relpath, config_relpath, cfg, file_meta, categories, author, date, compute_hash)
+        entry.update(metadata)
         out.append(entry)
-        print(f"  {relpath}: arch={entry['architecture']} stem={entry['target_stem']!r} cfg={'yes' if config else 'NO'}")
+        print(f"  {relpath}: arch={entry['architecture']} stem={entry['target_stem']!r} cfg={'yes' if config_data else 'NO'}")
     return out, uncategorized
 
 
@@ -237,14 +247,45 @@ def _is_missing(value) -> bool:
     return value in (None, "", PLACEHOLDER)
 
 
-def merge_into_catalog(catalog: dict, new_entries: list[dict], meta: dict, check: bool) -> None:
+def published_config_history(catalog: dict) -> dict[str, list[str]]:
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("models"), list):
+        raise ValueError("--published-catalog must be a released model catalog with a models list")
+    published = defaultdict(list)
+    for model in catalog["models"]:
+        if not isinstance(model, dict):
+            raise ValueError("invalid entry in --published-catalog")
+        path = model.get("config_relpath")
+        if not path or not model.get("config_sha256"):
+            continue
+        history = model.get("legacy_config_sha256", [])
+        if not isinstance(history, list):
+            raise ValueError(f"invalid published configuration history for {path}")
+        for digest in [*history, model["config_sha256"]]:
+            if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+                raise ValueError(f"invalid published configuration checksum for {path}")
+            published[path].append(digest.lower())
+    return published
+
+
+def merge_into_catalog(catalog: dict, new_entries: list[dict], meta: dict, check: bool, *,
+                       published_catalog: dict | None = None) -> None:
     by_name = {m["name"]: m for m in catalog["models"]}
-    added, updated, unchanged = [], [], []
+    published = published_config_history(published_catalog) if published_catalog is not None else {}
+    added, updated, unchanged = set(), [], []
+    pending = {}
+    config_metadata = {}
     for entry in new_entries:
+        if entry.get("config_sha256"):
+            config_metadata[entry["config_relpath"]] = {
+                key: entry[key] for key in ("config_sha256", "config_size_bytes")
+            }
         existing = by_name.get(entry["name"])
         if existing is None:
-            catalog["models"].append(entry)
-            added.append(entry["name"])
+            new_model = entry.copy()
+            new_model.pop("legacy_config_sha256", None)
+            catalog["models"].append(new_model)
+            by_name[entry["name"]] = new_model
+            added.add(entry["name"])
             continue
         explicit = file_meta_for(meta, entry["relpath"], entry["name"])
         # An empty value means the scan found nothing (e.g. no sibling yaml);
@@ -253,19 +294,41 @@ def merge_into_catalog(catalog: dict, new_entries: list[dict], meta: dict, check
         for key in CURATED_FIELDS:
             if explicit.get(key) or (_is_missing(existing.get(key)) and not _is_missing(entry.get(key))):
                 changes[key] = entry[key]
+        pending[entry["name"]] = changes
+
+    # A partial scan can refresh a YAML shared with checkpoints outside the scan.
+    for name, existing in by_name.items():
+        changes = pending.get(name, {})
+        config_relpath = changes.get("config_relpath", existing.get("config_relpath"))
+        if config_relpath != existing.get("config_relpath"):
+            # Hashes belong to a YAML path. A new path must not inherit the previous
+            # file's migration history or verification metadata, even with --no-hash.
+            for key in ("config_sha256", "config_size_bytes", "legacy_config_sha256"):
+                existing.pop(key, None)
+        if config_relpath in config_metadata:
+            changes.update(config_metadata[config_relpath])
+            # The working catalog may have been regenerated from unpublished drafts.
+            history = [*existing.get("legacy_config_sha256", []), *published.get(config_relpath, [])]
+            if history:
+                changes["legacy_config_sha256"] = [
+                    digest for digest in dict.fromkeys(history) if digest != changes["config_sha256"]
+                ]
+        elif name not in pending:
+            continue
         diff_keys = [key for key, value in changes.items() if existing.get(key) != value]
         if diff_keys:
             existing.update({key: changes[key] for key in diff_keys})
-            updated.append((entry["name"], diff_keys))
-        else:
-            unchanged.append(entry["name"])
+            if name not in added:
+                updated.append((name, diff_keys))
+        elif name not in added:
+            unchanged.append(name)
 
     catalog["model_count"] = len(catalog["models"])
     catalog["supported_count"] = sum(1 for m in catalog["models"] if m.get("supported"))
     catalog["unsupported_count"] = catalog["model_count"] - catalog["supported_count"]
 
     print(f"\nmerge result: +{len(added)} added, ~{len(updated)} updated, ={len(unchanged)} unchanged")
-    for name in added:
+    for name in sorted(added):
         print(f"  + {name}")
     for name, keys in updated:
         print(f"  ~ {name} (changed: {', '.join(keys)})")
@@ -289,6 +352,7 @@ def main() -> int:
     scan_p.add_argument("--author", default="", help="default author for entries without meta override")
     scan_p.add_argument("--date", default="", help="default publish date YYYY-MM-DD")
     scan_p.add_argument("--meta", type=Path, help="json with per-file metadata overrides")
+    scan_p.add_argument("--published-catalog", type=Path, help="verified release catalog providing approved config revisions")
     scan_p.add_argument("--check", action="store_true", help="report only, do not write catalog")
     scan_p.add_argument("--no-hash", action="store_true", help="skip sha256 computation (faster for large trees)")
     args = parser.parse_args()
@@ -299,17 +363,24 @@ def main() -> int:
             meta = json.loads(args.meta.read_text(encoding="utf-8"))
         catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
         print(f"scanning {args.directory} ...")
-        entries, uncategorized = scan(args.directory, catalog, meta, args.author, args.date, not args.no_hash)
-        if not entries:
-            print("no model files found")
+        try:
+            if args.published_catalog and args.published_catalog.resolve() == CATALOG_PATH.resolve():
+                raise ValueError("--published-catalog must be a separate release snapshot, not the working catalog")
+            published = json.loads(args.published_catalog.read_bytes()) if args.published_catalog else None
+            entries, uncategorized = scan(args.directory, catalog, meta, args.author, args.date, not args.no_hash)
+            if not entries:
+                print("no model files found")
+                return 1
+            if uncategorized:
+                print("\nno catalog category matches these directories; set "
+                      f"{', '.join(CATEGORY_FIELDS)} for them in --meta:", file=sys.stderr)
+                for relpath in uncategorized:
+                    print(f"  {relpath}", file=sys.stderr)
+                return 1
+            merge_into_catalog(catalog, entries, meta, args.check, published_catalog=published)
+        except (OSError, ValueError) as exc:
+            print(f"catalog scan failed: {exc}", file=sys.stderr)
             return 1
-        if uncategorized:
-            print("\nno catalog category matches these directories; set "
-                  f"{', '.join(CATEGORY_FIELDS)} for them in --meta:", file=sys.stderr)
-            for relpath in uncategorized:
-                print(f"  {relpath}", file=sys.stderr)
-            return 1
-        merge_into_catalog(catalog, entries, meta, args.check)
     return 0
 
 

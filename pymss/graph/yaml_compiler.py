@@ -47,6 +47,7 @@ from .core import (
     VR_PARAMS,
     get_node_type,
 )
+from ..inference_defaults import DEFAULT_BATCH_SIZE
 from ..workflow import Workflow, WorkflowStep, validate_workflow
 
 
@@ -97,9 +98,10 @@ def compile_workflow_to_dag(workflow: Workflow) -> DAG:
 
     # First pass: build separation + params nodes and record stem slots.
     step_separation_nodes: list[tuple[WorkflowStep, DAGNode]] = []
+    default_batch = (workflow.defaults.get("inference_params") or {}).get("batch_size", "Default")
     for step in workflow.steps:
         kind = _step_kind(step)
-        params_node = _build_params_node(step, kind)
+        params_node = _build_params_node(step, kind, default_batch)
         if params_node is not None:
             params_node.signature = _signature_of(params_node)
             dag.nodes.append(params_node)
@@ -156,12 +158,16 @@ def _build_node(node_id: str, node_type: str, inputs: list[DAGLink | None], data
     return node
 
 
-def _build_params_node(step: WorkflowStep, kind: str) -> DAGNode | None:
+def _build_params_node(step: WorkflowStep, kind: str, default_batch: Any = "Default") -> DAGNode | None:
+    ip = step.inference_params or {}
+    # Legacy explicit null resets a workflow default. An omitted key inherits the model.
+    batch = ip.get("batch_size", default_batch)
+    if batch is None:
+        batch = DEFAULT_BATCH_SIZE
     if kind == "vr":
         node_type = "pymss_vr_params"
-        ip = step.inference_params or {}
         widgets = [
-            int(ip.get("batch_size", 1) or 1),
+            batch,
             int(ip.get("window_size", 512) or 512),
             int(ip.get("aggression", 5) or 5),
             bool(ip.get("enable_tta", False)),
@@ -172,11 +178,10 @@ def _build_params_node(step: WorkflowStep, kind: str) -> DAGNode | None:
         ]
     else:
         node_type = "pymss_mss_params"
-        ip = step.inference_params or {}
         overlap = ip.get("overlap_size")
         chunk = ip.get("chunk_size")
         widgets = [
-            int(ip.get("batch_size", 1) or 1),
+            batch,
             "Default" if overlap in (None, "Default") else str(overlap),
             "Default" if chunk in (None, "Default") else str(chunk),
             bool(ip.get("normalize", False)),

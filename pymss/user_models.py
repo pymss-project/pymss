@@ -8,6 +8,8 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
+from .inference_defaults import normalize_batch_override
+
 
 KNOWN_MODEL_TYPES = frozenset(
     {
@@ -166,10 +168,10 @@ def load_user_models(path=None):
 
 @lru_cache(maxsize=8)
 def _user_model_index(path=None):
-    index = {}
-    for entry in load_user_models(path)["models"]:
-        names = {entry.name, entry.stem, *entry.aliases}
-        for name in names:
+    models = load_user_models(path)["models"]
+    index = {_normalize_name(entry.stem): entry for entry in models}
+    for entry in models:
+        for name in (entry.name, *entry.aliases):
             index[_normalize_name(name)] = entry
     return index
 
@@ -267,7 +269,7 @@ def register_user_model(
     elif config_file is not None and require_exists and not config_file.is_file():
         raise FileNotFoundError(f"config file not found: {config_file}")
 
-    stored_params = _normalize_inference_params(inference_params)
+    stored_params = normalize_batch_override(_normalize_inference_params(inference_params))
     if overlap_size is not None:
         stored_params["overlap_size"] = int(overlap_size)
 

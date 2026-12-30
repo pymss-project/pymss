@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from pymss.config import AttrDict
-from pymss.separator import _prefer_mlx_for_auto, _resolve_public_device
+from pymss.separator import MSSeparator, _prefer_mlx_for_auto, _resolve_public_device
 from pymss.utils import (
     _mlx_warmup_audio_length,
     _mlx_warmup_channel_candidates,
@@ -110,6 +110,58 @@ def test_device_mlx_enables_warmup_by_default(monkeypatch):
     device, params = _resolve_public_device("mlx", {}, DummyLogger())
 
     assert device == "mps"
+    assert params["mps_model_backend"] == "mlx_full"
+
+
+@pytest.mark.parametrize("request_device", ["mlx", "auto", "mps"])
+@pytest.mark.parametrize("model_type, yaml_dtype, override, expected", [
+    ("htdemucs", None, None, "float32"),
+    ("htdemucs", "float16", None, "float16"),
+    ("htdemucs", "float32", "float16", "float16"),
+    ("htdemucs", "float16", "float32", "float32"),
+    ("bs_roformer", None, None, "float16"),
+])
+def test_mlx_precision_respects_model_and_explicit_options(monkeypatch, request_device, model_type,
+                                                         yaml_dtype, override, expected):
+    import torch
+    from pymss_core.modules.mlx_backend import MpsBackendMixin
+
+    monkeypatch.setattr(torch.backends.mps, "is_available", lambda: True)
+    separator = MSSeparator.__new__(MSSeparator)
+    separator.model_type = model_type
+    separator.logger = DummyLogger()
+    options = {"mps_model_backend": "MLX_FULL"} if request_device == "mps" else {}
+    if override:
+        options["mps_model_compute_dtype"] = override
+    device, params = _resolve_public_device(request_device, options, separator.logger)
+    params = _prefer_mlx_for_auto(device, "mps", params, separator.logger)
+    config = _config()
+    if yaml_dtype:
+        config.inference["mps_model_compute_dtype"] = yaml_dtype
+    separator.update_inference_params(config, params)
+    model = MpsBackendMixin()
+    model.modules = lambda: [model]
+    separator.apply_model_inference_config(model, config)
+    assert config.inference["mps_model_backend"] == "mlx_full"
+    assert model.mps_model_backend == "mlx_full"
+    assert model.mps_model_compute_dtype == getattr(torch, expected)
+    assert config.inference["mps_model_compute_dtype"] == expected
+
+
+def test_htdemucs_torch_backend_keeps_its_precision():
+    separator = MSSeparator.__new__(MSSeparator)
+    separator.model_type = "htdemucs"
+    separator.logger = DummyLogger()
+    config = _config()
+    separator.update_inference_params(config, {"mps_model_backend": "torch"})
+    assert "mps_model_compute_dtype" not in config.inference
+
+
+def test_mps_model_backend_rejects_non_string_value():
+    separator = MSSeparator.__new__(MSSeparator)
+    with pytest.raises(ValueError, match="mps_model_backend"):
+        separator.update_inference_params(_config(), {"mps_model_backend": True})
+
 
 def test_warmup_audio_length_follows_stft_settings():
     assert _mlx_warmup_audio_length(FakeModel(stft_kwargs={"n_fft": 2048, "hop_length": 512})) == 32768
