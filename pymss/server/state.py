@@ -269,6 +269,15 @@ def _resolve_existing_or_download(model, model_dir, source, endpoint):
         return resolve_model(model, model_dir=model_dir, require_supported=True, require_exists=True)
 
 
+def _load_inference_params(config, overrides=None):
+    # Merge first so an explicit Default clears only this request's server override.
+    params = {**(config.inference_params or {}), **(overrides or {})}
+    try:
+        return normalize_batch_override(params)
+    except ValueError as exc:
+        raise InferenceParameterError(str(exc)) from exc
+
+
 def load_model(config, model, source=None, endpoint=DEFAULT_ENDPOINT, inference_params=None):
     """Resolve and load a model into server state.
 
@@ -283,12 +292,7 @@ def load_model(config, model, source=None, endpoint=DEFAULT_ENDPOINT, inference_
         Any: Computed result."""
     source = source or config.source
     endpoint = config.endpoint if endpoint is DEFAULT_ENDPOINT else endpoint
-    params = dict(config.inference_params or {})
-    if inference_params:
-        try:
-            params.update(normalize_batch_override(inference_params))
-        except ValueError as exc:
-            raise InferenceParameterError(str(exc)) from exc
+    params = _load_inference_params(config, inference_params)
 
     resolved = _resolve_existing_or_download(model, config.model_dir, source, endpoint)
     pre_config = _preload_config(resolved)
@@ -360,6 +364,9 @@ def load_state(config):
     )
     if config.model:
         state.loaded = load_model(config, config.model)
+    else:
+        # An unloaded server must reject invalid startup defaults before listening.
+        _load_inference_params(config)
     return state
 
 

@@ -69,6 +69,27 @@ def test_invalid_cli_batch_is_rejected_before_model_download(monkeypatch):
         cli.cmd_infer(SimpleNamespace(param=["batch_size=-1"]))
 
 
+@pytest.mark.parametrize("args", [[], ["voice"]])
+def test_serve_rejects_invalid_batch_before_starting(monkeypatch, args):
+    from pymss import cli
+
+    monkeypatch.setattr("pymss.plugins.ensure_plugins_loaded", lambda: None)
+    monkeypatch.setattr("pymss.server.run_server", lambda config: pytest.fail("unexpected server start"))
+    options = cli.build_parser().parse_args(["serve", *args, "--param", "batch_size=-1"])
+    with pytest.raises(ValueError, match="batch_size"):
+        cli.cmd_serve(options)
+
+
+@pytest.mark.parametrize("model", [None, "voice"])
+def test_server_config_rejects_invalid_batch_before_resolving_model(monkeypatch, model):
+    from pymss.server import ServerConfig, state
+
+    monkeypatch.setattr(state, "_resolve_existing_or_download", lambda *args: pytest.fail("unexpected model lookup"))
+    config = ServerConfig(model=model, inference_params={"batch_size": False})
+    with pytest.raises(state.InferenceParameterError, match="batch_size"):
+        state.load_state(config)
+
+
 @pytest.mark.parametrize("scope", ["defaults", "split"])
 @pytest.mark.parametrize("value", [0, -1, 1.5, True, "bad"])
 def test_workflow_rejects_invalid_batch_during_validation(scope, value):

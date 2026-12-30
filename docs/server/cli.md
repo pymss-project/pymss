@@ -76,6 +76,8 @@ uv run --extra server pymss serve bs_roformer_voc_hyperacev2 \
 
 `--param` 的值会进入 `ServerConfig.inference_params`。通过 `POST /v1/models/load` 传入的 `inference_params` 会覆盖同名启动参数。
 
+`--param batch_size=4` 将服务的默认推理批次设为 `4`。启动时会先校验批次，再下载或加载模型。空载启动也执行相同校验。单次加载可传入 `{"inference_params": {"batch_size": "Default"}}` 使用模型自身的批次，后续请求仍可继承启动设置。
+
 ## WebUI
 
 `--webui` 在当前 server 上启用同源浏览器操作台。启动命令如下：

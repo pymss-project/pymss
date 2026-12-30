@@ -156,6 +156,35 @@ def test_load_rejects_invalid_inference_parameter_value(asgi_client_factory, fak
     assert loaded == []
 
 
+def test_invalid_batch_keeps_current_model_loaded(asgi_client_factory, fake_loader):
+    loaded = fake_loader()
+    client = asgi_client_factory(create_app(ServerConfig(model="model-a")))
+    for invalid in (-1, 0, False, 1.5, "abc"):
+        response = client.post("/v1/models/load", json={"model": "model-b", "inference_params": {"batch_size": invalid}})
+        assert response.status_code == 400
+        assert response.json()["error"]["code"] == "invalid_inference_parameter"
+        assert client.get("/health").json()["model"] == "model-a.ckpt"
+        assert len(loaded) == 1 and not loaded[0].closed
+
+
+def test_load_batch_can_bypass_server_default_for_one_request(asgi_client_factory, fake_loader):
+    fake_loader()
+    config = ServerConfig(inference_params={"batch_size": "4.0", "chunk_size": 1024})
+    client = asgi_client_factory(create_app(config))
+    for params, expected in [
+        ({}, {"batch_size": 4}),
+        ({"batch_size": "2"}, {"batch_size": 2}),
+        ({"batch_size": "Default"}, {}),
+        ({"batch_size": " "}, {}),
+        ({"batch_size": None}, {}),
+        ({}, {"batch_size": 4}),
+    ]:
+        response = client.post("/v1/models/load", json={"model": "model-a", "inference_params": params})
+        assert response.status_code == 200
+        assert client.app.state.pymss_state.loaded.inference_params == {"chunk_size": 1024, **expected}
+    assert config.inference_params == {"batch_size": "4.0", "chunk_size": 1024}
+
+
 def test_batch_override_without_yaml_default(asgi_client_factory, fake_loader, monkeypatch):
     loaded = fake_loader()
     monkeypatch.setattr("pymss.server.state._preload_config", lambda _: {"inference": {}})

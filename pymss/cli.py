@@ -618,6 +618,7 @@ def cmd_serve(args):
     """Start the OpenAI-style HTTP inference server."""
     from .plugins import ensure_plugins_loaded
 
+    inference_params = normalize_batch_override(_parse_key_value(args.param))
     # Load once at startup: plugins may provide codecs/capabilities used by
     # later requests; per-request loading would be redundant (idempotent) but
     # surfacing load failures at boot is the useful behavior.
@@ -636,7 +637,7 @@ def cmd_serve(args):
         host=args.host,
         port=args.port,
         debug=args.debug,
-        inference_params=_parse_key_value(args.param),
+        inference_params=inference_params,
         max_audio_seconds=args.max_audio_seconds,
         max_request_bytes=args.max_request_bytes,
         max_queue_size=args.max_queue_size,

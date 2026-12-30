@@ -263,6 +263,8 @@ catalog 中不存在该模型时，server 返回 `404 model_not_found`。
 | `endpoint` | string/null | 否 | 下载 endpoint；省略时使用当前默认 endpoint，传 `null` 表示本次使用下载源默认 endpoint |
 | `inference_params` | object | 否 | 本次加载模型的推理参数覆盖 |
 
+省略 `inference_params.batch_size` 时沿用服务启动参数。显式传入正整数可覆盖本次批次。传入 `"Default"`、空字符串或 `null` 可在本次加载时跳过服务端批次设置，依次使用注册模型参数、模型 YAML 或默认值 `1`。非法批次会在卸载当前模型前返回 `400 invalid_inference_parameter`。
+
 响应示例：
 
 ```json
