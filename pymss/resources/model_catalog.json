@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T01:39:03+00:00",
+  "updated_at": "2026-12-29T02:02:46+00:00",
   "source_repository": {
     "huggingface": "https://huggingface.co/pymss-project/pymss-models",
     "modelscope": "https://www.modelscope.cn/models/pymss-project/pymss-models",
@@ -150,7 +150,12 @@
       "target_stem": "dry",
       "publish_date": "2024-08-03",
       "author": "aufr33",
-      "sha256": "a25e3b233722cd81e2de7b8e798a3fef29d4b9799ccacda60b0dc958a1e2a5bb"
+      "sha256": "a25e3b233722cd81e2de7b8e798a3fef29d4b9799ccacda60b0dc958a1e2a5bb",
+      "legacy_config_sha256": [
+        "542ee2dc7d26d126f664a1ca5f18e17bb4a2071d807b707f74fc8acf5801fa8d"
+      ],
+      "config_sha256": "497be5958f660e7936b515a3ddd16cbf55da90ed340b32c372d1886aeb902a12",
+      "config_size_bytes": 1627
     },
     {
       "name": "denoise_mel_band_roformer_aufr33_sdr_27.9959.ckpt",
@@ -173,7 +178,12 @@
       "target_stem": "dry",
       "publish_date": "2024-08-03",
       "author": "aufr33",
-      "sha256": "7c1c39191edc34e942ca7f2346ce6b6c0e1208a5f76349ffce6f696bd12910de"
+      "sha256": "7c1c39191edc34e942ca7f2346ce6b6c0e1208a5f76349ffce6f696bd12910de",
+      "legacy_config_sha256": [
+        "542ee2dc7d26d126f664a1ca5f18e17bb4a2071d807b707f74fc8acf5801fa8d"
+      ],
+      "config_sha256": "497be5958f660e7936b515a3ddd16cbf55da90ed340b32c372d1886aeb902a12",
+      "config_size_bytes": 1627
     },
     {
       "name": "kimmel_unwa_ft2_bleedless.ckpt",
@@ -357,7 +367,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-01-18",
       "author": "jarredou",
-      "sha256": "3d1334565bb9e4c08f4b3891d5ac39e269b511baf66024a3fd8a10112d52b945"
+      "sha256": "3d1334565bb9e4c08f4b3891d5ac39e269b511baf66024a3fd8a10112d52b945",
+      "legacy_config_sha256": [
+        "a88e3df7d62cd352b5dfdcca59f23c5bf7d750fa4bae62dd4434e649d4dff2a9"
+      ],
+      "config_sha256": "70181946cca0584f53162f8512ebea5b310dcd0cb774ac6fe680923085d91368",
+      "config_size_bytes": 3045
     },
     {
       "name": "bs_roformer_anvuew_sdr_12.45.ckpt",
@@ -380,7 +395,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-11-09",
       "author": "anvuew",
-      "sha256": "8d0f72ad0ac4154f5f4c3cdf230880bbb9a5bd01dc610241a2abfe787f0d7784"
+      "sha256": "8d0f72ad0ac4154f5f4c3cdf230880bbb9a5bd01dc610241a2abfe787f0d7784",
+      "legacy_config_sha256": [
+        "9039825a42dfc5d33414ffcd3b60cb3d5bce25262d9e897b99a7e85f3ff3be19"
+      ],
+      "config_sha256": "8e2046c5569de95a751d4704bc29f4c862e46d056cc6cbbb20c2014d77ee18d5",
+      "config_size_bytes": 1628
     },
     {
       "name": "BS_Roformer_FNF_V1.ckpt",
@@ -403,7 +423,12 @@
       "target_stem": "Voices",
       "publish_date": "2026-04-21",
       "author": "MrDense267",
-      "sha256": "10b6f24495595f976390083ba115371d29b0fd600400488342f168935da3e834"
+      "sha256": "10b6f24495595f976390083ba115371d29b0fd600400488342f168935da3e834",
+      "legacy_config_sha256": [
+        "3a9f8111876e82a08891484f411fad140836951a50f621ad6f0e6b42e586b42f"
+      ],
+      "config_sha256": "4019f33a475626202372fa39c9de338226abf2fde7a68e6a20f8b6abb9056754",
+      "config_size_bytes": 2634
     },
     {
       "name": "bs_roformer_ft1_anvuew_sdr_12.55.ckpt",
@@ -426,7 +451,12 @@
       "target_stem": "vocals",
       "publish_date": "2026-04-18",
       "author": "anvuew",
-      "sha256": "60347271e8493fdff28ef558c3b2297afb869a1f4462594ed548038264bec395"
+      "sha256": "60347271e8493fdff28ef558c3b2297afb869a1f4462594ed548038264bec395",
+      "legacy_config_sha256": [
+        "9039825a42dfc5d33414ffcd3b60cb3d5bce25262d9e897b99a7e85f3ff3be19"
+      ],
+      "config_sha256": "8e2046c5569de95a751d4704bc29f4c862e46d056cc6cbbb20c2014d77ee18d5",
+      "config_size_bytes": 1628
     },
     {
       "name": "bs_roformer_mag_anvuew.ckpt",
@@ -449,7 +479,12 @@
       "target_stem": "vocals",
       "publish_date": "2026-03-12",
       "author": "anvuew",
-      "sha256": "16792de7af1a5d5293debec24d4566b13b645e6707776234409cce7697ea933d"
+      "sha256": "16792de7af1a5d5293debec24d4566b13b645e6707776234409cce7697ea933d",
+      "legacy_config_sha256": [
+        "d62d4a3e6389e0daa4322bd4ab47c0d56156aee2bd50ae7eb1018178a2811f28"
+      ],
+      "config_sha256": "1d41e717ce87015886a4c464c42ff92de4b72ad72d7f488babfac8f471e3d29c",
+      "config_size_bytes": 1629
     },
     {
       "name": "bs_roformer_revive.ckpt",
@@ -472,7 +507,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-05-11",
       "author": "pcunwa",
-      "sha256": "f1d7e4bfdfef07c6b2bc1d65283a7d03c3c38f8c7dbc8d729b785f93c8b8699a"
+      "sha256": "f1d7e4bfdfef07c6b2bc1d65283a7d03c3c38f8c7dbc8d729b785f93c8b8699a",
+      "legacy_config_sha256": [
+        "c95db0635555dc04e2630baa304c175daa4e5fc50cc0b31166d16323c9e5d4d0"
+      ],
+      "config_sha256": "9f6469b64ca78fac2ea35827f4a81231fca208d5696717b358462abe5c05b17c",
+      "config_size_bytes": 1767
     },
     {
       "name": "bs_roformer_revive2.ckpt",
@@ -495,7 +535,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-05-12",
       "author": "pcunwa",
-      "sha256": "58098850c882a7472dad39f99fb8040ce6eaafe671cfe9881d89aea276bbb5f5"
+      "sha256": "58098850c882a7472dad39f99fb8040ce6eaafe671cfe9881d89aea276bbb5f5",
+      "legacy_config_sha256": [
+        "c95db0635555dc04e2630baa304c175daa4e5fc50cc0b31166d16323c9e5d4d0"
+      ],
+      "config_sha256": "9f6469b64ca78fac2ea35827f4a81231fca208d5696717b358462abe5c05b17c",
+      "config_size_bytes": 1767
     },
     {
       "name": "bs_roformer_revive3e.ckpt",
@@ -518,7 +563,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-05-31",
       "author": "pcunwa",
-      "sha256": "1b0751b9a15c591407c3b77f08eb4ad3005e42e96051f3f2b39760f1130c467b"
+      "sha256": "1b0751b9a15c591407c3b77f08eb4ad3005e42e96051f3f2b39760f1130c467b",
+      "legacy_config_sha256": [
+        "c95db0635555dc04e2630baa304c175daa4e5fc50cc0b31166d16323c9e5d4d0"
+      ],
+      "config_sha256": "9f6469b64ca78fac2ea35827f4a81231fca208d5696717b358462abe5c05b17c",
+      "config_size_bytes": 1767
     },
     {
       "name": "checkpoint-cmn_state_dict.ckpt",
@@ -541,7 +591,12 @@
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
       "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
-      "sha256": "f4099d1e87130ec930e99fd56089062a6192a4141a5a2305d2e92ededd0688c1"
+      "sha256": "f4099d1e87130ec930e99fd56089062a6192a4141a5a2305d2e92ededd0688c1",
+      "legacy_config_sha256": [
+        "635a58ac72823078091ae6e2c0a00b2e6a01896b40a722b260aff57edb88b29e"
+      ],
+      "config_sha256": "3668f8776584a4019c9fa729875c262cd11ae8ac7e339c0e8c35105eb3c350d3",
+      "config_size_bytes": 1955
     },
     {
       "name": "checkpoint-deu_state_dict.ckpt",
@@ -564,7 +619,12 @@
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
       "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
-      "sha256": "67cb1e2c8d8b34c0072237ce5f326d5f64ca3eb8fb2d5f8d90680b39903d8b8d"
+      "sha256": "67cb1e2c8d8b34c0072237ce5f326d5f64ca3eb8fb2d5f8d90680b39903d8b8d",
+      "legacy_config_sha256": [
+        "635a58ac72823078091ae6e2c0a00b2e6a01896b40a722b260aff57edb88b29e"
+      ],
+      "config_sha256": "3668f8776584a4019c9fa729875c262cd11ae8ac7e339c0e8c35105eb3c350d3",
+      "config_size_bytes": 1955
     },
     {
       "name": "checkpoint-eng_state_dict.ckpt",
@@ -587,7 +647,12 @@
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
       "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
-      "sha256": "4ff55ca2699f043bf2451288fe6d4738dde59767b67e28b4f23a1dd33bf4e99a"
+      "sha256": "4ff55ca2699f043bf2451288fe6d4738dde59767b67e28b4f23a1dd33bf4e99a",
+      "legacy_config_sha256": [
+        "635a58ac72823078091ae6e2c0a00b2e6a01896b40a722b260aff57edb88b29e"
+      ],
+      "config_sha256": "3668f8776584a4019c9fa729875c262cd11ae8ac7e339c0e8c35105eb3c350d3",
+      "config_size_bytes": 1955
     },
     {
       "name": "checkpoint-fao_state_dict.ckpt",
@@ -610,7 +675,12 @@
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
       "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
-      "sha256": "bae55e12a54dea95ce7827f86b0fc15f2ebd2df625272ed9b9bba2677c60c4a5"
+      "sha256": "bae55e12a54dea95ce7827f86b0fc15f2ebd2df625272ed9b9bba2677c60c4a5",
+      "legacy_config_sha256": [
+        "635a58ac72823078091ae6e2c0a00b2e6a01896b40a722b260aff57edb88b29e"
+      ],
+      "config_sha256": "3668f8776584a4019c9fa729875c262cd11ae8ac7e339c0e8c35105eb3c350d3",
+      "config_size_bytes": 1955
     },
     {
       "name": "checkpoint-fra_state_dict.ckpt",
@@ -633,7 +703,12 @@
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
       "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
-      "sha256": "0f27f67f45263d2110179c9e57270dc59319fe4382de051956e7efff937672df"
+      "sha256": "0f27f67f45263d2110179c9e57270dc59319fe4382de051956e7efff937672df",
+      "legacy_config_sha256": [
+        "635a58ac72823078091ae6e2c0a00b2e6a01896b40a722b260aff57edb88b29e"
+      ],
+      "config_sha256": "3668f8776584a4019c9fa729875c262cd11ae8ac7e339c0e8c35105eb3c350d3",
+      "config_size_bytes": 1955
     },
     {
       "name": "checkpoint-spa_state_dict.ckpt",
@@ -656,7 +731,12 @@
       "target_stem": "speech/music/sfx",
       "publish_date": "2024-07-09",
       "author": "Karn N. Watcharasupat, Chih-Wei Wu, Iroro Orife, jarredou",
-      "sha256": "0ba2813404727c0ae9e7895a6dc757ff0bcb0e21dc7e4b9159ba04c3e91a3d70"
+      "sha256": "0ba2813404727c0ae9e7895a6dc757ff0bcb0e21dc7e4b9159ba04c3e91a3d70",
+      "legacy_config_sha256": [
+        "635a58ac72823078091ae6e2c0a00b2e6a01896b40a722b260aff57edb88b29e"
+      ],
+      "config_sha256": "3668f8776584a4019c9fa729875c262cd11ae8ac7e339c0e8c35105eb3c350d3",
+      "config_size_bytes": 1955
     },
     {
       "name": "Fullness.ckpt",
@@ -748,7 +828,12 @@
       "target_stem": "Instrumental",
       "publish_date": "2025-02-11",
       "author": "Aname-Tommy",
-      "sha256": "20cc592a9dff7dc34a3fb0bf399cd68c950b03ff5f334725e74feb3d0186272f"
+      "sha256": "20cc592a9dff7dc34a3fb0bf399cd68c950b03ff5f334725e74feb3d0186272f",
+      "legacy_config_sha256": [
+        "759dc95d003ab2831e2c777534dbae59cf0ae82e17b2a60390d92f5144ac37fc"
+      ],
+      "config_sha256": "4b6fd54de4f02f44202de98cd796e145c11c7854a61f2fc20f7678a322d785d3",
+      "config_size_bytes": 904
     },
     {
       "name": "melband_roformer_small_v1.ckpt",
@@ -817,7 +902,12 @@
       "target_stem": "vocals",
       "publish_date": "2024-11-02",
       "author": "SYH99999",
-      "sha256": "f319dfcde4396ea3106658f457f5eb0bc577e113491f61ae8bab216fe84b0c0c"
+      "sha256": "f319dfcde4396ea3106658f457f5eb0bc577e113491f61ae8bab216fe84b0c0c",
+      "legacy_config_sha256": [
+        "af831e56391c43df758b114eb0f7067e7bc571b119fe1fabde0bf62c2951e9ec"
+      ],
+      "config_sha256": "7e1346a0ee8485336f00776dbe1127efbec3301e45a4710ed30c40af2d39b9b1",
+      "config_size_bytes": 1334
     },
     {
       "name": "MelBandRoformerSYHFTB1.ckpt",
@@ -840,7 +930,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-01-26",
       "author": "SYH99999",
-      "sha256": "739df364e7e07d072e60850c91bc525b2f8a7de468b29dcc8a948ac67cd754f3"
+      "sha256": "739df364e7e07d072e60850c91bc525b2f8a7de468b29dcc8a948ac67cd754f3",
+      "legacy_config_sha256": [
+        "c3c1f6d277a6c0951ab36feaee21d9880717d1150944966c1780540927d5e5d4"
+      ],
+      "config_sha256": "195c8f98b99a80dba71b65129a00e3ce55ef4ec9ab01a5c50a18b0a1d65487dd",
+      "config_size_bytes": 1336
     },
     {
       "name": "MelBandRoformerSYHFTV2.5.ckpt",
@@ -863,7 +958,12 @@
       "target_stem": "vocals",
       "publish_date": "2024-11-07",
       "author": "SYH99999",
-      "sha256": "916e3a2c1e63b1457bcad823b98ca705e4933deffd2a5ab3a370e10f68bf47e2"
+      "sha256": "916e3a2c1e63b1457bcad823b98ca705e4933deffd2a5ab3a370e10f68bf47e2",
+      "legacy_config_sha256": [
+        "af831e56391c43df758b114eb0f7067e7bc571b119fe1fabde0bf62c2951e9ec"
+      ],
+      "config_sha256": "7e1346a0ee8485336f00776dbe1127efbec3301e45a4710ed30c40af2d39b9b1",
+      "config_size_bytes": 1334
     },
     {
       "name": "MelBandRoformerSYHFTV2.ckpt",
@@ -886,7 +986,12 @@
       "target_stem": "vocals",
       "publish_date": "2024-11-05",
       "author": "SYH99999",
-      "sha256": "2e99f8efa5315300c197295592bd7e56c21c1d77e1884c904b5128c54a2a4632"
+      "sha256": "2e99f8efa5315300c197295592bd7e56c21c1d77e1884c904b5128c54a2a4632",
+      "legacy_config_sha256": [
+        "af831e56391c43df758b114eb0f7067e7bc571b119fe1fabde0bf62c2951e9ec"
+      ],
+      "config_sha256": "7e1346a0ee8485336f00776dbe1127efbec3301e45a4710ed30c40af2d39b9b1",
+      "config_size_bytes": 1334
     },
     {
       "name": "MelBandRoformerSYHFTV3Epsilon.ckpt",
@@ -909,7 +1014,12 @@
       "target_stem": "vocals",
       "publish_date": "2024-11-10",
       "author": "SYH99999",
-      "sha256": "4c886092e4aae13aa089263a0d54d483643f58c16ec221aed37268e2c1031397"
+      "sha256": "4c886092e4aae13aa089263a0d54d483643f58c16ec221aed37268e2c1031397",
+      "legacy_config_sha256": [
+        "af831e56391c43df758b114eb0f7067e7bc571b119fe1fabde0bf62c2951e9ec"
+      ],
+      "config_sha256": "7e1346a0ee8485336f00776dbe1127efbec3301e45a4710ed30c40af2d39b9b1",
+      "config_size_bytes": 1334
     },
     {
       "name": "merge_syhft.ckpt",
@@ -932,7 +1042,12 @@
       "target_stem": "vocals",
       "publish_date": "2024-12-31",
       "author": "SYH99999",
-      "sha256": "e00f50365e5e87990f0f2ce4f9ae68ffc5dd82d2b37718a430bb046706265e00"
+      "sha256": "e00f50365e5e87990f0f2ce4f9ae68ffc5dd82d2b37718a430bb046706265e00",
+      "legacy_config_sha256": [
+        "af831e56391c43df758b114eb0f7067e7bc571b119fe1fabde0bf62c2951e9ec"
+      ],
+      "config_sha256": "7e1346a0ee8485336f00776dbe1127efbec3301e45a4710ed30c40af2d39b9b1",
+      "config_size_bytes": 1334
     },
     {
       "name": "model2.ckpt",
@@ -955,7 +1070,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-01-27",
       "author": "SYH99999",
-      "sha256": "5942ddaa713ee92f660098a5241572b6f05e46c4014f8836ac2130b35dc03516"
+      "sha256": "5942ddaa713ee92f660098a5241572b6f05e46c4014f8836ac2130b35dc03516",
+      "legacy_config_sha256": [
+        "c3c1f6d277a6c0951ab36feaee21d9880717d1150944966c1780540927d5e5d4"
+      ],
+      "config_sha256": "195c8f98b99a80dba71b65129a00e3ce55ef4ec9ab01a5c50a18b0a1d65487dd",
+      "config_size_bytes": 1336
     },
     {
       "name": "model3.ckpt",
@@ -978,7 +1098,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-01-27",
       "author": "SYH99999",
-      "sha256": "b889c8efdf19e3332e5f29834545aaa2c0287d3125c08dfa00273170702ad2cb"
+      "sha256": "b889c8efdf19e3332e5f29834545aaa2c0287d3125c08dfa00273170702ad2cb",
+      "legacy_config_sha256": [
+        "c3c1f6d277a6c0951ab36feaee21d9880717d1150944966c1780540927d5e5d4"
+      ],
+      "config_sha256": "195c8f98b99a80dba71b65129a00e3ce55ef4ec9ab01a5c50a18b0a1d65487dd",
+      "config_size_bytes": 1336
     },
     {
       "name": "model_bs_roformer_ep_937_sdr_10.5309.ckpt",
@@ -1024,7 +1149,12 @@
       "target_stem": "drums/bass/piano/other",
       "publish_date": "2025-06-29",
       "author": "jorisvaneyghen",
-      "sha256": "0db306f83f69afd1ec4d391d6d452e3b1a49862c68d7a8b41097368965b487ff"
+      "sha256": "0db306f83f69afd1ec4d391d6d452e3b1a49862c68d7a8b41097368965b487ff",
+      "legacy_config_sha256": [
+        "11467784fc3511d1ce6e42ffef698fbf25ef1711be86fd2b8e37f8236a58101e"
+      ],
+      "config_sha256": "81c50266b029d7b9eb29f268225e5a5731c69a01007ba9249ace6f5a07420a4c",
+      "config_size_bytes": 1660
     },
     {
       "name": "model_mel_band_roformer_ep_3_sdr_14.8359.ckpt",
@@ -1070,7 +1200,12 @@
       "target_stem": "instrument",
       "publish_date": "2025-12-20",
       "author": "pcunwa",
-      "sha256": "4d61178ef966d2b4e9ad456ffbbc6fd5b2828df07a7af32931142c1a5ff1fe6f"
+      "sha256": "4d61178ef966d2b4e9ad456ffbbc6fd5b2828df07a7af32931142c1a5ff1fe6f",
+      "legacy_config_sha256": [
+        "75979fedf4c0eaecd16b80f89746e7587851af00f91989c96c0b6b04cdb2eedd"
+      ],
+      "config_sha256": "4b4e69ee3604f41215651c2d7c6871ddba59450fb95409676db5f528c61206f8",
+      "config_size_bytes": 1632
     },
     {
       "name": "essid_mel_inst.ckpt",
@@ -1853,7 +1988,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-10-22",
       "author": "GaboxR67",
-      "sha256": "db8357825398d4231031ad1ab4aa12a94bcaad8d67e8ce5e4b3c5b48fdee1d4f"
+      "sha256": "db8357825398d4231031ad1ab4aa12a94bcaad8d67e8ce5e4b3c5b48fdee1d4f",
+      "legacy_config_sha256": [
+        "8360384097cc7a0b229b2918f70270bf7f5e64630d933ff359ceb6eaadf40fd9"
+      ],
+      "config_sha256": "2b933e7e43f1eb027b6192002d9ff5a4a8e40a50e878297d8f05e56273afbb90",
+      "config_size_bytes": 2004
     },
     {
       "name": "bs_roformer_karaoke_anvuew.ckpt",
@@ -1876,7 +2016,12 @@
       "target_stem": "Vocals",
       "publish_date": "2025-10-17",
       "author": "anvuew",
-      "sha256": "206d04757cb5f75ca3b55f8a0a48f5c26aa2351d4ff3c7adbfc9affa30ea3ae4"
+      "sha256": "206d04757cb5f75ca3b55f8a0a48f5c26aa2351d4ff3c7adbfc9affa30ea3ae4",
+      "legacy_config_sha256": [
+        "14d6df6dcf9ddf2eb27f60aa3f26ba3e614996747e291ed46cd70bf453adf722"
+      ],
+      "config_sha256": "8d4caeb7fbc57fca36c18a97372b301cf882fa86b3ccf57248a0048f7891d046",
+      "config_size_bytes": 1978
     },
     {
       "name": "bs_roformer_karaoke_frazer_becruily.ckpt",
@@ -1899,7 +2044,12 @@
       "target_stem": "Vocals",
       "publish_date": "2025-09-08",
       "author": "becruily",
-      "sha256": "eb90ee24c1154d83fbcfd27e96182f19e061557cc6e4746953125e08c29389f9"
+      "sha256": "eb90ee24c1154d83fbcfd27e96182f19e061557cc6e4746953125e08c29389f9",
+      "legacy_config_sha256": [
+        "85f18ece538aece3c55bea3bc7cc4c9a84409063f79038540ba0d004e95656a8"
+      ],
+      "config_sha256": "6401d644fd5c3896e8601f80f8e5b9a36c6fac6f1226f5770d9bc5448ce9f396",
+      "config_size_bytes": 1779
     },
     {
       "name": "mel_band_karaoke_fusion_aggressive.ckpt",
@@ -3279,7 +3429,12 @@
       "target_stem": "drums/other",
       "publish_date": "2026-06-03",
       "author": "gilliaan",
-      "sha256": "f60c4370257257301922dec9c6528cfab1b82b02d772ae0a0090cb566d4c4ca7"
+      "sha256": "f60c4370257257301922dec9c6528cfab1b82b02d772ae0a0090cb566d4c4ca7",
+      "legacy_config_sha256": [
+        "ee20ad01f6353365911d10897307733fedc18eeb811442885c389d251c50599c"
+      ],
+      "config_sha256": "32b215a59b0e3edd2d59ff2880d4a25364d404a82251ff7f5c13ae0a4e56e62e",
+      "config_size_bytes": 2643
     },
     {
       "name": "bs_roformer_4stems_ft.ckpt",
@@ -3302,7 +3457,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2025-01-16",
       "author": "SYH99999",
-      "sha256": "a64c61c5972fe3fdf331d98f06bb4d6e237147c83a4bc71fd4e00e254c9b7652"
+      "sha256": "a64c61c5972fe3fdf331d98f06bb4d6e237147c83a4bc71fd4e00e254c9b7652",
+      "legacy_config_sha256": [
+        "c134a0f5ef6d991f34459be4db25f7580a805d48e4c2e57be1660f33993026e9"
+      ],
+      "config_sha256": "995b8c98e0fdd95e3b41f24e665e04ccfdd2d9488e1eb13bf4e551f431608fb8",
+      "config_size_bytes": 3344
     },
     {
       "name": "HTDemucs4.th",
@@ -3394,7 +3554,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2025-02-07",
       "author": "SYH99999",
-      "sha256": "590358e6abe3255d87d7173ca2e4005de082f14cbb466ea4c5ffedbcc3964506"
+      "sha256": "590358e6abe3255d87d7173ca2e4005de082f14cbb466ea4c5ffedbcc3964506",
+      "legacy_config_sha256": [
+        "d0e99e1f1c900df4e988646d808aa576cc92b6bc0e513e8e610a975e6a1b657e"
+      ],
+      "config_sha256": "a27bac4954717575b908752d19756c00672563825d5387d73af5e81492f1fdbe",
+      "config_size_bytes": 1304
     },
     {
       "name": "model_bs_roformer_ep_17_sdr_9.6568.ckpt",
@@ -3417,7 +3582,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-28",
       "author": "ZFTurbo",
-      "sha256": "3e9daecd70aaed5b5a0d1f861cc4d77eaa45afb3fc6301b1cf32c1be0f5868fb"
+      "sha256": "3e9daecd70aaed5b5a0d1f861cc4d77eaa45afb3fc6301b1cf32c1be0f5868fb",
+      "legacy_config_sha256": [
+        "961f728747edcd9581457069f3de31cdb83f0225c872fbd66bd6ad03b1d1e2d0"
+      ],
+      "config_sha256": "5310dc2d637c407b6e136895bedc56b92ecabd858713896215fb8e5f1d5cee18",
+      "config_size_bytes": 4572
     },
     {
       "name": "model_mel_band_roformer_ep_168_sdr_7.8127.ckpt",
@@ -3440,7 +3610,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
       "author": "ZFTurbo",
-      "sha256": "3138fef1739d5a922d50258ea50805e5b55a3e795a5b593fcb0650980b5d8128"
+      "sha256": "3138fef1739d5a922d50258ea50805e5b55a3e795a5b593fcb0650980b5d8128",
+      "legacy_config_sha256": [
+        "b649f5a49ed255e7dde8ac8f5432102a51198f2dba5ef2512ceaa7721a153ac3"
+      ],
+      "config_sha256": "18f06c5b193f7fa8717155ba7720c4b572ef3fe6db437a4f21936799cd99f66b",
+      "config_size_bytes": 4084
     },
     {
       "name": "model_mel_band_roformer_ep_1_sdr_8.2175.ckpt",
@@ -3463,7 +3638,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
       "author": "ZFTurbo",
-      "sha256": "c50eb0498511fff2d7f3fc6d6385addae1d7cd6219c87a5be64f0a501e10eaf9"
+      "sha256": "c50eb0498511fff2d7f3fc6d6385addae1d7cd6219c87a5be64f0a501e10eaf9",
+      "legacy_config_sha256": [
+        "aa0986061bc788651c5e5741dec1f680a202e1d48ae8c79625f8a2371c5d0c1d"
+      ],
+      "config_sha256": "f947817ddc9f583a0e592c44aace21d6d2bedb8e446f6b857eb47123ced811d3",
+      "config_size_bytes": 2559
     },
     {
       "name": "model_mel_band_roformer_ep_38_sdr_6.4698.ckpt",
@@ -3486,7 +3666,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
       "author": "ZFTurbo",
-      "sha256": "1e00a25bbfb5caafa3a93c1d3133ad256e32e4021552c91e20d3804ca27a6f95"
+      "sha256": "1e00a25bbfb5caafa3a93c1d3133ad256e32e4021552c91e20d3804ca27a6f95",
+      "legacy_config_sha256": [
+        "32af61904bb4be2234a7cedfc2b0159fb83f2c0ac4712b3ccdb19e92767ed618"
+      ],
+      "config_sha256": "0cad57cf858f466ab16102b57b671411da4395405e81835bba630becc9990b4c",
+      "config_size_bytes": 3826
     },
     {
       "name": "model_mel_band_roformer_ep_7_sdr_6.8652.ckpt",
@@ -3509,7 +3694,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
       "author": "ZFTurbo",
-      "sha256": "bf2a6fd552005adc95b80f23d23517fa95a474c22f4490b31c4aafeee5003ca1"
+      "sha256": "bf2a6fd552005adc95b80f23d23517fa95a474c22f4490b31c4aafeee5003ca1",
+      "legacy_config_sha256": [
+        "c9f2cb0e8e6ba89b2f5ba7c022c852a0d4b0d4fb31c74982f987196a9ec01e7e"
+      ],
+      "config_sha256": "26b9d766dedf973978116c236668d25d65e5f0fd05819aa50b57a2af568b22cd",
+      "config_size_bytes": 4086
     },
     {
       "name": "model_mel_band_roformer_experimental_ep_15_sdr_6.4908.ckpt",
@@ -3532,7 +3722,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
       "author": "ZFTurbo",
-      "sha256": "7164a4962b6e43a53cec05dcc866428a77b111d1569b2ba7bba103bc55a0127c"
+      "sha256": "7164a4962b6e43a53cec05dcc866428a77b111d1569b2ba7bba103bc55a0127c",
+      "legacy_config_sha256": [
+        "34e82f7892d6376b52ea95baa8f1c39438e1bc80465d46e12d6ff2c160cbec84"
+      ],
+      "config_sha256": "433e991c7f7ed12fc09394723f5f382920bd2ef6aba7da55db2ab73dcf706dc8",
+      "config_size_bytes": 4084
     },
     {
       "name": "model_mel_band_roformer_experimental_ep_166_sdr_6.7022.ckpt",
@@ -3555,7 +3750,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
       "author": "ZFTurbo",
-      "sha256": "c8067adba1853a07cbd041c35915b08e9386fbd8516d619655a4ce458fef2636"
+      "sha256": "c8067adba1853a07cbd041c35915b08e9386fbd8516d619655a4ce458fef2636",
+      "legacy_config_sha256": [
+        "4896a3b2cd8c9be58b5f20face9bdabb043505a030cc57e5f60959d0bdd3af06"
+      ],
+      "config_sha256": "2b250e5b6bfab1b658aed0ce1d9f0903b043675978ecea7d8b0db52f3a6784b8",
+      "config_size_bytes": 4085
     },
     {
       "name": "model_mel_band_roformer_experimental_ep_48_sdr_7.0412.ckpt",
@@ -3578,7 +3778,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
       "author": "ZFTurbo",
-      "sha256": "2faf9582ad8811ddc573925c54c91b5c8471cbe66805de404d5fb611d59adaac"
+      "sha256": "2faf9582ad8811ddc573925c54c91b5c8471cbe66805de404d5fb611d59adaac",
+      "legacy_config_sha256": [
+        "2e022059e28a42e07ae5a5bad87f14ab67f96e1d3963ab217645a1950b526b7d"
+      ],
+      "config_sha256": "704654416ff5d533dbbbc2657a064ee992b5bddff88b5fce1365493551812b5e",
+      "config_size_bytes": 4086
     },
     {
       "name": "model_mel_band_roformer_experimental_ep_53_sdr_5.1235.ckpt",
@@ -3601,7 +3806,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
       "author": "ZFTurbo",
-      "sha256": "b6b2d654d257cb84d4546846253a098dc3cf17ce87568c00e35e41f48c9b52e7"
+      "sha256": "b6b2d654d257cb84d4546846253a098dc3cf17ce87568c00e35e41f48c9b52e7",
+      "legacy_config_sha256": [
+        "9676add31a104593458900508b62221fce60b4e2483ba5a739b17aa1c3947f96"
+      ],
+      "config_sha256": "03cdc05afd09078b90b6229ba4f7c30128166bfd9ec1e877de7ea12013c86bf2",
+      "config_size_bytes": 4084
     },
     {
       "name": "model_mel_band_roformer_experimental_ep_9_sdr_6.5254.ckpt",
@@ -3624,7 +3834,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-11-27",
       "author": "ZFTurbo",
-      "sha256": "8c25e58bca49df88438e96f9a7ac6f5e00cda64b7228384cd9af499ab9b88596"
+      "sha256": "8c25e58bca49df88438e96f9a7ac6f5e00cda64b7228384cd9af499ab9b88596",
+      "legacy_config_sha256": [
+        "024ae5b20b06e7f0d9710aca4006b9294018833c5eca25e1500065ad2c1c8114"
+      ],
+      "config_sha256": "9f86ac7bcc61e3a7a60b25dabece47cad949ba2c83ab7ffbac802c0d2c53b337",
+      "config_size_bytes": 4084
     },
     {
       "name": "model_scnet_ep_36_sdr_10.0891.ckpt",
@@ -3647,7 +3862,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2025-06-18",
       "author": "ZFTurbo",
-      "sha256": "ac25975f0f5704f3d1a3c3c251505b7a0f417a22eafe82773440ee4f7e14b74f"
+      "sha256": "ac25975f0f5704f3d1a3c3c251505b7a0f417a22eafe82773440ee4f7e14b74f",
+      "legacy_config_sha256": [
+        "7640c30cfc9f8a1047561b4188278453405b5c36e71ce370e35879672604d1e9"
+      ],
+      "config_sha256": "880c2c347f3d0e91a0b4292fb7093ce49ce7ee1c404fd13e76d6e5d154be38d4",
+      "config_size_bytes": 5727
     },
     {
       "name": "model_scnet_ep_54_sdr_9.8051.ckpt",
@@ -3670,7 +3890,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-12-12",
       "author": "ZFTurbo",
-      "sha256": "fd889cc1d97619ccac59280ecc859c190cd3cc1b1557fbe3a19b1610bb67e410"
+      "sha256": "fd889cc1d97619ccac59280ecc859c190cd3cc1b1557fbe3a19b1610bb67e410",
+      "legacy_config_sha256": [
+        "08b5fc5b48617e5a0d9604dbf658482afa64d9686d2eaa2d36aaaffc0fdd892b"
+      ],
+      "config_sha256": "5dc49b91f746198b06f1d792edd887a414f826afe391048684d7fa00c73d57c9",
+      "config_size_bytes": 5814
     },
     {
       "name": "model_scnet_sdr_9.3244.ckpt",
@@ -3693,7 +3918,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-08-20",
       "author": "ZFTurbo",
-      "sha256": "fe550315a76e8f4aed8475d7d5952137504a3b6c63b3adcef2443bfe73aac540"
+      "sha256": "fe550315a76e8f4aed8475d7d5952137504a3b6c63b3adcef2443bfe73aac540",
+      "legacy_config_sha256": [
+        "1c0f0a82e07268a4ae6580a85994cf2186daa3e6d5c254f272077688eab7b1a0"
+      ],
+      "config_sha256": "d87800ebba196266575c52c89e977e3202260c14d4d7b94818f8ccf92f2cc0d2",
+      "config_size_bytes": 1874
     },
     {
       "name": "SCNet-large_starrytong_fixed.ckpt",
@@ -3716,7 +3946,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-09-25",
       "author": "starrytong, ZFTurbo",
-      "sha256": "65900dfa07d6b6e5d784c0f143920200a4bd281d6e78a806c549d0b912d5885e"
+      "sha256": "65900dfa07d6b6e5d784c0f143920200a4bd281d6e78a806c549d0b912d5885e",
+      "legacy_config_sha256": [
+        "a496781cb41744b5670aece6b0c2100c17b35f955886790874353617711bdc25"
+      ],
+      "config_sha256": "1dafeec9dec804e940456eb7b9f35fa2b20f56d30a3c8080493e8edaf4174a6e",
+      "config_size_bytes": 1873
     },
     {
       "name": "scnet_checkpoint_musdb18.ckpt",
@@ -3739,7 +3974,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2024-07-10",
       "author": "starrytong, ZFTurbo",
-      "sha256": "1bc0d1abb20bfdf966dcd07637bafd03e4bc13653d09ef18bc9b3e342eafe2aa"
+      "sha256": "1bc0d1abb20bfdf966dcd07637bafd03e4bc13653d09ef18bc9b3e342eafe2aa",
+      "legacy_config_sha256": [
+        "4fd9a69748ead73e9d72663b6a94b8e565fde6d803c50d81fdbed810eeb3d0c2"
+      ],
+      "config_sha256": "aa9bb4790c9d606e2a394c7787562aa380932bb5879947d20b8ac32a2a4dad5d",
+      "config_size_bytes": 1662
     },
     {
       "name": "ver2.ckpt",
@@ -3762,7 +4002,12 @@
       "target_stem": "drums/bass/other/vocals",
       "publish_date": "2025-03-02",
       "author": "SYH99999",
-      "sha256": "835ce9fa6651769c28ad5a2c87f9220b003a461d7d6c57ebe0898fff5479138c"
+      "sha256": "835ce9fa6651769c28ad5a2c87f9220b003a461d7d6c57ebe0898fff5479138c",
+      "legacy_config_sha256": [
+        "d0e99e1f1c900df4e988646d808aa576cc92b6bc0e513e8e610a975e6a1b657e"
+      ],
+      "config_sha256": "a27bac4954717575b908752d19756c00672563825d5387d73af5e81492f1fdbe",
+      "config_size_bytes": 1304
     },
     {
       "name": "bs_mega_53stem_accordion_mvsep.ckpt",
@@ -5173,7 +5418,12 @@
       "target_stem": "noreverb",
       "publish_date": "2026-02-13",
       "author": "anvuew",
-      "sha256": "b4dfa4c4aa251c0afc303e5d512d904a1c2255e51d8d0dbfbddb18d740563d42"
+      "sha256": "b4dfa4c4aa251c0afc303e5d512d904a1c2255e51d8d0dbfbddb18d740563d42",
+      "legacy_config_sha256": [
+        "3e2e8ec6b33384b089e5a6d9c80e858d7f10cfa8febbfe28d808d963df56365d"
+      ],
+      "config_sha256": "751331ec4a79027e76a63848a0e0c364b9f8f9b388f06a672af24d08033b22c1",
+      "config_size_bytes": 1626
     },
     {
       "name": "dereverb_mel_band_roformer_anvuew_sdr_19.1729.ckpt",
@@ -5288,7 +5538,12 @@
       "target_stem": "dry",
       "publish_date": "2024-12-27",
       "author": "Sucial",
-      "sha256": "26dda242bce4405555f2d6086d079fe8cc23f1f04e02e501d2689bfe3ece0489"
+      "sha256": "26dda242bce4405555f2d6086d079fe8cc23f1f04e02e501d2689bfe3ece0489",
+      "legacy_config_sha256": [
+        "ee69528fcc24611cf4297aa0b344b37b2fb1e030575f9349e09ef2997cce0564"
+      ],
+      "config_sha256": "c8d9fe9657cabcfad3a843a02db11df0dd8e69432622115e394a2fc1649cc1c9",
+      "config_size_bytes": 1901
     },
     {
       "name": "deverb_bs_roformer_8_256dim_8depth.ckpt",
@@ -5334,7 +5589,12 @@
       "target_stem": "noreverb",
       "publish_date": "2024-08-04",
       "author": "anvuew",
-      "sha256": "9c38653aaa5e49f2f7b84dd3be2b6b679e0cbea23978e6b48389ee6f0a914768"
+      "sha256": "9c38653aaa5e49f2f7b84dd3be2b6b679e0cbea23978e6b48389ee6f0a914768",
+      "legacy_config_sha256": [
+        "ebb73e6b2503760c9161cb7061dbc3bf5bf388b81fd557db9a5e47a287fc4bcc"
+      ],
+      "config_sha256": "4637298f7e15716590f6d7909f37ddabc5e1fc41c4d1243973887b5831ada7a5",
+      "config_size_bytes": 2334
     },
     {
       "name": "deverb_mel_band_roformer_8_256dim_6depth.ckpt",
@@ -5449,7 +5709,12 @@
       "target_stem": "dry/No dry",
       "publish_date": "2024-11-22",
       "author": "Sucial",
-      "sha256": "cd2b737a394cfb80cd48cc9fcbaf89f5f4062f6b93066c2911617a06d8b7860a"
+      "sha256": "cd2b737a394cfb80cd48cc9fcbaf89f5f4062f6b93066c2911617a06d8b7860a",
+      "legacy_config_sha256": [
+        "d038938926273eb193bde2028480ca54d06caa9b39394050e9ab3df5cf32ef86"
+      ],
+      "config_sha256": "71ee194fc4d112a0c0c5929e2354f77141d37245b3868e4207c31138030be1fe",
+      "config_size_bytes": 1902
     },
     {
       "name": "dereverb-echo_mel_band_roformer_sdr_13.4843_v2.ckpt",
@@ -5541,7 +5806,12 @@
       "target_stem": "drums/bass/piano/other",
       "publish_date": "2025-06-29",
       "author": "jorisvaneyghen",
-      "sha256": "9f89d89892782d39dabb356087cc36635dca2d52c13f27ba580ce0537c51030b"
+      "sha256": "9f89d89892782d39dabb356087cc36635dca2d52c13f27ba580ce0537c51030b",
+      "legacy_config_sha256": [
+        "11467784fc3511d1ce6e42ffef698fbf25ef1711be86fd2b8e37f8236a58101e"
+      ],
+      "config_sha256": "81c50266b029d7b9eb29f268225e5a5731c69a01007ba9249ace6f5a07420a4c",
+      "config_size_bytes": 1660
     },
     {
       "name": "HTDemucs4_FT_drums.th",
@@ -5587,7 +5857,12 @@
       "target_stem": "drums/bass/piano/other",
       "publish_date": "2025-06-29",
       "author": "jorisvaneyghen",
-      "sha256": "5d7fca79de2299382e72ad84d972755ed9830610b635ba55fba4f384f874a594"
+      "sha256": "5d7fca79de2299382e72ad84d972755ed9830610b635ba55fba4f384f874a594",
+      "legacy_config_sha256": [
+        "11467784fc3511d1ce6e42ffef698fbf25ef1711be86fd2b8e37f8236a58101e"
+      ],
+      "config_sha256": "81c50266b029d7b9eb29f268225e5a5731c69a01007ba9249ace6f5a07420a4c",
+      "config_size_bytes": 1660
     },
     {
       "name": "becruily_guitar.ckpt",
@@ -5656,7 +5931,12 @@
       "target_stem": "strings/other",
       "publish_date": "2026-06-03",
       "author": "gilliaan",
-      "sha256": "282fabc28fb106edcc5e5e8383ea36559602fe53d0c406c736e08f58d66710fc"
+      "sha256": "282fabc28fb106edcc5e5e8383ea36559602fe53d0c406c736e08f58d66710fc",
+      "legacy_config_sha256": [
+        "d36e5f5522941d29ce8d309d817c34847b720fd85c0ed819eb16c3d46330b828"
+      ],
+      "config_sha256": "c298d88681dd021ea7a45dd0ccc691fadab516e2e360e669f4df3e29314868be",
+      "config_size_bytes": 1795
     },
     {
       "name": "gilliaan_MonoStereo_Dual_Beta1.ckpt",
@@ -5679,7 +5959,12 @@
       "target_stem": "center/wide",
       "publish_date": "2026-06-03",
       "author": "gilliaan",
-      "sha256": "62579f748925893d0b1408e5a3319b1bbd8451a8f62d948e8438c72471f4574f"
+      "sha256": "62579f748925893d0b1408e5a3319b1bbd8451a8f62d948e8438c72471f4574f",
+      "legacy_config_sha256": [
+        "f76c968b960ed51cc395e725e83ab1a02e6e6b8d13a193a09b09fa8ebb5435e8"
+      ],
+      "config_sha256": "d317d908024f030fa009764d0102c66e2053672ff2be3c1a19be9fbb47e89998",
+      "config_size_bytes": 941
     },
     {
       "name": "gilliaan_MonoStereo_Dual_Beta2.ckpt",
@@ -5702,7 +5987,12 @@
       "target_stem": "center/wide",
       "publish_date": "2026-06-03",
       "author": "gilliaan",
-      "sha256": "a77908f6e91d091e549525a4ad0053ce49a06ba4901a56659a76f864bc095502"
+      "sha256": "a77908f6e91d091e549525a4ad0053ce49a06ba4901a56659a76f864bc095502",
+      "legacy_config_sha256": [
+        "f76c968b960ed51cc395e725e83ab1a02e6e6b8d13a193a09b09fa8ebb5435e8"
+      ],
+      "config_sha256": "d317d908024f030fa009764d0102c66e2053672ff2be3c1a19be9fbb47e89998",
+      "config_size_bytes": 941
     },
     {
       "name": "gilliaan_CenterExtractor_Single_StemV1.ckpt",
@@ -5725,7 +6015,12 @@
       "target_stem": "center",
       "publish_date": "2026-06-03",
       "author": "gilliaan",
-      "sha256": "334bc80ca5830e87e464694ff197c60372a2758c427d63588dc0cc2c1b3c885e"
+      "sha256": "334bc80ca5830e87e464694ff197c60372a2758c427d63588dc0cc2c1b3c885e",
+      "legacy_config_sha256": [
+        "9ce1ce1040f8a2691f6e259eaccb8f711fce9726774d6efc3b961daf6265661e"
+      ],
+      "config_sha256": "de4fe96a1777286a00a921c036a398f6d8568cee01100885c3320816c0f524b9",
+      "config_size_bytes": 2188
     },
     {
       "name": "gilliaan_CenterExtractor_Single_StemV2.ckpt",
@@ -5748,7 +6043,12 @@
       "target_stem": "center",
       "publish_date": "2026-06-14",
       "author": "gilliaan",
-      "sha256": "72cbc991fc8fe96a9f6c33d5683649c662343a9e906e6c73189ff0f692ef9fe4"
+      "sha256": "72cbc991fc8fe96a9f6c33d5683649c662343a9e906e6c73189ff0f692ef9fe4",
+      "legacy_config_sha256": [
+        "9ce1ce1040f8a2691f6e259eaccb8f711fce9726774d6efc3b961daf6265661e"
+      ],
+      "config_sha256": "de4fe96a1777286a00a921c036a398f6d8568cee01100885c3320816c0f524b9",
+      "config_size_bytes": 2188
     },
     {
       "name": "gilliaan_scnet_centerwide_dual.ckpt",
@@ -5771,7 +6071,12 @@
       "target_stem": "center/wide",
       "publish_date": "2026-06-03",
       "author": "gilliaan",
-      "sha256": "3817f96f5e446d07c91a731f37a00f5a3638a27d583b9390bb81c6cf001971c4"
+      "sha256": "3817f96f5e446d07c91a731f37a00f5a3638a27d583b9390bb81c6cf001971c4",
+      "legacy_config_sha256": [
+        "c14bccfda9eb9ed47e31cfb64f31e1d3442a947734a32724896b41a397cf9557"
+      ],
+      "config_sha256": "5c7090ada517f04c5932d6cefe652834681e6933b69098905ec438f909fa2ee4",
+      "config_size_bytes": 874
     },
     {
       "name": "model_htdemucs_ep_21_sdr_13.6970.ckpt",
@@ -5794,7 +6099,12 @@
       "target_stem": "similarity/difference",
       "publish_date": "2025-10-22",
       "author": "wesleyr36, jarredou",
-      "sha256": "b9970dca36a15c0d0cf3338d24592aa35469697dc3be4b07e9056f5d54b82185"
+      "sha256": "b9970dca36a15c0d0cf3338d24592aa35469697dc3be4b07e9056f5d54b82185",
+      "legacy_config_sha256": [
+        "cdc9f166e42ef30823b4f1b6ff07c2819be6a7472138768ff016219bdb8c501c"
+      ],
+      "config_sha256": "2b36b80f65025be88b6c91065ed7c9a5a24493c95ae784dee3a062b897e2d153",
+      "config_size_bytes": 3150
     },
     {
       "name": "model_scnet_ep_102_sdr_12.8941.ckpt",
@@ -5817,7 +6127,12 @@
       "target_stem": "difference",
       "publish_date": "2025-04-21",
       "author": "wesleyr36",
-      "sha256": "3f372358803933b27f5c0d4273d333bee46c57741a043ca30f062f204afe5b24"
+      "sha256": "3f372358803933b27f5c0d4273d333bee46c57741a043ca30f062f204afe5b24",
+      "legacy_config_sha256": [
+        "ea63fe6cc4ac57576beaf32a59e93b24b4a1e285f3284bd0a0d51df1429cb208"
+      ],
+      "config_sha256": "ae2aa75bfb2239121378c28c309f02ae3e862772da433a4db2ab43a041337f95",
+      "config_size_bytes": 1945
     },
     {
       "name": "model_scnet_ep_30_sdr_15.1291.ckpt",
@@ -5840,7 +6155,12 @@
       "target_stem": "difference",
       "publish_date": "2025-04-22",
       "author": "wesleyr36",
-      "sha256": "1f9a8671b338ef136afe0deb812737537264b1f42d8e5bc3fcc656e2c778a4e4"
+      "sha256": "1f9a8671b338ef136afe0deb812737537264b1f42d8e5bc3fcc656e2c778a4e4",
+      "legacy_config_sha256": [
+        "ea63fe6cc4ac57576beaf32a59e93b24b4a1e285f3284bd0a0d51df1429cb208"
+      ],
+      "config_sha256": "ae2aa75bfb2239121378c28c309f02ae3e862772da433a4db2ab43a041337f95",
+      "config_size_bytes": 1945
     },
     {
       "name": "aspiration_mel_band_roformer_less_aggr_sdr_18.1201.ckpt",
@@ -5909,7 +6229,12 @@
       "target_stem": "alto/bass/soprano/tenor",
       "publish_date": "2026-01-03",
       "author": "rbustos89",
-      "sha256": "1e104ce6f6733542f8356ac2e59f2b7ece49ebfd2713d1ff635806de5ceb483f"
+      "sha256": "1e104ce6f6733542f8356ac2e59f2b7ece49ebfd2713d1ff635806de5ceb483f",
+      "legacy_config_sha256": [
+        "3cc60593d8cdc34d90481382a932a41c6b589bf2e24f58c58ce4aaa7982ae855"
+      ],
+      "config_sha256": "4fcb7480e67e80e7c63f668431c9ac1c6052dcbf97029dbe13f7c8f13e23829c",
+      "config_size_bytes": 1984
     },
     {
       "name": "model_scnet_ep_42_sdr_5.2559.ckpt",
@@ -5932,7 +6257,12 @@
       "target_stem": "alto/bass/soprano/tenor",
       "publish_date": "2026-01-03",
       "author": "rbustos89",
-      "sha256": "14a668939243ab1551d2643820d4ff1a2b8f3c4ac1b9642718d5673405ea2f8b"
+      "sha256": "14a668939243ab1551d2643820d4ff1a2b8f3c4ac1b9642718d5673405ea2f8b",
+      "legacy_config_sha256": [
+        "3cc60593d8cdc34d90481382a932a41c6b589bf2e24f58c58ce4aaa7982ae855"
+      ],
+      "config_sha256": "4fcb7480e67e80e7c63f668431c9ac1c6052dcbf97029dbe13f7c8f13e23829c",
+      "config_size_bytes": 1984
     },
     {
       "name": "model_mel_band_roformer_ep_0_sdr_7.9319_fixed.ckpt",
@@ -5955,7 +6285,12 @@
       "target_stem": "singer_1/singer_2",
       "publish_date": "2026-05-12",
       "author": "DryPaintMan",
-      "sha256": "9ae8ae1a7d2fab0a7c405fee27ac8332702a31d689de58c9fb6f63b30410832b"
+      "sha256": "9ae8ae1a7d2fab0a7c405fee27ac8332702a31d689de58c9fb6f63b30410832b",
+      "legacy_config_sha256": [
+        "8b0b76fb2880b822f46f58ec072556fe35e60588e403714eceebaec6da14846d"
+      ],
+      "config_sha256": "8ad6970e8310d02f291229e970979f4e1947dee038d1c0fe45111a92a109ab57",
+      "config_size_bytes": 2512
     },
     {
       "name": "speech_bs_roformer_AliceN_sdr_20.4440.ckpt",
@@ -6047,7 +6382,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-02-17",
       "author": "pcunwa",
-      "sha256": "f51cbb94b4ed5c36cb36fd2024236a8af3ed6886567981702ad6f094b2c6c820"
+      "sha256": "f51cbb94b4ed5c36cb36fd2024236a8af3ed6886567981702ad6f094b2c6c820",
+      "legacy_config_sha256": [
+        "2983249ca57cc119f5b2c29d5e47d592d02d6686140e66f7dd88c8108494b73a"
+      ],
+      "config_sha256": "a49f07b70f86fe513353c76d373c117390af7ff50e78b9fdd6ad75aee249b16f",
+      "config_size_bytes": 1728
     },
     {
       "name": "big_beta6x.ckpt",
@@ -6070,7 +6410,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-03-30",
       "author": "pcunwa",
-      "sha256": "e16d702f4e20f13d60b293541c1dea75cb4414a5846b36780e28ef70352a4e5c"
+      "sha256": "e16d702f4e20f13d60b293541c1dea75cb4414a5846b36780e28ef70352a4e5c",
+      "legacy_config_sha256": [
+        "f9f3e9aaa6fe6013277195d0e718f731b5e8db90e3c5e65df64888d2b7b2075b"
+      ],
+      "config_sha256": "d766d0ef86b328de01f9559bf481468fb3a46ae99b01958442974a12eb7e9c63",
+      "config_size_bytes": 1729
     },
     {
       "name": "big_beta7.ckpt",
@@ -6093,7 +6438,12 @@
       "target_stem": "vocals",
       "publish_date": "2026-02-13",
       "author": "pcunwa",
-      "sha256": "9d68b9a8689a3500c45d3418a7811934e557760db07285f483088a0965b0eb88"
+      "sha256": "9d68b9a8689a3500c45d3418a7811934e557760db07285f483088a0965b0eb88",
+      "legacy_config_sha256": [
+        "07c7de4af7618d932190bdb503bc095caf6cd58ae84d7f19c16eeffadf5acfff"
+      ],
+      "config_sha256": "3a3a9996969bcbf74a5be8795fa8e9bb1308cd37e8a35873dc4101af924a86b1",
+      "config_size_bytes": 1728
     },
     {
       "name": "BS-Roformer-Resurrection.ckpt",
@@ -6116,7 +6466,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-07-19",
       "author": "pcunwa",
-      "sha256": "9dbfe5cb572e4ed32a15ec727d7bd06c8d7aba97509e6fda5bc008bb1e0b2dd5"
+      "sha256": "9dbfe5cb572e4ed32a15ec727d7bd06c8d7aba97509e6fda5bc008bb1e0b2dd5",
+      "legacy_config_sha256": [
+        "c37556718bd7c1440a502cb4d3db093286daa51b7b92a0804f486337d283d3ae"
+      ],
+      "config_sha256": "7ccfd37250e5fffc7be761423d4653ccacefce77ec42df356750f1fa7b1d7917",
+      "config_size_bytes": 2638
     },
     {
       "name": "bs_roformer_voc_hyperacev2.ckpt",
@@ -6139,7 +6494,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-12-18",
       "author": "pcunwa",
-      "sha256": "54cf516f621f2f460bf660ed137e244b8931bf7a2ce85ddceecff816dbc4d668"
+      "sha256": "54cf516f621f2f460bf660ed137e244b8931bf7a2ce85ddceecff816dbc4d668",
+      "legacy_config_sha256": [
+        "18c9edecb4168e92b3aaba6b3b9c22448b3a4ebc445becc4b4ae808e57d29f7f"
+      ],
+      "config_sha256": "dc559fb217383533a6d4b0c42ae15fc1ab135cc6aac6b31d56932d0c39aa33dd",
+      "config_size_bytes": 1974
     },
     {
       "name": "bs_roformer_vocals_gabox.ckpt",
@@ -6392,7 +6752,12 @@
       "target_stem": "vocals",
       "publish_date": "2026-02-22",
       "author": "GaboxR67",
-      "sha256": "028ea94e354218fb4218b76233834a82e281661bcb6e613f6d04a7173b6455eb"
+      "sha256": "028ea94e354218fb4218b76233834a82e281661bcb6e613f6d04a7173b6455eb",
+      "legacy_config_sha256": [
+        "8360384097cc7a0b229b2918f70270bf7f5e64630d933ff359ceb6eaadf40fd9"
+      ],
+      "config_sha256": "2b933e7e43f1eb027b6192002d9ff5a4a8e40a50e878297d8f05e56273afbb90",
+      "config_size_bytes": 2004
     },
     {
       "name": "mel_band_roformer_vocal_fullness_aname.ckpt",
@@ -6415,7 +6780,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-02-23",
       "author": "Aname-Tommy",
-      "sha256": "a64a27a672b457de23d9decd1fc7b58b0664a9f4f24bb43af154708e2ef07d2f"
+      "sha256": "a64a27a672b457de23d9decd1fc7b58b0664a9f4f24bb43af154708e2ef07d2f",
+      "legacy_config_sha256": [
+        "7299857559655a1e7e20d6a0b5eaf96757d493c3508d8943f83eb05ca7146390"
+      ],
+      "config_sha256": "6e11f93d094848d72a79c5376625bafcf4f286ff9807b4a9994c9136fc4bebde",
+      "config_size_bytes": 933
     },
     {
       "name": "mel_band_roformer_vocals_becruily.ckpt",
@@ -6806,7 +7176,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-05-14",
       "author": "Essid",
-      "sha256": "5f4af693f8fd546f218f2df63514e063479ff29e445f21e54f79c33685d64d47"
+      "sha256": "5f4af693f8fd546f218f2df63514e063479ff29e445f21e54f79c33685d64d47",
+      "legacy_config_sha256": [
+        "804ae6c2752f79aee36ffc40ee23c0e6d248437b6f692d959cbc931676bb61ae"
+      ],
+      "config_sha256": "da67538dec25754f817528d0703a53235ccfd41c93ab6043b24c537d38b7e17e",
+      "config_size_bytes": 1887
     },
     {
       "name": "model_mel_band_roformer_ep_3005_sdr_11.4360.ckpt",
@@ -6852,7 +7227,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-10-02",
       "author": "Aname-Tommy",
-      "sha256": "e89b915fb0d4b1f23a9ebed8f499ada3c212256fa6f449e1b2c16412eeb3c38e"
+      "sha256": "e89b915fb0d4b1f23a9ebed8f499ada3c212256fa6f449e1b2c16412eeb3c38e",
+      "legacy_config_sha256": [
+        "1f05f1ac243d9b0f79ec13816dbcfedf87dcf98cfde7df2727b9ccc911f7215d"
+      ],
+      "config_sha256": "f9569f923acf796c8acbf5dffba0d562c017ceb10cd8b9932962f01829e78547",
+      "config_size_bytes": 1724
     },
     {
       "name": "model_vocals_mel_band_roformer_sdr_8.42.ckpt",
@@ -7059,7 +7439,12 @@
       "target_stem": "other",
       "publish_date": "2025-07-31",
       "author": "pcunwa",
-      "sha256": "16311025a5133ae6411760ccfe9e3e66b31a01d9d8bec0a03fa7ec4bedac7a15"
+      "sha256": "16311025a5133ae6411760ccfe9e3e66b31a01d9d8bec0a03fa7ec4bedac7a15",
+      "legacy_config_sha256": [
+        "149c5c959050091fe673e733759fdbbf00a4710982e953a7079c630180501776"
+      ],
+      "config_sha256": "098036c89ed924a738417b42a9110a2cbcf123694dcbd430f4fe66cd0673f66a",
+      "config_size_bytes": 2637
     },
     {
       "name": "bs_roformer_instrumental_resurrection_gabox.ckpt",
@@ -7082,7 +7467,12 @@
       "target_stem": "other",
       "publish_date": "2025-09-10",
       "author": "GaboxR67",
-      "sha256": "d28b3a422531e1ca482d29302a5b67614eb45c09d72ce954258011ce24ef0919"
+      "sha256": "d28b3a422531e1ca482d29302a5b67614eb45c09d72ce954258011ce24ef0919",
+      "legacy_config_sha256": [
+        "490b162aead6db48e24ea7fb972809ccf4fe2dfb05e7cfcbb2f43248effbeecf"
+      ],
+      "config_sha256": "9316b9d684a531b49f953e29e0f934b26e98f22612fe43bbb5fa665bb82498f8",
+      "config_size_bytes": 2352
     },
     {
       "name": "duality_v1.ckpt",
@@ -7105,7 +7495,12 @@
       "target_stem": "vocals",
       "publish_date": "2025-09-21",
       "author": "Aname-Tommy",
-      "sha256": "69c244e76d7142a948f0d41c67e293112ba84f12a28c89d24b22a3fecd9ef79e"
+      "sha256": "69c244e76d7142a948f0d41c67e293112ba84f12a28c89d24b22a3fecd9ef79e",
+      "legacy_config_sha256": [
+        "3934585144760f5fbfaae6b1949329ff49d1952e4f2e389491198a4cf0632f8f"
+      ],
+      "config_sha256": "00211dcd769fd7461b0bb299ed94eb0ba43664060684429a2d6798de5a5b5491",
+      "config_size_bytes": 1335
     },
     {
       "name": "essid_mel_vocal_v1.ckpt",
@@ -7385,7 +7780,12 @@
       "target_stem": "vocals/other",
       "publish_date": "2023-11-06",
       "author": "ZFTurbo",
-      "sha256": "0ea6e9495685045e6b4e66174131be5d19808bb0d6d1a1ba717d238f9380e8d0"
+      "sha256": "0ea6e9495685045e6b4e66174131be5d19808bb0d6d1a1ba717d238f9380e8d0",
+      "legacy_config_sha256": [
+        "5fcb93ace3b097f4ee3956a689a39c7716f227fc7c7540474f9075fd72ba633b"
+      ],
+      "config_sha256": "f00d9b5da5fd8f7815dc80b50b0ca4ce168fce8cc6572817a085100d902fb6eb",
+      "config_size_bytes": 2738
     },
     {
       "name": "neo_inst_beta.ckpt",
@@ -7408,7 +7808,12 @@
       "target_stem": "other",
       "publish_date": "2026-05-16",
       "author": "natanworkspace",
-      "sha256": "ec725df7ccea51b3250004aa0299a7fbac3dfaab2beb19f2dd04d2a4296736b0"
+      "sha256": "ec725df7ccea51b3250004aa0299a7fbac3dfaab2beb19f2dd04d2a4296736b0",
+      "legacy_config_sha256": [
+        "b53ffdd784f691159975d30e3ae13ea94407dd71e40ec22337cacb3a9360f598"
+      ],
+      "config_sha256": "ff2857bc278a7987483a08c96e02cf536d25f322f0c0ab215c0e48d9179bd545",
+      "config_size_bytes": 2637
     },
     {
       "name": "MDX23C-8KFFT-InstVoc_HQ.ckpt",
@@ -7523,7 +7928,12 @@
       "target_stem": "dry/No dry",
       "publish_date": "2024-09-12",
       "author": "aufr33, jarredou",
-      "sha256": "eae2471b707758d74db38ac1b1d5800e12f57c4e9d1ebbb2faf004b8e086e914"
+      "sha256": "eae2471b707758d74db38ac1b1d5800e12f57c4e9d1ebbb2faf004b8e086e914",
+      "legacy_config_sha256": [
+        "0dd3abb99a26976f780815dc632679d9dd4fc973c4d9dff6085d6930834c2636"
+      ],
+      "config_sha256": "b48ed7a37004d75b0b718259597963d4cec64d47af7b07d2b368da74a60ed4b1",
+      "config_size_bytes": 3976
     },
     {
       "name": "MDX23C-DrumSep-aufr33-jarredou.ckpt",
@@ -7569,7 +7979,12 @@
       "target_stem": "Similarity",
       "publish_date": "2024-10-21",
       "author": "wesleyr36, ZFTurbo",
-      "sha256": "1227f8d97c7436004d03e46091427393abefebcc08ce53ef30082742c4e482f7"
+      "sha256": "1227f8d97c7436004d03e46091427393abefebcc08ce53ef30082742c4e482f7",
+      "legacy_config_sha256": [
+        "72d63cd651b279cf325ddf53a538f56ba9c2ac4b9087bdd1012fa4ab9b552ebb"
+      ],
+      "config_sha256": "4005d935eb367855cbc882359599400d2dc37b2e6db9c47f5642c00aa166e26d",
+      "config_size_bytes": 969
     },
     {
       "name": "gilliaan_bsroformer_bowedstrings_v2.ckpt",
@@ -7593,7 +8008,12 @@
       "primary_category_cn": "单乐器/单音轨",
       "secondary_category": "strings",
       "secondary_category_cn": "弦乐",
-      "sha256": "e49feede4125404930ea4dd2cd634b8a5850cc9e24dc0565a01ccac466a5bbff"
+      "sha256": "e49feede4125404930ea4dd2cd634b8a5850cc9e24dc0565a01ccac466a5bbff",
+      "legacy_config_sha256": [
+        "f32c4491984d6d3656cb078626758bef30ed0367e0d19c50d96392812a6eca74"
+      ],
+      "config_sha256": "e9930d68250e03616d7a0012f902e07e448a93f0c1f78388bab4a6514d8ca70a",
+      "config_size_bytes": 2431
     },
     {
       "name": "gilliaan_melroformer_karaoke_v1.ckpt",
@@ -7617,7 +8037,12 @@
       "primary_category_cn": "卡拉OK/和声",
       "secondary_category": "",
       "secondary_category_cn": "卡拉OK/和声",
-      "sha256": "6aee6813b27f5f27d81c9be46f17c0db34fa7194e5e57276211a76477506061f"
+      "sha256": "6aee6813b27f5f27d81c9be46f17c0db34fa7194e5e57276211a76477506061f",
+      "legacy_config_sha256": [
+        "6335e208665f5927f8ce8ffc420b733dc475b4f6b2d32b439528d20ebb6dc8d9"
+      ],
+      "config_sha256": "763b83a9bf60d93032132090a3fbf6c6926afcf754b392024de832c0acf2ed4f",
+      "config_size_bytes": 1501
     },
     {
       "name": "gilliaan_bsroformer_cleaninvert_v1.ckpt",
@@ -7641,7 +8066,12 @@
       "primary_category_cn": "人声",
       "secondary_category": "vocal_instrumental_dual",
       "secondary_category_cn": "人声-伴奏双向分离",
-      "sha256": "c8e93c31ac540f4c5cf2afcf85d23d78150e30215e8b5c89fdf308a1df99a45f"
+      "sha256": "c8e93c31ac540f4c5cf2afcf85d23d78150e30215e8b5c89fdf308a1df99a45f",
+      "legacy_config_sha256": [
+        "a4e8ed1e45e39907def9736a086f4ea57663e0343098face080336eb5eb72b70"
+      ],
+      "config_sha256": "7faff3b317512ca383cf4888418b2c0af34faa6d6db7c1bfdf94dc5a2c24924d",
+      "config_size_bytes": 2455
     },
     {
       "name": "gilliaan_bsroformer_deeffect_v1beta.ckpt",
@@ -7689,7 +8119,12 @@
       "primary_category_cn": "声像/空间分离",
       "secondary_category": "phantom_center_wide",
       "secondary_category_cn": "中央/宽声像提取",
-      "sha256": "9dc81b9d8080224325d96cf54b195d149f7cf7ab508b9b982efb17a35e9c8d66"
+      "sha256": "9dc81b9d8080224325d96cf54b195d149f7cf7ab508b9b982efb17a35e9c8d66",
+      "legacy_config_sha256": [
+        "021ebb28b028c2546b753285a6af9277783252d07ed557f0178165836b79d327"
+      ],
+      "config_sha256": "86d6d535281a2cb8096c7e91ab4723a3d12a04d6c2771bfc91f8aa8b3b445544",
+      "config_size_bytes": 2258
     },
     {
       "name": "gilliaan_melroformer_centerwide_v3.ckpt",
@@ -7713,7 +8148,12 @@
       "primary_category_cn": "声像/空间分离",
       "secondary_category": "mono_stereo_duality",
       "secondary_category_cn": "单声道/立体声分离",
-      "sha256": "2b909a3e49abcea44f36e81760a2f1769e14fde0b59a4bbd737c2eef2180ca75"
+      "sha256": "2b909a3e49abcea44f36e81760a2f1769e14fde0b59a4bbd737c2eef2180ca75",
+      "legacy_config_sha256": [
+        "ee0b250b567ee353903a182491c205e814db6625ce59dce83acc956240211efe"
+      ],
+      "config_sha256": "9f2d444c1a107792605e3a0ac2c26dd8b5e6695b00f88ce8c6f67464def09a34",
+      "config_size_bytes": 1923
     },
     {
       "name": "gilliaan_bsspatialroformer_centerwide_v4.ckpt",
@@ -7737,7 +8177,12 @@
       "primary_category_cn": "声像/空间分离",
       "secondary_category": "mono_stereo_duality",
       "secondary_category_cn": "单声道/立体声分离",
-      "sha256": "96378a70ffa5c0fb2b7886ce8024d205e805c48d629281de8c641c380bf9c535"
+      "sha256": "96378a70ffa5c0fb2b7886ce8024d205e805c48d629281de8c641c380bf9c535",
+      "legacy_config_sha256": [
+        "f03d086135b08056cc823cf599256461133aefcce4eece2080f8e5c19c578b9f"
+      ],
+      "config_sha256": "9e92242eafcd1a25b6bb9f82873523067baa0e045b339279b68e8c7c9eff0db6",
+      "config_size_bytes": 2362
     },
     {
       "name": "gilliaan_melroformer_stereoizer_alpha1.ckpt",
@@ -7761,7 +8206,12 @@
       "primary_category_cn": "声像/空间分离",
       "secondary_category": "mono_stereo_duality",
       "secondary_category_cn": "单声道/立体声分离",
-      "sha256": "689bf7f02c8a45b697ca970d206a10738e58772859cc1cbb81418e59be26c62a"
+      "sha256": "689bf7f02c8a45b697ca970d206a10738e58772859cc1cbb81418e59be26c62a",
+      "legacy_config_sha256": [
+        "9a530c1a2b2e308505859b36c1117b2d734c92acc1054f11b7107e8e2572f068"
+      ],
+      "config_sha256": "3204d10559e2d307c9f7c86d09dbdc31af723eabac01d3545af2bb539c52561f",
+      "config_size_bytes": 1718
     },
     {
       "name": "bs_roformer_trombone_viperx_v1.ckpt",
@@ -7785,7 +8235,12 @@
       "primary_category_cn": "单乐器/单音轨",
       "secondary_category": "wind",
       "secondary_category_cn": "管乐",
-      "sha256": "cdd79dcf44f9ce4bfb6c7c56fb48b71fa72d6cc2a3689c7f3c1aceff392f197d"
+      "sha256": "cdd79dcf44f9ce4bfb6c7c56fb48b71fa72d6cc2a3689c7f3c1aceff392f197d",
+      "legacy_config_sha256": [
+        "38804eab759bc8926fc02657b7cf7927d1546baeabf18cdcb4c8187fc33f7939"
+      ],
+      "config_sha256": "93bf3d7bed22346e61b041cf7e239e76e5decd6bca93ef245863a172436a48d0",
+      "config_size_bytes": 1869
     },
     {
       "name": "becruily_delimit.ckpt",
@@ -7809,7 +8264,13 @@
       "primary_category_cn": "音频清理/修复",
       "secondary_category": "audio_restoration",
       "secondary_category_cn": "音频/人声修复",
-      "sha256": "c10473cc54c18d525f0514ff63dad57a47a65f26c89d7a2f262e9c61a2129d82"
+      "sha256": "c10473cc54c18d525f0514ff63dad57a47a65f26c89d7a2f262e9c61a2129d82",
+      "legacy_config_sha256": [
+        "2079f6e6a61c9bd442c9802e1cc17c4d6ffd6fa90f9e44da8930b884da2c576b",
+        "e6725b92d30ff1b41fd627f9f925d49b169a7868031566eca2f5d4c9ac1be762"
+      ],
+      "config_sha256": "21379f71e19caef51f4940c49eeed872ab1f8d11e77adb10ee448f023539105e",
+      "config_size_bytes": 847
     },
     {
       "name": "becruily_invert_clean.ckpt",
@@ -7833,7 +8294,13 @@
       "primary_category_cn": "人声",
       "secondary_category": "vocal_instrumental_dual",
       "secondary_category_cn": "人声-伴奏双向分离",
-      "sha256": "1b57697b744d958d915990216d7e32dc1139d1a77b3263ed51de9b07f5e586aa"
+      "sha256": "1b57697b744d958d915990216d7e32dc1139d1a77b3263ed51de9b07f5e586aa",
+      "legacy_config_sha256": [
+        "d5a9551d1f1d1b2f0ac4b911a62d6deb36bbe3b965dadb6207dbe19ba002b547",
+        "2c4ddbced80ca3d2646f67008757bccd29773d7378357c5d6a89d67a479b6fba"
+      ],
+      "config_sha256": "d18bbaf359c35a03236e2f95a2903eab7c6ba2fc703558dfc1f99d67885ad23c",
+      "config_size_bytes": 1110
     },
     {
       "name": "BS_Roformer_FNF2.ckpt",
@@ -7857,7 +8324,13 @@
       "primary_category_cn": "实验/通用分离",
       "secondary_category": "",
       "secondary_category_cn": "通用源分离",
-      "sha256": "1c63cb63a8d6b2996470b612ab83b4ed353518b95819bc3772ecd77577803313"
+      "sha256": "1c63cb63a8d6b2996470b612ab83b4ed353518b95819bc3772ecd77577803313",
+      "legacy_config_sha256": [
+        "ab4b6aeb74641fe2cb08d85e11db136015435babd95962f40577a95d184e221d",
+        "372727c8ec10c7c076a93eacc7f3faa72f234fe0d63da8fec8076b6b7e17b0d5"
+      ],
+      "config_sha256": "1475a2ff7299ff48db75858a808042bba138447759fde9b9ae8b429ccb10d1fd",
+      "config_size_bytes": 2630
     },
     {
       "name": "BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt",
@@ -7881,7 +8354,12 @@
       "primary_category_cn": "人声",
       "secondary_category": "vocal_extraction",
       "secondary_category_cn": "人声提取",
-      "sha256": "69ee40e6121255cbe87e958d8294f302fe6377dd2d4eff0fe629be270854ff88"
+      "sha256": "69ee40e6121255cbe87e958d8294f302fe6377dd2d4eff0fe629be270854ff88",
+      "legacy_config_sha256": [
+        "033e57abee226a480ef410e0631b9fe00e8b7bc9a3bb5fe55659d0b43a238701"
+      ],
+      "config_sha256": "3b1fb7653b3ca928e4c0447a9aaa5a3c2925bcfe0fe1157d74dc0e6ade4e3a03",
+      "config_size_bytes": 1969
     },
     {
       "name": "mel_band_roformer_duality_student.ckpt",
@@ -7905,7 +8383,12 @@
       "primary_category_cn": "人声",
       "secondary_category": "vocal_instrumental_dual",
       "secondary_category_cn": "人声-伴奏双向分离",
-      "sha256": "14a9b7a5ded1cae7d268465674be4700fc0e5713365448f522c29cae01337a26"
+      "sha256": "14a9b7a5ded1cae7d268465674be4700fc0e5713365448f522c29cae01337a26",
+      "legacy_config_sha256": [
+        "14f932600e40ec4fd5b221e6f9f72111e1bbb4dac7b7ec3376d91b246116bd14"
+      ],
+      "config_sha256": "a0f608c020c0defe6226ffa4ecde2b6e3bfa3a03cca6169cf50f2700738d78b5",
+      "config_size_bytes": 1124
     },
     {
       "name": "mel_band_roformer_duality_kara2_student.ckpt",
@@ -7929,7 +8412,12 @@
       "primary_category_cn": "卡拉OK/和声",
       "secondary_category": "",
       "secondary_category_cn": "卡拉OK/和声",
-      "sha256": "851bf0e1458dab491446b19b1442b12433b5de7d9dfed8f98de5c73de0ae5115"
+      "sha256": "851bf0e1458dab491446b19b1442b12433b5de7d9dfed8f98de5c73de0ae5115",
+      "legacy_config_sha256": [
+        "8b950ec11cd29602e9dd141d534f937ec9cced0df9e48eaad9412622c0e6fea6"
+      ],
+      "config_sha256": "e16fe7db13dd5b447f615114543904213f4654228a4b99db0cab5afff2f42d54",
+      "config_size_bytes": 1196
     },
     {
       "name": "Xeno_Mel_voc_model.ckpt",
@@ -7953,7 +8441,12 @@
       "primary_category_cn": "人声",
       "secondary_category": "vocal_extraction",
       "secondary_category_cn": "人声提取",
-      "sha256": "9da3681f47eb0e42f67b6037eda9579022e218c0da57cf61ed05d7a1cb9d4c69"
+      "sha256": "9da3681f47eb0e42f67b6037eda9579022e218c0da57cf61ed05d7a1cb9d4c69",
+      "legacy_config_sha256": [
+        "328416a6dcdd4c62a4b99be1482abe6a554bb737f7b9833a799b73bd5df0d814"
+      ],
+      "config_sha256": "c7a812e8bc249aaed14e658f2deb2dcbfe46573804d9e709f18eaadd2f55cc6e",
+      "config_size_bytes": 1779
     },
     {
       "name": "Mel_Band_Xen0_V3.ckpt",
@@ -7977,7 +8470,12 @@
       "primary_category_cn": "人声",
       "secondary_category": "vocal_extraction",
       "secondary_category_cn": "人声提取",
-      "sha256": "1577f0159b3002793c6fa10e046dbd428ef11b128f4221b5315c37d0df776688"
+      "sha256": "1577f0159b3002793c6fa10e046dbd428ef11b128f4221b5315c37d0df776688",
+      "legacy_config_sha256": [
+        "a191d8223a640daa016f43ba40b7b5ef1fe5cea4a192ce4c4a500f003de96c99"
+      ],
+      "config_sha256": "ab578c55d2faea45870ea92702062fd3d448454c0a7bd03be1483b6aaef877d4",
+      "config_size_bytes": 1781
     },
     {
       "name": "mini_bs_roformer_v25_46m.ckpt",
@@ -8025,7 +8523,12 @@
       "primary_category_cn": "声像/空间分离",
       "secondary_category": "phantom_center_wide",
       "secondary_category_cn": "中央/宽声像提取",
-      "sha256": "7e5645187b0fca32663ca08ef6e66729ca327f1ad653a85ca754e2e76ab7d2ae"
+      "sha256": "7e5645187b0fca32663ca08ef6e66729ca327f1ad653a85ca754e2e76ab7d2ae",
+      "legacy_config_sha256": [
+        "7c8e13037b324a192d6dc2755cb5fb6fa3ec2e7fc97f43e59fdf5f4717f76c5c"
+      ],
+      "config_sha256": "9f175aeec9ff6af15c0e426e9da8ca23385d0992da482175761104fee3ae1bfb",
+      "config_size_bytes": 1544
     },
     {
       "name": "gilliaan_scnet_centerwide_v2.ckpt",
@@ -8049,7 +8552,12 @@
       "primary_category_cn": "声像/空间分离",
       "secondary_category": "phantom_center_wide",
       "secondary_category_cn": "中央/宽声像提取",
-      "sha256": "33323f593c1faaaacb5b1ea3cd27aecd3cfc6d70e85a8e92df963c5baf128cc6"
+      "sha256": "33323f593c1faaaacb5b1ea3cd27aecd3cfc6d70e85a8e92df963c5baf128cc6",
+      "legacy_config_sha256": [
+        "c14bccfda9eb9ed47e31cfb64f31e1d3442a947734a32724896b41a397cf9557"
+      ],
+      "config_sha256": "5c7090ada517f04c5932d6cefe652834681e6933b69098905ec438f909fa2ee4",
+      "config_size_bytes": 874
     },
     {
       "name": "bandit_v2_checkpoint_multi.ckpt",
