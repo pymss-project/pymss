@@ -66,8 +66,9 @@ def test_catalog_and_shared_paths(tmp_path):
     catalog.write_text(json.dumps({"models": models}))
     raw = b"inference: {batch_size: 2}"
     updated = raw.replace(b"2", b"1")
-    for key in "abcd":
-        (source / f"{key}.yaml").write_bytes(updated if key == "b" else raw)
+    for key in "acd":
+        (source / f"{key}.yaml").write_bytes(raw)
+    (source / "b.yaml").write_bytes(b"model: {}\naudio: {chunk_size: 128}\ntraining: {instruments: [stem]}\n" + updated)
     summary = migrate(catalog, source, output)
     assert summary["changed"] == summary["unchanged"] == 1
     assert summary["skipped"] == summary["review"] == 2
@@ -87,6 +88,17 @@ def test_catalog_and_shared_paths(tmp_path):
         assert after["config_size_bytes"] == len(updated)
     with pytest.raises(FileExistsError):
         migrate(catalog, source, source)
+
+
+def test_incomplete_model_config_never_generates_migration_history(tmp_path):
+    catalog = tmp_path / "catalog.json"
+    model = dict(name="test", model_type="bs_roformer", config_relpath="test.yaml", supported=True)
+    catalog.write_text(json.dumps({"models": [model]}))
+    (tmp_path / "test.yaml").write_text("audio: {chunk_size: 128}\ninference: {batch_size: 4}\n")
+    output = tmp_path / "out"
+    assert migrate(catalog, tmp_path, output)["review"] == 1
+    assert not (output / "catalog.json").exists()
+    assert not (output / "candidate/test.yaml").exists()
 
 
 @pytest.mark.parametrize("value", ["null", "[1, 2]", "false", "auto"])

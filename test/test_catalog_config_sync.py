@@ -12,6 +12,19 @@ from pymss.model_registry import ModelEntry
 OLD = b"inference:\n  batch_size: 4\n"
 CURRENT = b"inference:\n  batch_size: 1\n"
 CUSTOM = b"inference:\n  batch_size: 2\n"
+HTDEMUCS = (
+    b"audio: {chunk_size: 485100}\nmodel: htdemucs\nhtdemucs: {channels: 48}\n"
+    b"training: {instruments: [drums], channels: 2, samplerate: 44100, segment: 10}\n"
+    b"inference: {batch_size: 1}\n"
+)
+BANDIT_V2 = (
+    b"audio: {chunk_size: 384000}\nkwargs: {in_channels: 1, stems: [speech, music, sfx], fs: 44100}\n"
+    b"training: {instruments: [speech, music, sfx]}\ninference: {batch_size: 1}\n"
+)
+APOLLO = (
+    b"audio: {chunk_size: 132300}\nmodel: {sr: 44100, win: 20, feature_dim: 256, layer: 6}\n"
+    b"training: {instruments: [restored, addition]}\n"
+)
 
 
 def digest(data):
@@ -192,6 +205,51 @@ def test_unusable_config_link_stops_before_any_download(entry, config, tmp_path,
     transfer.assert_called_once()
 
 
+@pytest.mark.parametrize("model_type, damaged", [
+    ("bs_roformer", b"audio: {chunk_size: 352800}"),
+    ("bs_roformer", b"model: {dim: 128}"),
+    ("bs_roformer", b"audio: {chunk_size: 128}\nmodel: {dim: 128, depth: 4}"),
+    ("htdemucs", HTDEMUCS.split(b"training:")[0] + b"training:\n"),
+    ("htdemucs", HTDEMUCS.replace(b"samplerate: 44100, ", b"")),
+    ("htdemucs", HTDEMUCS.replace(b"[drums]", b"[]")),
+    ("htdemucs", HTDEMUCS.replace(b"segment: 10", b"segment: 0")),
+    ("bandit_v2", b"kwargs:\n"),
+    ("bandit_v2", b"kwargs: {in_channels: 1}"),
+    ("bandit_v2", b"kwargs: {in_channels: 1, stems: speech}"),
+    ("apollo", APOLLO.replace(b"win: 20", b"win: 0")),
+])
+def test_sync_rejects_broken_config_even_with_matching_catalog_hash(entry, config, tmp_path, model_type, damaged):
+    entry = replace(entry, model_type=model_type, config_sha256=digest(damaged), config_size_bytes=len(damaged))
+    staging = tmp_path / "staging"
+    candidate = staging / entry.config_relpath
+    candidate.parent.mkdir(parents=True)
+    candidate.write_bytes(damaged)
+    with pytest.raises(download.DownloadValidationError, match="model.yaml"):
+        download.prepare_catalog_config(entry, tmp_path, staging)
+    assert config.read_bytes() == OLD
+
+
+@pytest.mark.parametrize("model_type, damaged, fixed", [
+    ("htdemucs", HTDEMUCS.replace(b"samplerate: 44100, ", b""), HTDEMUCS),
+    ("htdemucs", HTDEMUCS.split(b"training:")[0] + b"training:\n", HTDEMUCS),
+    ("bandit_v2", b"kwargs:\n", BANDIT_V2),
+    ("apollo", APOLLO.replace(b"win: 20, ", b""), APOLLO),
+])
+def test_force_repairs_incomplete_sections(entry, config, tmp_path, monkeypatch, model_type, damaged, fixed):
+    entry = replace(entry, model_type=model_type, config_sha256=digest(fixed), config_size_bytes=len(fixed))
+    config.write_bytes(damaged)
+    monkeypatch.setattr(download, "files_for_model", lambda *_: (entry, [(entry.config_relpath, config)]))
+    mirror = tmp_path / "mirror"
+    remote = mirror / entry.config_relpath
+    remote.parent.mkdir(parents=True)
+    remote.write_bytes(fixed)
+    monkeypatch.setattr(download, "ARIA2C_PATH", None)
+    result = download.download_model(entry.name, tmp_path, endpoint=mirror.as_uri(), force=True, proxy="")
+    assert result["downloaded"] == [str(config)]
+    assert config.read_bytes() == fixed
+    assert [p.read_bytes() for p in config.parent.glob("*.bak")] == [damaged]
+
+
 @pytest.mark.parametrize("content", [OLD, CUSTOM])
 def test_normal_download_preserves_existing_configs(entry, config, tmp_path, transfer, monkeypatch, content):
     config.write_bytes(content)
@@ -242,6 +300,57 @@ def test_only_explicit_force_repairs_invalid_yaml_and_keeps_original(entry, conf
     assert config.read_bytes() == CURRENT
     assert [file.read_bytes() for file in config.parent.glob("*.bak")] == [broken]
     transfer.assert_called_once()
+
+
+def test_force_repairs_audio_only_htdemucs_config(tmp_path, transfer):
+    name = "HTDemucs4_FT_drums.th"
+    entry, files = download.files_for_model(name, tmp_path)
+    config = tmp_path / entry.config_relpath
+    config.parent.mkdir(parents=True)
+    transfer.side_effect = lambda _url, dest, *_args, **_kwargs: dest.write_bytes(
+        HTDEMUCS if dest == config else b"weights"
+    )
+    broken = b"audio: {chunk_size: 485100}"
+    config.write_bytes(broken)
+    assert download.download_model(name, tmp_path)["skipped"] == [str(config)]
+    assert config.read_bytes() == broken
+    assert not list(config.parent.glob("*.bak"))
+    result = download.download_model(name, tmp_path, force=True)
+    assert result["downloaded"] == [str(path) for _, path in files]
+    assert config.read_bytes() == HTDEMUCS
+    assert [path.read_bytes() for path in config.parent.glob("*.bak")] == [broken]
+    assert download.download_model(name, tmp_path, force=True)["skipped"] == [str(config)]
+
+
+@pytest.mark.parametrize("model_type, content", [
+    ("htdemucs", HTDEMUCS),
+    ("bs_roformer", b"defaults: &defaults {model: {dim: 128, depth: 4}}\n<<: *defaults\n"
+                    b"audio: {chunk_size: 128}\ntraining: {instruments: [vocals]}"),
+    ("vr", b"band: {1: {sr: 44100}}"),
+    ("legacy_demucs", b"models: [custom]"),
+    ("bandit_v2", BANDIT_V2),
+    ("apollo", APOLLO.replace(b"win: 20", b"win: 22.5")),
+])
+def test_force_preserves_model_specific_configs(entry, config, tmp_path, transfer, monkeypatch, model_type, content):
+    entry = replace(entry, model_type=model_type)
+    config.write_bytes(content)
+    monkeypatch.setattr(download, "files_for_model", lambda *_: (entry, [(entry.config_relpath, config)]))
+    assert download.download_model(entry.name, tmp_path, force=True)["skipped"] == [str(config)]
+    assert config.read_bytes() == content
+    transfer.assert_not_called()
+
+
+def test_force_preserves_registered_config(entry, config, tmp_path, transfer, monkeypatch):
+    from types import SimpleNamespace
+    from pymss import user_models
+
+    config.write_bytes(b"inference: [")
+    monkeypatch.setattr(user_models, "list_user_models", lambda: [SimpleNamespace(config_path=str(config))])
+    monkeypatch.setattr(download, "files_for_model", lambda *_: (entry, [(entry.config_relpath, config)]))
+    assert download.download_model(entry.name, tmp_path, force=True)["skipped"] == [str(config)]
+    assert config.read_bytes() == b"inference: ["
+    assert not list(config.parent.glob("*.bak"))
+    transfer.assert_not_called()
 
 
 def test_sync_with_local_mirror_uses_real_downloader(entry, config, tmp_path, monkeypatch):

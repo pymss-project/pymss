@@ -14,6 +14,7 @@ from pathlib import Path
 
 from tqdm import tqdm
 
+from ._catalog_config import load_catalog_yaml, validate_catalog_config
 from .catalog_remote import _is_safe_relpath
 from .model_registry import (
     auxiliary_paths_for,
@@ -647,9 +648,13 @@ def _config_metadata(entry):
     return (size if isinstance(size, int) and size > 0 else None), (digest or "").lower()
 
 
-def _config_update_target(entry, model_dir):
+def _is_registered_config(resolved):
     from .user_models import list_user_models
 
+    return any(user.config_path and Path(user.config_path).resolve() == resolved for user in list_user_models())
+
+
+def _config_update_target(entry, model_dir):
     relpath = getattr(entry, "config_relpath", "")
     if (getattr(entry, "source", None) == "user" or not getattr(entry, "supported", False)
             or not _is_safe_relpath(relpath) or relpath == getattr(entry, "relpath", None)):
@@ -670,7 +675,7 @@ def _config_update_target(entry, model_dir):
     if not any(isinstance(value, str) and original == value.lower() for value in legacy):
         return "custom"
     # A user registration can point directly to an otherwise unmodified catalog YAML.
-    if any(user.config_path and Path(user.config_path).resolve() == resolved for user in list_user_models()):
+    if _is_registered_config(resolved):
         return "custom"
     return path, original
 
@@ -692,19 +697,15 @@ def prepare_catalog_config(entry, model_dir, staging_dir, *, source="modelscope"
         url = remote_url(entry.config_relpath, source=source, endpoint=endpoint)
         _download_file(url, staged, size, digest, timeout=timeout, retries=0, progress_callback=progress_callback, proxy=proxy)
     # The transfer validates the digest. Check YAML structure before reserving the runtime.
-    _validate_config_yaml(staged)
+    _validate_config_yaml(staged, getattr(entry, "model_type", None))
     return "prepared", original
 
 
-def _validate_config_yaml(path):
-    import yaml
-
+def _validate_config_yaml(path, model_type=None):
     try:
-        document = yaml.compose(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-    except (UnicodeError, yaml.YAMLError) as exc:
-        raise DownloadValidationError(f"invalid YAML for {path.name}") from exc
-    if not isinstance(document, yaml.MappingNode) or not document.value:
-        raise DownloadValidationError(f"expected a non-empty YAML mapping for {path.name}")
+        validate_catalog_config(load_catalog_yaml(path), model_type)
+    except ValueError as exc:
+        raise DownloadValidationError(f"Invalid configuration {path.name}: {exc}") from exc
 
 
 def publish_catalog_config(entry, model_dir, staging_dir, original):
@@ -849,12 +850,15 @@ def download_model(model_name, model_dir=None, source="modelscope", endpoint=Non
     for relpath, dest in files:
         expected_size, expected_sha256 = _expected_size_and_hash(relpath, index)
         if relpath == getattr(entry, "config_relpath", None):
+            if force and dest.is_file() and _is_registered_config(dest.resolve()):
+                skipped.append(str(dest))
+                continue
             if dest.is_file() and dest.stat().st_size > 0:
                 if not force or dest.is_symlink():
                     skipped.append(str(dest))
                     continue
                 try:
-                    _validate_config_yaml(dest)
+                    _validate_config_yaml(dest, entry.model_type)
                 except DownloadValidationError:
                     with tempfile.NamedTemporaryFile(dir=dest.parent, prefix=dest.name + ".", suffix=".bak", delete=False) as backup:
                         backup.write(dest.read_bytes())

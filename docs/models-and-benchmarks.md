@@ -4,9 +4,23 @@
 
 Updated official model configurations use a batch size of `1`. MSS and VR models honor `inference.batch_size` from the supplied YAML. When omitted, the kernel uses `1`. A larger value processes more chunks or patches together and may require more device memory. It does not control concurrent files.
 
-Use `--param batch_size=4` for a CLI override or set `inference_params={"batch_size": 4}` in Python. Workflow steps inherit the model batch size when no workflow or step value is set. Existing numeric parameter nodes retain their values.
+Use `--param batch_size=4` for a CLI override or set `inference_params={"batch_size": 4}` in Python. Batch sizes must be positive integers. Integral values such as `4.0` and `"4"` are accepted. Zero, negative numbers, fractions and booleans are rejected before inference.
+
+An explicit step value takes precedence over the workflow default. If neither is supplied, a named model inherits its registered batch size, then the YAML value, then `1`. Set a step to `Default` to bypass the workflow default and inherit the model setting. For compatibility, an explicit YAML workflow `batch_size: null` resets the batch size to `1`.
 
 To update a previously downloaded official configuration, stop tasks using that model and run `pymss sync-config MODEL_NAME` with the same `--model-dir` used for inference. This only replaces a recognized older official YAML. It leaves local edits, user models and weights untouched. If the catalog has no migration metadata, the command reports `unavailable`.
+
+For a damaged download, `pymss download MODEL_NAME --force` downloads the weights again and backs up malformed or structurally incomplete configuration files before replacing them. It preserves valid local edits, symbolic links and configurations referenced by registered models.
+
+### Maintaining configuration history
+
+Ordinary catalog scans update file metadata and preserve approved migration history. To make the previous official configurations eligible for `sync-config`, use a separate copy of the last published catalog. Only matching YAML paths contribute checksums.
+
+```sh
+python tools/build_model_catalog.py scan MODEL_DIR --published-catalog previous-release.json --check
+```
+
+Review the changes and repeat without `--check` to write the working catalog. Keep unpublished scans out of the release snapshot. When using `tools/batch_config_migration.py`, supply the verified official source files and review the generated migration report before publishing its candidate catalog.
 
 ## Architecture Auto-Detection (`model_type="auto"`)
 

@@ -3,11 +3,17 @@
 import argparse
 import hashlib
 import json
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path, PureWindowsPath
 
 import yaml
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from pymss._catalog_config import CatalogLoader, validate_catalog_config
 
 TARGETS = {
     "apollo",
@@ -22,13 +28,6 @@ TARGETS = {
 }
 
 
-class ConfigLoader(yaml.SafeLoader):
-    """Official RoFormer configs also contain tuples of frequencies."""
-
-
-ConfigLoader.add_constructor("tag:yaml.org,2002:python/tuple", lambda loader, node: tuple(loader.construct_sequence(node)))
-
-
 def child(mapping, key):
     if not isinstance(mapping, yaml.MappingNode):
         raise ValueError(f"expected a mapping containing {key}")
@@ -38,9 +37,9 @@ def child(mapping, key):
     return matches[0] if matches else None
 
 
-def rewrite(raw):
+def rewrite(raw, *, model_types=()):
     text = raw.decode("utf-8")
-    loader = ConfigLoader(text)
+    loader = CatalogLoader(text)
     try:
         root = loader.get_single_node()
         section = child(root, "inference")
@@ -48,6 +47,8 @@ def rewrite(raw):
         data = loader.construct_document(root)
     finally:
         loader.dispose()
+    for model_type in model_types:
+        validate_catalog_config(data, model_type)
     inference = data["inference"]
     old = inference.get("batch_size")
     if "batch_size" in inference and (type(old) is not int or old < 1):
@@ -71,7 +72,7 @@ def rewrite(raw):
         replacement = "batch_size: 1" + newline + " " * section.start_mark.column
 
     updated = text[:start] + replacement + text[end:]
-    result = yaml.load(updated, Loader=ConfigLoader)
+    result = yaml.load(updated, Loader=CatalogLoader)
     expected = {**data, "inference": {**inference, "batch_size": 1}}
     if result != expected or type(result["inference"]["batch_size"]) is not int:
         raise ValueError("unexpected semantic change")
@@ -101,7 +102,7 @@ def migrate(catalog_path: Path, source: Path, output: Path):
             row.update(old_sha256=digest, old_size_bytes=len(raw))
             active = [m for m in models if m["supported"] and not m["model_type"].startswith("legacy_")]
             if not active:
-                data = yaml.load(raw, Loader=ConfigLoader)
+                data = yaml.load(raw, Loader=CatalogLoader)
                 inference = data.get("inference") if isinstance(data, dict) else None
                 old = inference.get("batch_size") if isinstance(inference, dict) else None
                 row.update(
@@ -117,7 +118,7 @@ def migrate(catalog_path: Path, source: Path, output: Path):
                 raise ValueError("unknown or mixed model support")
             if any(m.get("config_sha256") and m["config_sha256"] != digest for m in models):
                 raise ValueError("source hash differs from catalog")
-            old, candidate = rewrite(raw)
+            old, candidate = rewrite(raw, model_types={model["model_type"] for model in active})
         except (OSError, ValueError, yaml.YAMLError) as exc:
             review.append({**row, "reason": str(exc)})
             continue
