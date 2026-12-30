@@ -180,12 +180,11 @@ def test_workflow_numeric_batch_default(value):
     assert _execute_params(_build_params_node(step, "vr", value))["batch_size"] == 2
 
 
-@pytest.mark.parametrize("explicit, expected", [(None, 4), ("Default", 4), (1, 1), (8, 8)])
-def test_vr_yaml_batch_and_explicit_override(tmp_path, monkeypatch, explicit, expected):
+def _load_vr_config(tmp_path, monkeypatch, yaml_text, explicit=None):
     from pymss.modules.vocal_remover import vr_models
 
     path = tmp_path / "user.yaml"
-    path.write_text("inference: {batch_size: 4, use_amp: false}", encoding="utf-8")
+    path.write_text(yaml_text, encoding="utf-8")
     monkeypatch.setattr(vr_models, "get_vr_model_metadata", lambda _: {
         "primary_stem": "Vocals", "secondary_stem": "Instrumental", "vr_model_param": "4band_44100",
     })
@@ -198,9 +197,26 @@ def test_vr_yaml_batch_and_explicit_override(tmp_path, monkeypatch, explicit, ex
     sep.progress_callback = sep.target_instrument_override = None
     sep.logger = logging.getLogger(__name__)
     sep._log_model_config = lambda *args, **kwargs: None
-    model, config = sep.load_model()
+    return sep.load_model()
+
+
+@pytest.mark.parametrize("explicit, expected", [(None, 4), ("Default", 4), (1, 1), (8, 8)])
+def test_vr_yaml_batch_and_explicit_override(tmp_path, monkeypatch, explicit, expected):
+    model, config = _load_vr_config(tmp_path, monkeypatch, "inference: {batch_size: 4, use_amp: false}", explicit)
     assert model.batch_size == config.inference.batch_size == expected
     assert config.inference.use_amp is True
+
+
+@pytest.mark.parametrize("yaml_text", ["", "# no overrides", "{}", "inference: null"])
+def test_empty_vr_yaml_uses_default_batch(tmp_path, monkeypatch, yaml_text):
+    model, config = _load_vr_config(tmp_path, monkeypatch, yaml_text)
+    assert model.batch_size == config.inference.batch_size == 1
+
+
+@pytest.mark.parametrize("yaml_text", ["[]", "scalar", "inference: 4", "inference: []"])
+def test_vr_rejects_invalid_yaml_sections(tmp_path, monkeypatch, yaml_text):
+    with pytest.raises(ValueError, match="mapping"):
+        _load_vr_config(tmp_path, monkeypatch, yaml_text)
 
 
 @pytest.mark.parametrize("raw", ["4", "4.0"])

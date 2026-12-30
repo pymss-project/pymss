@@ -157,6 +157,12 @@ def test_htdemucs_torch_backend_keeps_its_precision():
     assert "mps_model_compute_dtype" not in config.inference
 
 
+def test_mps_model_backend_rejects_non_string_value():
+    separator = MSSeparator.__new__(MSSeparator)
+    with pytest.raises(ValueError, match="mps_model_backend"):
+        separator.update_inference_params(_config(), {"mps_model_backend": True})
+
+
 def test_warmup_audio_length_follows_stft_settings():
     assert _mlx_warmup_audio_length(FakeModel(stft_kwargs={"n_fft": 2048, "hop_length": 512})) == 32768
     assert _mlx_warmup_audio_length(FakeModel(stft_kwargs={"n_fft": 4096, "hop_length": 1024})) == 65536

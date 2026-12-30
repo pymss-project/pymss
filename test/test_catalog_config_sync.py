@@ -1,4 +1,6 @@
 import hashlib
+import os
+import stat
 from dataclasses import dataclass, replace
 from pathlib import Path
 from unittest.mock import Mock
@@ -91,7 +93,7 @@ def test_ineligible_entries_never_download(entry, config, tmp_path, transfer):
     old = ModelEntry.from_dict(
         {"name": entry.name, "relpath": entry.relpath, "supported": True, "config_relpath": entry.config_relpath}
     )
-    assert (old.config_sha256, old.config_size_bytes, old.legacy_config_sha256) == ("", 0, [])
+    assert (old.config_sha256, old.config_size_bytes, old.legacy_config_sha256) == ("", 0, ())
     for item in (
         old,
         replace(entry, supported=False),
@@ -100,7 +102,7 @@ def test_ineligible_entries_never_download(entry, config, tmp_path, transfer):
         replace(entry, config_sha256="bad"),
     ):
         assert download.sync_catalog_config(item, tmp_path) == "unavailable"
-    assert download.sync_catalog_config(replace(entry, legacy_config_sha256=[]), tmp_path) == "custom"
+    assert download.sync_catalog_config(replace(entry, legacy_config_sha256=()), tmp_path) == "custom"
     assert config.read_bytes() == OLD
     config.write_bytes(CUSTOM)
     assert download.sync_catalog_config(entry, tmp_path) == "custom"
@@ -169,6 +171,27 @@ def test_publication_replaces_from_the_target_directory(entry, config, tmp_path,
     monkeypatch.setattr(download.os, "replace", same_directory_only)
     assert download.publish_catalog_config(entry, tmp_path, staging, original) == "updated"
     assert config.read_bytes() == CURRENT
+
+
+@pytest.mark.skipif(os.name != "posix", reason="POSIX file permissions")
+@pytest.mark.parametrize("mode", [0o640, 0o644])
+def test_sync_preserves_config_permissions(entry, config, tmp_path, transfer, mode):
+    config.chmod(mode)
+    assert download.sync_catalog_config(entry, tmp_path) == "updated"
+    assert stat.S_IMODE(config.stat().st_mode) == mode
+
+
+def test_publication_revalidates_structure_for_current_catalog(entry, config, tmp_path, transfer):
+    staging = tmp_path / "staging"
+    status, original = download.prepare_catalog_config(entry, tmp_path, staging)
+    assert status == "prepared"
+    # The digest still matches, but a new model declaration requires more fields.
+    changed = replace(entry, model_type="bs_roformer")
+    with pytest.raises(download.DownloadValidationError, match="model must be a mapping"):
+        download.publish_catalog_config(changed, tmp_path, staging, original)
+    assert config.read_bytes() == OLD
+    assert list(config.parent.iterdir()) == [config]
+    transfer.assert_called_once()
 
 
 def test_download_failure_cleans_staging_files(entry, config, tmp_path, transfer):
@@ -285,9 +308,10 @@ def test_new_config_respects_download_verification(entry, config, tmp_path, tran
     assert transfer.call_args.args[1:] == (config, *expected)
 
 
-def test_invalid_legacy_hash_list_does_not_split_a_string():
-    entry = ModelEntry.from_dict({"name": "m", "relpath": "m.pt", "legacy_config_sha256": digest(OLD)})
-    assert entry.legacy_config_sha256 == []
+def test_config_history_is_immutable_and_does_not_split_strings(entry):
+    assert entry.legacy_config_sha256 == (digest(OLD),)
+    malformed = ModelEntry.from_dict({"name": "m", "relpath": "m.pt", "legacy_config_sha256": digest(OLD)})
+    assert malformed.legacy_config_sha256 == ()
 
 
 @pytest.mark.parametrize("broken", [b"x", b"inference: [", b"{}"])
@@ -340,15 +364,16 @@ def test_force_preserves_model_specific_configs(entry, config, tmp_path, transfe
     transfer.assert_not_called()
 
 
-def test_force_preserves_registered_config(entry, config, tmp_path, transfer, monkeypatch):
+@pytest.mark.parametrize("force,content", [(False, b""), (True, b""), (True, b"inference: [")])
+def test_download_preserves_registered_config(entry, config, tmp_path, transfer, monkeypatch, force, content):
     from types import SimpleNamespace
     from pymss import user_models
 
-    config.write_bytes(b"inference: [")
+    config.write_bytes(content)
     monkeypatch.setattr(user_models, "list_user_models", lambda: [SimpleNamespace(config_path=str(config))])
     monkeypatch.setattr(download, "files_for_model", lambda *_: (entry, [(entry.config_relpath, config)]))
-    assert download.download_model(entry.name, tmp_path, force=True)["skipped"] == [str(config)]
-    assert config.read_bytes() == b"inference: ["
+    assert download.download_model(entry.name, tmp_path, force=force)["skipped"] == [str(config)]
+    assert config.read_bytes() == content
     assert not list(config.parent.glob("*.bak"))
     transfer.assert_not_called()
 

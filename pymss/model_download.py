@@ -724,6 +724,10 @@ def publish_catalog_config(entry, model_dir, staging_dir, original):
     try:
         shutil.copyfile(staged, temporary)
         _validate_downloaded_file(temporary, path, *_config_metadata(entry))
+        _validate_config_yaml(temporary, getattr(entry, "model_type", None))
+        if os.name == "posix":
+            # Shared model directories must remain readable by other service accounts.
+            shutil.copymode(path, temporary)
         os.replace(temporary, path)
         return "updated"
     finally:
@@ -850,13 +854,15 @@ def download_model(model_name, model_dir=None, source="modelscope", endpoint=Non
     for relpath, dest in files:
         expected_size, expected_sha256 = _expected_size_and_hash(relpath, index)
         if relpath == getattr(entry, "config_relpath", None):
-            if force and dest.is_file() and _is_registered_config(dest.resolve()):
+            exists = dest.is_file()
+            nonempty = exists and dest.stat().st_size > 0
+            if nonempty and (not force or dest.is_symlink()):
                 skipped.append(str(dest))
                 continue
-            if dest.is_file() and dest.stat().st_size > 0:
-                if not force or dest.is_symlink():
-                    skipped.append(str(dest))
-                    continue
+            if exists and _is_registered_config(dest.resolve()):
+                skipped.append(str(dest))
+                continue
+            if nonempty:
                 try:
                     _validate_config_yaml(dest, entry.model_type)
                 except DownloadValidationError:

@@ -1307,8 +1307,13 @@ class MSSeparator:
             batch_size = parse_batch_size(self.inference_params.get("batch_size"))
             if batch_size is None and self.config_path_given and os.path.isfile(self.config_path):
                 # The VR architecture and precision still come from the runtime.
-                inference = load_config(self.config_path).get("inference") or {}
-                batch_size = inference.get("batch_size")
+                vr_config = load_config(self.config_path)
+                if vr_config is not None and not isinstance(vr_config, dict):
+                    raise ValueError(f"VR configuration must be a mapping: {self.config_path}")
+                inference = (vr_config or {}).get("inference")
+                if inference is not None and not isinstance(inference, dict):
+                    raise ValueError(f"VR inference must be a mapping: {self.config_path}")
+                batch_size = (inference or {}).get("batch_size")
             instruments = [model_data["primary_stem"], model_data["secondary_stem"]]
             config = AttrDict(
                 {
@@ -1564,6 +1569,8 @@ class MSSeparator:
         # HTDemucs can emit silent stems with the full MLX backend in FP16.
         # Resolve the default only after merging YAML and explicit overrides.
         backend = config.inference.get("mps_model_backend")
+        if backend is not None and not isinstance(backend, str):
+            raise ValueError("mps_model_backend must be 'torch' or 'mlx_full'")
         if backend and backend.lower() == "mlx_full":
             config.inference["mps_model_backend"] = "mlx_full"
             if config.inference.get("mps_model_compute_dtype") is None:
