@@ -15,7 +15,10 @@ from time import time
 from tqdm import tqdm
 
 from .audio_io import downmix_to_stereo, list_audio_tracks, load_audio, save_audio
-from .utils import _resolve_use_amp, clear_mlx_cache, demix, get_model_from_config
+from .utils import (
+    _cpu_bf16_amp_enabled, _cpu_fp32_retry, _is_cpu_bf16_compatibility_error,
+    _resolve_use_amp, clear_mlx_cache, demix, get_model_from_config,
+)
 from .logger import get_separation_logger, set_log_level
 from .config import AttrDict, load_config
 from .inference_defaults import parse_batch_size, resolve_batch_size
@@ -311,7 +314,7 @@ def _select_device(device, device_ids, logger):
         return "cpu"
 
     if device == "cpu":
-        logger.warning("No hardware acceleration could be configured, running in CPU mode")
+        logger.debug("Selected CPU inference")
     return device
 
 
@@ -1109,6 +1112,9 @@ class MSSeparator:
         self.logger.info(f"Using device: {self.device}, device_ids: {self.device_ids}")
 
         self.model, self.config = self.load_model()
+        if torch.device(self.device).type == "cpu":
+            bf16_active = _cpu_bf16_amp_enabled(self.config, self.device)
+            self.logger.info(f"CPU BF16 AMP: {'enabled' if bf16_active else 'disabled'}")
 
         if self.config.inference.get("warmup", False) and torch.device(self.device).type != "cpu":
             self._warmup_model()
@@ -1964,8 +1970,24 @@ class MSSeparator:
 
         Notes:
             When output ``normalize=True``, the shared normalization gain is
-            computed only across the returned stems."""
-        return self._separate(mix, pbar=pbar, stems=stems, channel_layout=channel_layout)
+            computed only across the returned stems. If the installed Core
+            profile enables CPU BF16 autocast, a low-precision compatibility
+            error retries the entire input once in FP32. Other errors propagate."""
+        if not _cpu_bf16_amp_enabled(self.config, self.device):
+            return self._separate(mix, pbar=pbar, stems=stems, channel_layout=channel_layout)
+        try:
+            return self._separate(mix, pbar=pbar, stems=stems, channel_layout=channel_layout)
+        except (RuntimeError, NotImplementedError) as error:
+            if not _is_cpu_bf16_compatibility_error(error):
+                raise
+            self.logger.warning(f"CPU BF16 inference failed ({error}); retrying the entire input in FP32.")
+        # Leave the failed traceback and its intermediate tensors behind before
+        # recomputing the track. A new demix call creates new overlap buffers.
+        cache_model = getattr(self.model, "model_run", None) if self.model_type == "vr" else self.model
+        if isinstance(cache_model, torch.nn.Module):
+            clear_model_runtime_caches(cache_model)
+        with _cpu_fp32_retry():
+            return self._separate(mix, pbar=pbar, stems=stems, channel_layout=channel_layout)
 
     def _separate(self, mix, pbar, stems=None, channel_layout=None):
         """Internal separation implementation.

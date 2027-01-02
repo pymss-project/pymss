@@ -76,3 +76,26 @@ def test_mss_debug_log_prints_effective_amp():
     MSSeparator._log_model_config(separator, "bs_roformer", _config(training_use_amp=True, inference_use_amp=False))
 
     assert any("MSS model params: use_amp: False" in message for message in logger.debug_messages)
+
+
+def test_cpu_fp32_retry_is_thread_local(monkeypatch):
+    import torch
+    from concurrent.futures import ThreadPoolExecutor
+    from pymss import utils
+
+    monkeypatch.setattr(utils, "amp_supported", lambda device: True)
+    monkeypatch.setattr(utils, "autocast_dtype", lambda device: torch.bfloat16)
+
+    def active():
+        with utils._autocast("cpu", True):
+            try:
+                return torch.is_autocast_enabled("cpu")
+            except TypeError:
+                return torch.is_autocast_cpu_enabled()
+
+    assert active()
+    with utils._cpu_fp32_retry():
+        assert not active()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            assert pool.submit(active).result() is True
+    assert active()

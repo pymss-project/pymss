@@ -288,3 +288,132 @@ def test_real_roformer_auto_loading_preserves_channel_contract(tmp_path, model_c
             assert all(np.isfinite(result).all() for result in results.values())
             if input_channels <= 2:
                 np.testing.assert_allclose(results["vocals"] + results["other"], audio.T, atol=1e-6)
+
+
+def _mock_cpu_bf16(monkeypatch, enabled=True, dtype=torch.bfloat16):
+    from pymss import utils
+    monkeypatch.setattr(utils, "amp_supported", lambda device: enabled)
+    monkeypatch.setattr(utils, "autocast_dtype", lambda device: dtype)
+
+
+def _cpu_autocast_enabled():
+    try:
+        return torch.is_autocast_enabled("cpu")
+    except TypeError:  # torch 2.4
+        return torch.is_autocast_cpu_enabled()
+
+
+def test_cpu_bf16_retry_restarts_all_chunks_in_fp32(monkeypatch, caplog):
+    _mock_cpu_bf16(monkeypatch)
+    sep = make_separator(2)
+    sep.config.inference["use_amp"] = True
+    sep.config.inference["batch_size"] = 1
+    audio = channel_audio(2)
+    original = audio.copy()
+
+    class FailSecondChunk(ChannelModel):
+        def __init__(self):
+            super().__init__(2)
+            self.precisions = []
+            self.amp_calls = 0
+            self.clears = 0
+
+        def clear_runtime_cache(self):
+            self.clears += 1
+
+        def forward(self, x):
+            active = _cpu_autocast_enabled()
+            self.precisions.append(active)
+            if active:
+                self.amp_calls += 1
+                if self.amp_calls == 2:
+                    raise RuntimeError("BFloat16 kernel not implemented for this CPU")
+                # A distinct first partial result must never leak into retry.
+                return torch.stack((x * 2, x * 3), dim=1)
+            return super().forward(x)
+
+    sep.model = FailSecondChunk()
+    results = sep.separate(audio, pbar=False)
+    assert sep.model.precisions[:2] == [True, True]
+    assert all(not active for active in sep.model.precisions[2:])
+    assert len(sep.model.precisions) > 3
+    assert sep.model.clears == 1
+    np.testing.assert_array_equal(audio, original)
+    np.testing.assert_allclose(results["vocals"], audio.T * 0.25, atol=1e-6)
+    np.testing.assert_allclose(results["other"], audio.T * 0.75, atol=1e-6)
+    assert "retrying the entire input in FP32" in caplog.text
+    assert sep.config.inference["use_amp"] is True
+    # A later separation can use BF16 again; no process/thread state leaked.
+    from pymss.utils import _autocast
+    with _autocast("cpu", True):
+        assert _cpu_autocast_enabled()
+
+
+@pytest.mark.parametrize("device,dtype,enabled,use_amp,error", [
+    ("cpu", torch.bfloat16, True, True, RuntimeError("shape mismatch")),
+    ("cpu", torch.bfloat16, True, True, RuntimeError("BFloat16 out of memory")),
+    ("cpu", torch.bfloat16, True, True, ValueError("BF16 not supported")),
+    ("cpu", torch.bfloat16, False, True, RuntimeError("BF16 not supported")),
+    ("cpu", torch.float16, True, True, RuntimeError("BF16 not supported")),  # legacy Core
+    ("cpu", torch.bfloat16, True, False, RuntimeError("BF16 not supported")),
+    ("cuda", torch.bfloat16, True, True, RuntimeError("BF16 not supported")),
+])
+def test_cpu_bf16_retry_does_not_catch_other_errors(monkeypatch, device, dtype, enabled, use_amp, error):
+    _mock_cpu_bf16(monkeypatch, enabled, dtype)
+    sep = make_separator(2)
+    sep.device = device
+    sep.config.inference["use_amp"] = use_amp
+    calls = []
+    def fail(*args, **kwargs):
+        calls.append(1)
+        raise error
+    monkeypatch.setattr(sep, "_separate", fail)
+    with pytest.raises(type(error)) as caught:
+        sep.separate(channel_audio(2), pbar=False)
+    assert caught.value is error
+    assert len(calls) == 1
+
+
+def test_cpu_bf16_retry_propagates_second_failure_and_restores_amp(monkeypatch):
+    _mock_cpu_bf16(monkeypatch)
+    sep = make_separator(2)
+    sep.config.inference["use_amp"] = True
+    first = RuntimeError("BFloat16 not implemented")
+    second = RuntimeError("FP32 failed independently")
+    errors = iter((first, second))
+    monkeypatch.setattr(sep, "_separate", lambda *args, **kwargs: (_ for _ in ()).throw(next(errors)))
+    with pytest.raises(RuntimeError) as caught:
+        sep.separate(channel_audio(2), pbar=False)
+    assert caught.value is second
+    from pymss.utils import _autocast
+    with _autocast("cpu", True):
+        assert _cpu_autocast_enabled()
+
+
+def test_unsupported_cpu_training_amp_stays_fp32(monkeypatch):
+    _mock_cpu_bf16(monkeypatch, enabled=False)
+    sep = make_separator(2)
+    sep.config.training["use_amp"] = True
+    class CheckFP32(ChannelModel):
+        def forward(self, audio):
+            assert not _cpu_autocast_enabled()
+            return super().forward(audio)
+    sep.model = CheckFP32(2)
+    outputs = sep.separate(channel_audio(2), pbar=False)
+    assert np.isfinite(outputs["vocals"]).all()
+
+
+
+def test_supported_cpu_inherits_model_amp_in_auto_mode(monkeypatch):
+    _mock_cpu_bf16(monkeypatch, enabled=True)
+    sep = make_separator(2)
+    sep.config.training["use_amp"] = True
+
+    class CheckBF16(ChannelModel):
+        def forward(self, audio):
+            assert _cpu_autocast_enabled()
+            return super().forward(audio)
+
+    sep.model = CheckBF16(2)
+    outputs = sep.separate(channel_audio(2), pbar=False)
+    assert np.isfinite(outputs["vocals"]).all()
