@@ -49,7 +49,7 @@
 | **Iluvatar** | CoreX SDK | `iluvatar` | `2.4.1` / `2.7.1` | CUDA-compatible stack ([Guide](./docs/cn-gpu.md)) |
 | **MetaX** | MACA | `metax` | `2.6 – 2.8` | CUDA-compatible stack ([Guide](./docs/cn-gpu.md)) |
 | **Enflame** | TopsRider (`torch_gcu`) | `enflame` / `gcu` | `2.6 – 2.10` | Private `gcu` device ([Guide](./docs/cn-gpu.md)) |
-| **Hygon** | DCU (DTK / DAS) | `hygon` | `2.4.1` | HIP / CUDA-compatible stack ([Guide](./docs/cn-gpu.md)) |
+| **Hygon** | DCU (DTK / DAS) | `hygon` | `2.4.1` tested; `2.9.0` FFT-tested | HIP / CUDA-compatible stack; full-model compatibility on 2.9.0 not yet verified ([Guide](./docs/cn-gpu.md)) |
 | **Cambricon** | MLU (`torch_mlu`) | `mlu` | `2.4` | Private `mlu` device ([Guide](./docs/cn-gpu.md)) |
 | **CPU** | PyTorch CPU | `cpu` | `≥ 2.4` | Universal fallback |
 
