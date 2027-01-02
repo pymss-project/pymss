@@ -169,11 +169,13 @@ separator.process_folder("song.wav")
 
 想控制模型输入端的旧标准化行为时，用 `standardize`。想让输出音轨统一做峰值音量归一化时，用 `normalize`。
 
+批次控制单个文件内的 chunk/patch 数，不控制文件并发数。[#58](https://github.com/pymss-project/pymss/pull/58) 统一默认值和校验方式，推理前拒绝零、负数、非整数和布尔值。注册模型和工作流的继承规则见[模型兼容性说明](./models-and-benchmarks.md#inference-batch-size)。
+
 ### 常见 MSS 参数
 
 | Key | 类型 | 说明 |
 | --- | --- | --- |
-| `batch_size` | int \| `None` | 同时处理的 chunk 数。较大的值可能提升吞吐，但会占用更多显存/内存。 |
+| `batch_size` | int \| `None` | 同时处理的 chunk 数。包含 #58 的版本中，`None` 继承模型设置，最终默认值为 `1`；显式设置必须为正整数。较大的值可能提升吞吐，但会占用更多显存/内存。 |
 | `overlap_size` | int \| `None` | MSS overlap 大小，具体单位跟模型实现有关。更大的 overlap 可能减少边界问题，但计算量更高。 |
 | `chunk_size` | int \| `None` | 音频 chunk 大小覆盖。更大的 chunk 可能带来更好的连续性，但需要更多内存。 |
 | `stem_batch_size` | int \| `None` | 在 `process_folder()` 中把输出音轨分批处理，用于降低峰值内存。`0` 或缺失表示不分批。输出 `normalize=True` 时会忽略该参数，因为联动归一化需要把所有保存音轨放在一起计算。 |
@@ -185,7 +187,7 @@ separator.process_folder("song.wav")
 | `mps_attention_backend` | str \| `None` | 支持的 Apple MPS attention 后端。 |
 | `mps_mlx_min_tokens` | int \| `None` | MPS/MLX attention 路径使用的最小 token 阈值。 |
 | `mps_model_backend` | str \| `None` | 支持的 Apple Silicon 模型执行后端覆盖。 |
-| `mps_model_compute_dtype` | str \| `None` | 支持的 Apple Silicon 模型执行 dtype，例如 `float16`。 |
+| `mps_model_compute_dtype` | str \| `None` | Apple Silicon 计算精度。包含 #58 的版本中，全 MLX 后端对 HTDemucs 默认使用 `float32`，其他支持的模型默认 `float16`，显式设置优先。 |
 | `use_amp` | bool | 在支持的模型/运行路径中启用自动混合精度。 |
 | `fuse_conv_bn` | bool | 在支持的模型/运行路径中融合 convolution 和 batch normalization。 |
 | `use_channels_last` | bool | 在支持的模型/运行路径中使用 channels-last 内存格式。 |
@@ -199,7 +201,7 @@ VR 模型不使用 MSS YAML 配置。pymss 会在内部构建 VR 运行配置，
 
 | Key | 类型 | 说明 |
 | --- | --- | --- |
-| `batch_size` | int | VR batch size。 |
+| `batch_size` | int \| `None` | VR 批次大小；包含 #58 的版本中最终默认值为 `1`，显式设置必须为正整数。 |
 | `window_size` | int | VR window size。 |
 | `aggression` | int | VR 后端使用的分离强度。 |
 | `enable_tta` | bool | 在支持时启用 VR TTA。 |
