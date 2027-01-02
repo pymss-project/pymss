@@ -102,7 +102,7 @@ with MSSeparator.from_model_name(
     separator.process_folder("path/to/input_file_or_folder")
 ```
 
-- `--device auto` selects Apple Silicon with the full MLX backend (`float16` compute) automatically.
+- On Apple Silicon, `--device auto` selects the full MLX backend where supported. In versions containing [#58](https://github.com/pymss-project/pymss/pull/58), HTDemucs defaults to `float32` to avoid silent stems; other supported full-MLX models default to `float16`. An explicit YAML or caller dtype takes precedence.
 - Use `--device mlx` to force MLX, or `--device mps` to force PyTorch MPS.
 - If MLX is unavailable or a non-VR model backend fails (for example, BS PolarFormer with `use_pope: true`), pymss records `_pymss_mlx_full_backend_error` and falls back to PyTorch MPS.
 - Advanced users can override `mps_model_backend` and `mps_model_compute_dtype` via `inference_params`.
@@ -127,12 +127,7 @@ pip install pymss
 
 pymss supports **Moore Threads MUSA**, **Biren BIRENSUPA**, **Iluvatar CoreX**, **MetaX MACA**, **Enflame GCU**, **Hygon DCU**, and **Cambricon MLU** on vendor PyTorch builds **≥ 2.4**.
 
-Always install pymss with `--no-deps` so PyPI does not overwrite the vendor PyTorch build:
-
-```sh
-pip install --no-deps torch==<vendor build>
-pip install --no-deps pymss
-```
+Install the vendor PyTorch build and its runtime first (or use a vendor image). With `--no-deps`, install the exact Core version required by pymss plus its other non-Torch dependencies, as shown in [the Chinese accelerator installation guide](./cn-gpu.md#安装). Do not replace the vendor torch build with a generic wheel.
 
 See [docs/cn-gpu.md](./cn-gpu.md) for the complete support matrix, vendor SDK caveats, verified 11-architecture test results, capability flags, and bring-up checklist.
 
@@ -142,8 +137,9 @@ See [docs/cn-gpu.md](./cn-gpu.md) for the complete support matrix, vendor SDK ca
 
 pymss supports Google TPUs via **`torch_tpu`** (the official PyTorch TPU backend, not `torch_xla`), requiring **Python 3.13+** and **PyTorch 2.11 – 2.15**:
 
+Follow the [TPU installation guide](./tpu.md#安装) for version-matched dependencies while preserving the preinstalled torch build. Then run:
+
 ```sh
-pip install --no-deps pymss
 pymss infer bs_roformer_voc_hyperacev2 -i input.wav --device tpu -o out/
 ```
 
