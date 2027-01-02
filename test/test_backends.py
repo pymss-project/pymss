@@ -57,7 +57,9 @@ def test_install_recurrent_fallback_patches_on_ascend():
     assert install_recurrent_fallback("npu:0") is True
 
 
-def test_amp_not_reported_for_cpu():
+def test_cpu_amp_can_be_explicitly_disabled(monkeypatch):
+    monkeypatch.setenv("PYMSS_AMP", "0")
+    clear_device_cache()
     assert amp_supported("cpu") is False
 
 

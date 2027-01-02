@@ -390,7 +390,7 @@ def test_cpu_bf16_retry_propagates_second_failure_and_restores_amp(monkeypatch):
         assert _cpu_autocast_enabled()
 
 
-def test_cpu_default_training_amp_stays_fp32(monkeypatch):
+def test_unsupported_cpu_training_amp_stays_fp32(monkeypatch):
     _mock_cpu_bf16(monkeypatch, enabled=False)
     sep = make_separator(2)
     sep.config.training["use_amp"] = True
@@ -399,5 +399,21 @@ def test_cpu_default_training_amp_stays_fp32(monkeypatch):
             assert not _cpu_autocast_enabled()
             return super().forward(audio)
     sep.model = CheckFP32(2)
+    outputs = sep.separate(channel_audio(2), pbar=False)
+    assert np.isfinite(outputs["vocals"]).all()
+
+
+
+def test_supported_cpu_inherits_model_amp_in_auto_mode(monkeypatch):
+    _mock_cpu_bf16(monkeypatch, enabled=True)
+    sep = make_separator(2)
+    sep.config.training["use_amp"] = True
+
+    class CheckBF16(ChannelModel):
+        def forward(self, audio):
+            assert _cpu_autocast_enabled()
+            return super().forward(audio)
+
+    sep.model = CheckBF16(2)
     outputs = sep.separate(channel_audio(2), pbar=False)
     assert np.isfinite(outputs["vocals"]).all()

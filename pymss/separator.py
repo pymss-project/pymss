@@ -314,7 +314,7 @@ def _select_device(device, device_ids, logger):
         return "cpu"
 
     if device == "cpu":
-        logger.warning("No hardware acceleration could be configured, running in CPU mode")
+        logger.debug("Selected CPU inference")
     return device
 
 
@@ -1112,6 +1112,9 @@ class MSSeparator:
         self.logger.info(f"Using device: {self.device}, device_ids: {self.device_ids}")
 
         self.model, self.config = self.load_model()
+        if torch.device(self.device).type == "cpu":
+            bf16_active = _cpu_bf16_amp_enabled(self.config, self.device)
+            self.logger.info(f"CPU BF16 AMP: {'enabled' if bf16_active else 'disabled'}")
 
         if self.config.inference.get("warmup", False) and torch.device(self.device).type != "cpu":
             self._warmup_model()
