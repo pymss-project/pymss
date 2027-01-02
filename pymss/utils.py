@@ -1,4 +1,5 @@
 from contextlib import contextmanager, nullcontext
+from contextvars import ContextVar
 
 import numpy as np
 import torch
@@ -301,6 +302,48 @@ def _fit_tensor_length(x, length):
     return x
 
 
+# A failed CPU BF16 attempt may be retried in FP32 without mutating a
+# shared separator config, vendor profile, or another request's AMP policy.
+_CPU_FP32_RETRY = ContextVar("pymss_cpu_fp32_retry", default=False)
+
+
+@contextmanager
+def _cpu_fp32_retry():
+    token = _CPU_FP32_RETRY.set(True)
+    try:
+        with torch.amp.autocast("cpu", enabled=False):
+            yield
+    finally:
+        _CPU_FP32_RETRY.reset(token)
+
+
+def _cpu_bf16_amp_enabled(config, device):
+    return (
+        torch.device(device).type == "cpu"
+        and _resolve_use_amp(config, device)
+        and autocast_dtype(device) is torch.bfloat16
+    )
+
+
+def _is_cpu_bf16_compatibility_error(error):
+    """Retry known precision-related operator failures, not unrelated errors or OOM."""
+    if isinstance(error, getattr(torch, "OutOfMemoryError", ())):
+        return False
+    message = str(error).lower()
+    if any(word in message for word in ("out of memory", "cannot allocate memory", "can't allocate memory", "not enough memory", "memory allocation")):
+        return False
+    if "could not create a primitive descriptor" in message:
+        return True
+    return (
+        ("bfloat16" in message or "bf16" in message)
+        and any(word in message for word in (
+            "not implemented", "not support", "unsupported", "expected scalar type",
+            "expected dtype", "same dtype", "type mismatch", "input type",
+            "bias type", "must have the same type", "mat1 and mat2",
+        ))
+    )
+
+
 def _autocast(device, enabled):
     """Implement the autocast helper.
 
@@ -311,7 +354,7 @@ def _autocast(device, enabled):
     Returns:
         Any: Computed result."""
     device_type = torch.device(device).type
-    if not enabled or not amp_supported(device):
+    if not enabled or (device_type == "cpu" and _CPU_FP32_RETRY.get()) or not amp_supported(device):
         return nullcontext()
     try:
         context = torch.amp.autocast(device_type, dtype=autocast_dtype(device_type))
