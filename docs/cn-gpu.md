@@ -13,54 +13,62 @@ pymss 的模型全部是纯 PyTorch 算子（`torch.stft` / `torch.fft` / `nn.*`
 | 厂商 | 厂商软件栈 | 适配 torch | `--device` | torch 来源 | 已知限制 |
 |---|---|---|---|---|---|
 | 壁仞 Biren | BIRENSUPA / BRPyTorch | 2.4 – 2.8 | `biren`（或 `supa`） | `torch_br` + `torch 2.x+br` | 老版本 SUPA 把设备暴露为 `cuda`，新版本为 `supa`；**实测 BIREN106M + torch-br 1.7.0.20700（torch 2.7.0+cpu，31.75 GiB）**：`stft(return_complex=True)` 报不支持 → 走 `torch.fft` 组合（频谱 2.3e-05 / 波形 1.2e-06）；`hann_window(device=supa)` 崩 → 必须 CPU 建窗再搬；**融合 `_VF.lstm` 数值错误**（0.18–0.47，手写 cell 才对 2e-06）→ 所有 RNN 回退 CPU；**无 fp16**（br10x matmul 只吃 bf16/fp32/s8/u8）→ autocast 用 bf16 |
-| 天数智芯 Iluvatar | CoreX SDK 4.4 | **2.7.1** | `iluvatar` | `torch 2.7.1+corex.4.4.0` | 冒充 `cuda`；FFT 走原生路径，若报错用 `PYMSS_FFT_FALLBACK=1` |
+| 天数智芯 Iluvatar | CoreX SDK 4.4 | **2.7.1** | `iluvatar` | `torch 2.7.1+corex.4.4.0` | 冒充 `cuda`；低精度 FFT 需由 shim 提升至 FP32，若仍报错可尝试 `PYMSS_FFT_FALLBACK=1` |
 | 沐曦 MetaX | MACA 3.x | 2.6 – 2.8 | `metax` | `torch 2.x+metax` | 冒充 `cuda` |
 | 燧原 Enflame | TopsRider 3.5 – 3.7 | 2.6 – 2.10 | `enflame`（或 `gcu`） | `torch_gcu` | 私有 device type `gcu`；`transfer_to_gcu` 可让 CUDA 代码直接跑 |
-| 海光 Hygon DCU | DTK 25.04.x + DAS | **2.4.1** | `hygon` | `torch 2.4.1+das.opt1.dtk25041` | 冒充 `cuda`（HIP）；**官方适配版最高 2.4.1** |
+| 海光 Hygon DCU | DTK 25.04.x / 26.04 + DAS | **2.4.1**；2.9.0（FFT 算子验证） | `hygon` | 已测厂商构建：`torch 2.4.1+das.opt1.dtk25041`；BW1000 `torch 2.9.0` | 冒充 `cuda`（HIP）；DTK 26.04 / torch 2.9.0 已完成 BW1000 FFT 算子验证，尚未确认完整模型兼容性（[Core #28](https://github.com/pymss-project/pymss-core/issues/28)） |
 | 寒武纪 Cambricon MLU | torch_mlu（分支到 `pt2.4.0`） | **2.4** | `mlu` | `torch_mlu` | 私有 device type `mlu`；wheel 不公开分发 |
 | 华为昇腾 Ascend | CANN + torch_npu | 2.7.1+ | `npu` | `torch_npu` | 已在基线实现：STFT 走 `torch.fft` 组合、LSTM/GRU 走 CPU 回退 |
 | 摩尔线程 Moore Threads | MUSA SDK 4.3.0.CC2.1 | **2.7.1** | `musa`（或 `moore`） | `torch_musa`（**需源码自编，无官方 wheel**） | 私有 device type `musa`；**春晓架构（S70/S80/S3000）能跑的最高组合就是 torch_musa 2.7.1 + SDK 4.3.0 + 驱动 3.3.0**，再高装不上；原生 FFT / 复数乘除 / 复数 cat·fill / GRU / MHA 都可用，仅剩复数 `scatter_add_`·`index_add_`、复数 reflect pad 无内核；fp16 融合 conv 崩、bf16 不可用 → 保持 FP32；flash SDPA 受 `mp ≥ 2.2` 门槛限制 |
 | NVIDIA / AMD ROCm | 官方 wheel | 2.4 – 2.10 | `cuda` / `rocm` | PyPI / rocm 索引 | — |
 | Apple Silicon | MLX / MPS | 2.4+ | `mps` / `mlx` | PyPI | 用 MLX 全模型后端 |
 
-> 结论：**`torch>=2.4` 是能覆盖全部 8 家的唯一下限**。海光、寒武纪停留在 2.4，天数/英伟达/摩尔线程在 2.7.1，其余在 2.6~2.10 区间。摩尔线程是唯一**必须** 2.7.1 的（更低版本缺算子，更高版本春晓架构装不上）。
+> 结论：**`torch>=2.4` 是当前项目的依赖下限**。海光 DTK 25.04 和寒武纪的已测环境使用 2.4 系列；海光 BW1000 还完成了 torch 2.9.0 的 FFT 算子验证。各厂商版本应以实际硬件、SDK 和已验证环境为准，不能将这些示例视为厂商最高支持版本。摩尔线程春晓架构当前已测组合为 torch_musa 2.7.1。
 
 ## 安装
 
-厂商适配版 torch 必须**先装**，且不要被 PyPI 公版覆盖：
+厂商适配版 torch 及配套 SDK 插件必须**先装**，且不要被 PyPI 公版覆盖。优先使用厂商官方镜像或安装指南；如果已预装 torch，不要再次安装通用 torch。
+
+`--no-deps` 会跳过 Core 和其他必需依赖。以下是 **PyMSS 2.6.0 / Core 0.1.20** 的安装示例（Python 3.11+，厂商 torch 已安装）：
 
 ```sh
-# 举例：天数智芯（corex）
-pip install torch==2.7.1+corex.4.4.0 --no-deps        # 用厂商提供的 whl 或官方镜像
-pip install --no-deps pymss                          # 只装 pymss，避免依赖解析拉公版 torch
-
-# 举例：海光 DCU
-pip install torch==2.4.1+das.opt1.dtk25041 --no-deps
-pip install --no-deps pymss
+pip install --no-deps "pymss==2.6.0" "pymss-core==0.1.20"
+pip install "av>=14" "librosa>=0.10.2" "numpy>=1.26" "packaging>=24.0" "pyyaml>=6.0.1" "tqdm>=4.60"
+pip check
 ```
 
-在带厂商 SDK 的官方镜像里通常已经预装好 torch，直接：
-
-```sh
-pip install --no-deps pymss
-```
+安装其他版本时，按对应版本 `pyproject.toml` 中的 Core 精确版本与依赖列表调整。需要 HTTP Server 时再安装 `fastapi>=0.115` 和 `uvicorn[standard]>=0.30`。若 `pip check` 报厂商栈冲突，按兼容矩阵处理，不要盲目升级 torch。
 
 ## 使用
 
 ```sh
-pymss infer --model <name> --input mix.wav --device iluvatar   # 天数
-pymss infer --model <name> --input mix.wav --device biren      # 壁仞
-pymss infer --model <name> --input mix.wav --device hygon      # 海光
-pymss infer --model <name> --input mix.wav --device gcu        # 燧原
-pymss infer --model <name> --input mix.wav --device mlu        # 寒武纪
-pymss infer --model <name> --input mix.wav --device musa       # 摩尔线程
+pymss infer bs_roformer_voc_hyperacev2 --input mix.wav --device iluvatar   # 天数
+pymss infer bs_roformer_voc_hyperacev2 --input mix.wav --device biren      # 壁仞
+pymss infer bs_roformer_voc_hyperacev2 --input mix.wav --device hygon      # 海光
+pymss infer bs_roformer_voc_hyperacev2 --input mix.wav --device gcu        # 燧原
+pymss infer bs_roformer_voc_hyperacev2 --input mix.wav --device mlu        # 寒武纪
+pymss infer bs_roformer_voc_hyperacev2 --input mix.wav --device musa       # 摩尔线程
 ```
 
-`--device auto` 的探测顺序：CUDA/ROCm → Ascend NPU → GCU → MLU → SUPA → MUSA → MPS → CPU。
+`--device auto` 的探测顺序：CUDA/ROCm → Intel XPU → Ascend NPU → GCU → MLU → SUPA → MUSA → Google TPU → MPS（auto 优先 MLX）→ CPU。
 若某个厂商后端在 `torch.cuda.get_device_name()` 里返回的字符串无法识别，可用环境变量强制指定：
 
 ```sh
-PYMSS_DEVICE_BACKEND=iluvatar pymss infer --device auto ...
+PYMSS_DEVICE_BACKEND=iluvatar pymss infer bs_roformer_voc_hyperacev2 -i mix.wav -o results --device iluvatar
+```
+
+### CUDA 兼容设备与 Core 0.1.21
+
+Core 0.1.21（[发布说明](https://github.com/pymss-project/pymss-core/releases/tag/v0.1.21)）修复了海光 `K500SM_AI` 与 `BW` 设备名识别，以及 CUDA 设备能力按索引探测与缓存隔离。准备 CUDA 别名不再改变已选 CUDA 设备；SUPA 专用补丁仅在 SUPA 路径安装。
+
+当前 PyMSS 2.6.0 仍固定依赖 Core 0.1.20。天数、沐曦、海光建议明确使用厂商别名，以准备低精度 FFT 兼容补丁；[PyMSS #57](https://github.com/pymss-project/pymss/pull/57) 仍待合并与真实 MR-V100 复测，不能把 `auto` / `cuda` 的补丁准备修复视为已发布。不要强行覆盖 PyMSS 声明的 Core 版本。
+
+在 Core 0.1.21 中可按索引探测指定 GPU 的能力档案，而不切换当前设备：
+
+```python
+from pymss_core.device import device_profile
+
+print(device_profile("cuda:1"))  # 确保设备 1 存在
 ```
 
 ## 调试开关
@@ -418,7 +426,7 @@ python -c "from pymss.backends import device_profile; print(device_profile('<ali
 pytest -q test/ -x -k "not live and not server"
 
 # 4. 真实分离 smoke（10 秒音频）
-pymss infer --model <name> --input test.wav --device <alias>
+pymss infer bs_roformer_voc_hyperacev2 --input test.wav --device iluvatar  # 按实际厂商替换 iluvatar
 ```
 
 ## 设计说明

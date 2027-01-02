@@ -49,7 +49,7 @@
 | **Iluvatar** | CoreX SDK | `iluvatar` | `2.4.1` / `2.7.1` | CUDA-compatible stack ([Guide](./docs/cn-gpu.md)) |
 | **MetaX** | MACA | `metax` | `2.6 – 2.8` | CUDA-compatible stack ([Guide](./docs/cn-gpu.md)) |
 | **Enflame** | TopsRider (`torch_gcu`) | `enflame` / `gcu` | `2.6 – 2.10` | Private `gcu` device ([Guide](./docs/cn-gpu.md)) |
-| **Hygon** | DCU (DTK / DAS) | `hygon` | `2.4.1` | HIP / CUDA-compatible stack ([Guide](./docs/cn-gpu.md)) |
+| **Hygon** | DCU (DTK / DAS) | `hygon` | `2.4.1` tested; `2.9.0` FFT-tested | HIP / CUDA-compatible stack; full-model compatibility on 2.9.0 not yet verified ([Guide](./docs/cn-gpu.md)) |
 | **Cambricon** | MLU (`torch_mlu`) | `mlu` | `2.4` | Private `mlu` device ([Guide](./docs/cn-gpu.md)) |
 | **CPU** | PyTorch CPU | `cpu` | `≥ 2.4` | Universal fallback |
 
@@ -105,14 +105,20 @@ pip install pymss
 
 **Chinese Accelerators** (Biren / Iluvatar / MetaX / Enflame / Hygon / Cambricon / Moore Threads — never let PyPI overwrite vendor torch)
 ```sh
-pip install --no-deps torch==<vendor-build>
-pip install --no-deps pymss
+# Install the vendor runtime first (prefer an official image).
+pip install --no-deps "pymss==2.6.0" "pymss-core==0.1.20"
+pip install "av>=14" "librosa>=0.10.2" "numpy>=1.26" "packaging>=24.0" "pyyaml>=6.0.1" "tqdm>=4.60"
+pip check
 ```
 
 **Google TPU** (`torch_tpu` preinstalled in Colab / TPU VM images; Python 3.13+, torch 2.11–2.15)
 ```sh
-pip install --no-deps pymss
+pip install --no-deps "pymss==2.6.0" "pymss-core==0.1.20"
+pip install "av>=14" "librosa>=0.10.2" "numpy>=1.26" "packaging>=24.0" "pyyaml>=6.0.1" "tqdm>=4.60"
+pip check
 ```
+
+The `--no-deps` examples above target PyMSS 2.6.0 (Core 0.1.20). For other versions, match the corresponding `pyproject.toml`; install server extras separately if needed. Preserve the vendor torch build.
 
 Full setup instructions, attention backends, and caveats: [docs/accelerators.md](./docs/accelerators.md) · [docs/cn-gpu.md](./docs/cn-gpu.md) · [docs/tpu.md](./docs/tpu.md).
 
@@ -132,7 +138,7 @@ pymss infer bs_roformer_voc_hyperacev2 \
   -o results \
   --save-as-folder \
   --device auto \
-  --format wav     # wav | flac | mp3 | m4a | aac | opus | vorbis | ogg
+  --format wav     # wav | flac | mp3 | m4a
 ```
 
 Switch download mirror or model cache directory, or register local weights for reuse by name:
@@ -148,6 +154,14 @@ pymss infer my_bs -i song.wav -o results
 pymss list --user-only
 pymss unregister my_bs
 ```
+
+On versions containing [#58](https://github.com/pymss-project/pymss/pull/58), update an existing official model configuration without fetching weights again:
+
+```sh
+pymss sync-config bs_roformer_voc_hyperacev2 --model-dir /path/to/models
+```
+
+Stop tasks using the model first. The command only replaces recognized older official YAML and preserves local edits and registered-model configurations. See [model compatibility](./docs/models-and-benchmarks.md#inference-batch-size).
 
 > Running from a source checkout without installing? Replace `pymss` with `python -m pymss.cli`.
 
@@ -223,7 +237,7 @@ Plugins live in `~/.pymss/plugins/` (`PYMSS_PLUGINS_DIR`). Write your own operat
 pymss infer mel_band_roformer_duality_kara2_student -i song.wav -o results --device auto
 ```
 
-This model requires `pymss-core` 0.1.20. Keep the `mel_band_roformer` model type. The YAML enables pooling and a secondary vocal mask in `MelBandRoformer`. The four outputs are all vocals (`vocals`), backing vocals (`backing`), lead vocals (`lead`), and accompaniment (`instrumental`). When remixing, use either `vocals` or the two individual vocal tracks to avoid doubling the vocals.
+Support for this model was introduced in `pymss-core` 0.1.20. Use the Core version pinned by your installed pymss release. Keep the `mel_band_roformer` model type. The YAML enables pooling and a secondary vocal mask in `MelBandRoformer`. The four outputs are all vocals (`vocals`), backing vocals (`backing`), lead vocals (`lead`), and accompaniment (`instrumental`). When remixing, use either `vocals` or the two individual vocal tracks to avoid doubling the vocals.
 
 On Apple Silicon, `--device auto` prefers native MLX. Use `--device mlx` to request MLX explicitly or `--device mps` for PyTorch MPS. CPU inference is also supported.
 
