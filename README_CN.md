@@ -49,7 +49,7 @@
 | **天数智芯** | CoreX SDK | `iluvatar` | `2.4.1` / `2.7.1` | 兼容 CUDA 接口栈（[详情](./docs/cn-gpu.md)） |
 | **沐曦** | MACA | `metax` | `2.6 – 2.8` | 兼容 CUDA 接口栈（[详情](./docs/cn-gpu.md)） |
 | **燧原** | TopsRider（`torch_gcu`） | `enflame` / `gcu` | `2.6 – 2.10` | 私有 `gcu` 设备（[详情](./docs/cn-gpu.md)） |
-| **海光** | DCU（DTK / DAS） | `hygon` | `2.4.1` | HIP / CUDA 兼容栈（[详情](./docs/cn-gpu.md)） |
+| **海光** | DCU（DTK / DAS） | `hygon` | 已测 `2.4.1`；`2.9.0` FFT 已验证 | HIP / CUDA 兼容栈；2.9.0 完整模型兼容性尚未验证（[详情](./docs/cn-gpu.md)） |
 | **寒武纪** | MLU（`torch_mlu`） | `mlu` | `2.4` | 私有 `mlu` 设备（[详情](./docs/cn-gpu.md)） |
 | **CPU** | PyTorch CPU | `cpu` | `≥ 2.4` | 通用回退 |
 
