@@ -105,14 +105,20 @@ pip install pymss
 
 **国产 GPU**（壁仞 / 天数 / 沐曦 / 燧原 / 海光 / 寒武纪 / 摩尔线程 —— 务必带 `--no-deps`，避免 PyPI 覆盖厂商版 torch）
 ```sh
-pip install --no-deps torch==<厂商构建版本>
-pip install --no-deps pymss
+# 先安装厂商运行时（优先使用官方镜像）。
+pip install --no-deps "pymss==2.6.0" "pymss-core==0.1.20"
+pip install "av>=14" "librosa>=0.10.2" "numpy>=1.26" "packaging>=24.0" "pyyaml>=6.0.1" "tqdm>=4.60"
+pip check
 ```
 
 **Google TPU**（Colab / TPU VM 镜像已自带 `torch_tpu`，需 Python 3.13+、torch 2.11–2.15）
 ```sh
-pip install --no-deps pymss
+pip install --no-deps "pymss==2.6.0" "pymss-core==0.1.20"
+pip install "av>=14" "librosa>=0.10.2" "numpy>=1.26" "packaging>=24.0" "pyyaml>=6.0.1" "tqdm>=4.60"
+pip check
 ```
+
+以上 `--no-deps` 示例针对 PyMSS 2.6.0（Core 0.1.20）。其他版本按对应 `pyproject.toml` 调整；如需 Server 另装可选依赖，保持厂商 torch 不变。
 
 各平台完整配置说明、Attention 后端与注意事项见：[docs/accelerators.md](./docs/accelerators.md) · [docs/cn-gpu.md](./docs/cn-gpu.md) · [docs/tpu.md](./docs/tpu.md)。
 
@@ -132,7 +138,7 @@ pymss infer bs_roformer_voc_hyperacev2 \
   -o results \
   --save-as-folder \
   --device auto \
-  --format wav     # wav | flac | mp3 | m4a | aac | opus | vorbis | ogg
+  --format wav     # wav | flac | mp3 | m4a
 ```
 
 切换下载源、指定模型目录，或注册本地自定义模型以便按名称复用：
@@ -148,6 +154,14 @@ pymss infer my_bs -i song.wav -o results
 pymss list --user-only
 pymss unregister my_bs
 ```
+
+包含 [#58](https://github.com/pymss-project/pymss/pull/58) 的版本支持单独更新已下载的官方模型配置，无需重新下载权重：
+
+```sh
+pymss sync-config bs_roformer_voc_hyperacev2 --model-dir /path/to/models
+```
+
+先停止使用该模型的任务。该命令仅替换已识别的旧版官方 YAML，保留本地修改和注册模型配置。详见[模型兼容性说明](./docs/models-and-benchmarks.md#inference-batch-size)。
 
 > 若从源码目录直接运行而未安装包，可用 `python -m pymss.cli` 代替 `pymss`。
 
@@ -223,7 +237,7 @@ pymss uninstall pymss.loudnorm
 pymss infer mel_band_roformer_duality_kara2_student -i song.wav -o results --device auto
 ```
 
-此模型需要 `pymss-core` 0.1.20。保留 `mel_band_roformer` 类型即可，core 会根据 YAML 在 `MelBandRoformer` 中启用池化和二级人声掩码。输出包括总人声 `vocals`、和声 `backing`、主唱 `lead` 和伴奏 `instrumental`。总人声已包含主唱和和声，混音时请避免重复叠加。
+此模型从 `pymss-core` 0.1.20 起受支持。请使用当前 pymss 发行版要求的 Core 版本。保留 `mel_band_roformer` 类型即可，core 会根据 YAML 在 `MelBandRoformer` 中启用池化和二级人声掩码。输出包括总人声 `vocals`、和声 `backing`、主唱 `lead` 和伴奏 `instrumental`。总人声已包含主唱和和声，混音时请避免重复叠加。
 
 在 Apple Silicon 上，`--device auto` 优先使用原生 MLX。可用 `--device mlx` 显式选择 MLX，或用 `--device mps` 选择 PyTorch MPS。也支持 CPU 推理。
 
