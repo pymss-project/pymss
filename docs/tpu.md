@@ -23,8 +23,12 @@ TPU 与国产卡是两类完全不同的适配工作。国产卡要补的是**�
 ```sh
 # Colab / 官方 VM 镜像里 torch_tpu 与 libtpu 已自带，不需要装
 python -c "import torch_tpu, torch; print(torch.accelerator.device_count())"
-pip install --no-deps pymss
+pip install --no-deps "pymss==2.6.0" "pymss-core==0.1.20"
+pip install "av>=14" "librosa>=0.10.2" "numpy>=1.26" "packaging>=24.0" "pyyaml>=6.0.1" "tqdm>=4.60"
+pip check
 ```
+
+以上示例针对 PyMSS 2.6.0（Core 0.1.20），其他版本按对应 `pyproject.toml` 调整依赖，避免 `--no-deps` 漏装 Core。
 
 注意：`torch_tpu` 自带一份 `torch`（实测 `2.14.1+cpu`），**不要**再 `pip install torch`，
 否则会把 XLA 桥接层换掉。
@@ -32,13 +36,12 @@ pip install --no-deps pymss
 ## 使用
 
 ```sh
-pymss separate input.wav --device tpu -o out/
+pymss infer bs_roformer_voc_hyperacev2 -i input.wav --device tpu -o out/
 ```
 
-`--device auto` 在 TPU 机器上也会选到 `tpu:0`，但它是**最后一个**被探测的后端：import
-`torch_tpu` 会启动 libtpu runtime，所以只有前面所有后端都不可用时才会走到它。
+`--device auto` 在 TPU 机器上也可选到 `tpu:0`。因为导入 `torch_tpu` 会初始化 libtpu runtime，TPU 在 CUDA、XPU、昇腾及其他国产私有后端之后探测，随后才检查 MPS 和 CPU。
 
-## 四处必须改的地方（已进 `pymss_core/device.py`）
+## 五处必须改的地方（已进 `pymss_core/device.py`）
 
 `--device tpu` 的 profile：
 
@@ -115,7 +118,7 @@ HIGHEST（真 fp32）            2.4e-07           18.9 TFLOPS   27.5 TFLOPS
 要更高精度就自己覆盖：
 
 ```sh
-PYMSS_MATMUL_PRECISION=highest pymss separate ...   # 或代码里 set_float32_matmul_precision
+PYMSS_MATMUL_PRECISION=highest pymss infer bs_roformer_voc_hyperacev2 -i input.wav --device tpu -o out/   # 或代码里 set_float32_matmul_precision
 ```
 
 ### 四、`F.fold` 用 bf16 累加 —— 换成 `scatter_add_` 组合
@@ -412,10 +415,12 @@ from pymss_core.device import prepare_device_alias, device_profile
 d = prepare_device_alias('tpu'); print(d, device_profile(d))"
 
 # 3. 单元测试（在 TPU 机器上跑；pytest 子进程无法初始化 PjRt）
-python -m pytest tests/ -q
+# 在 pymss 仓库根目录
+python -m pytest test/ -q
+# 在 pymss-core 仓库根目录则使用 python -m pytest tests/ -q
 
 # 4. 真实分离 smoke（10 秒音频）
-pymss separate input.wav --device tpu -o out/
+pymss infer bs_roformer_voc_hyperacev2 -i input.wav --device tpu -o out/
 ```
 
 第 3 步的坑：**TPU 只能被一个进程持有**。`pytest` 用子进程跑测试时会报
