@@ -16,14 +16,14 @@ pymss 的模型全部是纯 PyTorch 算子（`torch.stft` / `torch.fft` / `nn.*`
 | 天数智芯 Iluvatar | CoreX SDK 4.4 | **2.7.1** | `iluvatar` | `torch 2.7.1+corex.4.4.0` | 冒充 `cuda`；低精度 FFT 需由 shim 提升至 FP32，若仍报错可尝试 `PYMSS_FFT_FALLBACK=1` |
 | 沐曦 MetaX | MACA 3.x | 2.6 – 2.8 | `metax` | `torch 2.x+metax` | 冒充 `cuda` |
 | 燧原 Enflame | TopsRider 3.5 – 3.7 | 2.6 – 2.10 | `enflame`（或 `gcu`） | `torch_gcu` | 私有 device type `gcu`；`transfer_to_gcu` 可让 CUDA 代码直接跑 |
-| 海光 Hygon DCU | DTK 25.04.x + DAS | **2.4.1** | `hygon` | `torch 2.4.1+das.opt1.dtk25041` | 冒充 `cuda`（HIP）；**官方适配版最高 2.4.1** |
+| 海光 Hygon DCU | DTK 25.04.x / 26.04 + DAS | **2.4.1**；2.9.0（FFT 算子验证） | `hygon` | 已测厂商构建：`torch 2.4.1+das.opt1.dtk25041`；BW1000 `torch 2.9.0` | 冒充 `cuda`（HIP）；DTK 26.04 / torch 2.9.0 已完成 BW1000 FFT 算子验证，尚未确认完整模型兼容性（[Core #28](https://github.com/pymss-project/pymss-core/issues/28)） |
 | 寒武纪 Cambricon MLU | torch_mlu（分支到 `pt2.4.0`） | **2.4** | `mlu` | `torch_mlu` | 私有 device type `mlu`；wheel 不公开分发 |
 | 华为昇腾 Ascend | CANN + torch_npu | 2.7.1+ | `npu` | `torch_npu` | 已在基线实现：STFT 走 `torch.fft` 组合、LSTM/GRU 走 CPU 回退 |
 | 摩尔线程 Moore Threads | MUSA SDK 4.3.0.CC2.1 | **2.7.1** | `musa`（或 `moore`） | `torch_musa`（**需源码自编，无官方 wheel**） | 私有 device type `musa`；**春晓架构（S70/S80/S3000）能跑的最高组合就是 torch_musa 2.7.1 + SDK 4.3.0 + 驱动 3.3.0**，再高装不上；原生 FFT / 复数乘除 / 复数 cat·fill / GRU / MHA 都可用，仅剩复数 `scatter_add_`·`index_add_`、复数 reflect pad 无内核；fp16 融合 conv 崩、bf16 不可用 → 保持 FP32；flash SDPA 受 `mp ≥ 2.2` 门槛限制 |
 | NVIDIA / AMD ROCm | 官方 wheel | 2.4 – 2.10 | `cuda` / `rocm` | PyPI / rocm 索引 | — |
 | Apple Silicon | MLX / MPS | 2.4+ | `mps` / `mlx` | PyPI | 用 MLX 全模型后端 |
 
-> 结论：**`torch>=2.4` 是能覆盖全部 8 家的唯一下限**。海光、寒武纪停留在 2.4，天数/英伟达/摩尔线程在 2.7.1，其余在 2.6~2.10 区间。摩尔线程是唯一**必须** 2.7.1 的（更低版本缺算子，更高版本春晓架构装不上）。
+> 结论：**`torch>=2.4` 是当前项目的依赖下限**。海光 DTK 25.04 和寒武纪的已测环境使用 2.4 系列；海光 BW1000 还完成了 torch 2.9.0 的 FFT 算子验证。各厂商版本应以实际硬件、SDK 和已验证环境为准，不能将这些示例视为厂商最高支持版本。摩尔线程春晓架构当前已测组合为 torch_musa 2.7.1。
 
 ## 安装
 
