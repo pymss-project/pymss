@@ -169,11 +169,13 @@ There are two different normalization-related options:
 
 Use `standardize` when you want to control the model's old input standardization behavior. Use `normalize` when you want the saved/returned stems to be peak-normalized together.
 
+Batch size controls chunks/patches within one file, not concurrent files. The unified defaults and validation in [#58](https://github.com/pymss-project/pymss/pull/58) reject zero, negative numbers, fractions and booleans before inference. See [model compatibility](./models-and-benchmarks.md#inference-batch-size) for registered-model and workflow precedence.
+
 ### Common MSS Parameters
 
 | Key | Type | Description |
 | --- | --- | --- |
-| `batch_size` | int \| `None` | Number of chunks processed together. Larger values can improve throughput but use more memory. |
+| `batch_size` | int \| `None` | Number of chunks processed together. In versions containing #58, `None` inherits the model's setting and the final default is `1`. Must be a positive integer when set. Larger values can improve throughput but use more memory. |
 | `overlap_size` | int \| `None` | MSS overlap size in samples/chunks according to the model implementation. Higher overlap can reduce boundary artifacts but costs more compute. |
 | `chunk_size` | int \| `None` | Audio chunk size override. Larger chunks can improve continuity but require more memory. |
 | `stem_batch_size` | int \| `None` | Splits output stems into smaller groups during `process_folder()` to reduce peak memory. `0` or missing disables stem batching. Ignored when output `normalize=True`, because linked normalization needs all saved stems together. |
@@ -185,7 +187,7 @@ Use `standardize` when you want to control the model's old input standardization
 | `mps_attention_backend` | str \| `None` | Apple MPS attention backend for supported modules. |
 | `mps_mlx_min_tokens` | int \| `None` | Minimum token threshold used by the MPS/MLX attention path. |
 | `mps_model_backend` | str \| `None` | Backend override for supported Apple Silicon model execution paths. |
-| `mps_model_compute_dtype` | str \| `None` | Compute dtype for supported Apple Silicon model execution paths, for example `float16`. |
+| `mps_model_compute_dtype` | str \| `None` | Compute dtype for supported Apple Silicon execution paths. In versions containing #58, full MLX defaults to `float32` for HTDemucs and `float16` for other supported models unless explicitly overridden. |
 | `use_amp` | bool | Enables automatic mixed precision where the model/runtime supports it. |
 | `fuse_conv_bn` | bool | Fuses convolution and batch normalization where supported. |
 | `use_channels_last` | bool | Uses channels-last memory format where supported. |
@@ -199,7 +201,7 @@ VR models do not use MSS YAML configs. pymss builds a VR runtime config internal
 
 | Key | Type | Description |
 | --- | --- | --- |
-| `batch_size` | int | VR batch size. |
+| `batch_size` | int \| `None` | VR batch size; final default `1` in versions containing #58. Must be a positive integer when set. |
 | `window_size` | int | VR window size. |
 | `aggression` | int | Separation aggressiveness used by the VR backend. |
 | `enable_tta` | bool | Enables VR TTA where supported. |
